@@ -1,5 +1,5 @@
 {
-  "summary": "This document records the Iceberg Spark integration updates, covering new features such as DSv2 validation, geometry bounds in Parquet writers, and runtime filtering improvements, along with bug fixes for ORC variant handling and vectorized reads. The discussion proposes adding a new stream-from-snapshot option to Spark\u2019s Iceberg connector, allowing users to choose whether to load the current snapshot first or start from the oldest ancestor. The community debates whether this initial snapshot load should be the default or an opt\u2011in feature, citing concerns about data consistency when deletes or overwrites occur. Options include keeping the meeting at 15:00 UTC year\u2011round or pinning it to 8\u202fAM US Pacific time, with contributors from the US, Europe, and Asia weighing in on the impact of each choice.",
+  "summary": "This document records the Iceberg Spark integration updates, covering new features such as DSv2 validation, geometry bounds in Parquet writers, and runtime filtering improvements, along with bug fixes for ORC variant handling and vectorized reads. The discussion focuses on clarifying what \"deterministic\" means for UDFs used in stored expressions across different engines, highlighting the risks of inconsistent results in checks, indexes, and derived columns. The community debates whether this initial snapshot load should be the default or an opt\u2011in feature, citing concerns about data consistency when deletes or overwrites occur. Options include keeping the meeting at 15:00 UTC year\u2011round or pinning it to 8\u202fAM US Pacific time, with contributors from the US, Europe, and Asia weighing in on the impact of each choice.",
   "highlights": [
     {
       "text": "This document records the Iceberg Spark integration updates, covering new features such as DSv2 validation, geometry bounds in Parquet writers, and runtime filt\u2026",
@@ -12,7 +12,17 @@
       ]
     },
     {
-      "text": "The discussion proposes deprecating the `token` and RFC 8693 token type keys in the LoadTableResult and LoadViewResult config to prevent the catalog from issuin\u2026",
+      "text": "The discussion focuses on clarifying what \"deterministic\" means for UDFs used in stored expressions across different engines, highlighting the risks of inconsis\u2026",
+      "sources": [
+        {
+          "id": "iceberg-ml-18qjst8jmj1sr9qvmyppfjlqgtn39p5g",
+          "title": "[DISCUSS] Cross-engine determinism for functions in stored expressions",
+          "url": "https://lists.apache.org/thread/18qjst8jmj1sr9qvmyppfjlqgtn39p5g"
+        }
+      ]
+    },
+    {
+      "text": "The discussion centers on deprecating the `token` and RFC 8693 token type keys in LoadTableResult and LoadViewResult configs, which currently allow the catalog \u2026",
       "sources": [
         {
           "id": "iceberg-ml-d5v1gtzwhs29rfzs3dlr3n01pw5rvg3b",
@@ -22,22 +32,12 @@
       ]
     },
     {
-      "text": "The discussion proposes adding a new stream-from-snapshot option to Spark\u2019s Iceberg connector, allowing users to choose whether to load the current snapshot fir\u2026",
+      "text": "The discussion highlights that the current SingleValueParser in Iceberg rejects integer-like JSON numbers (e.g., 0) for float and double types, despite the spec\u2026",
       "sources": [
         {
-          "id": "iceberg-ml-qgbm6pjbnb7cl2cjzlqlg7fh8gpptk4j",
-          "title": "[DISCUSS] Spark: support initial snapshot load for streaming reads (#18068)",
-          "url": "https://lists.apache.org/thread/qgbm6pjbnb7cl2cjzlqlg7fh8gpptk4j"
-        }
-      ]
-    },
-    {
-      "text": "The Iceberg Catalog community sync held on November 25, 2026 covered recent progress on catalog integration, community contributions, and upcoming roadmap items\u2026",
-      "sources": [
-        {
-          "id": "iceberg-yt-ytT4bW6_wEo",
-          "title": "Iceberg Catalog Community Sync Nov 25 2026",
-          "url": "https://www.youtube.com/watch?v=ytT4bW6_wEo"
+          "id": "iceberg-ml-1dn6c2ytq0qpwgvv2tqr9wvyswdxhh2t",
+          "title": "[DISCUSS] Accept any JSON number for float and double in SingleValueParser",
+          "url": "https://lists.apache.org/thread/1dn6c2ytq0qpwgvv2tqr9wvyswdxhh2t"
         }
       ]
     }
@@ -47,12 +47,12 @@
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-11-29T14:55:54.688190+00:00",
-  "item_count": 13,
+  "generated_at": "2026-11-30T18:01:39.752606+00:00",
+  "item_count": 12,
   "period": "last_7_days",
   "coverage": {
     "from": "2026-11-23",
-    "to": "2026-11-29",
-    "thread_count": 13
+    "to": "2026-11-30",
+    "thread_count": 12
   }
 }

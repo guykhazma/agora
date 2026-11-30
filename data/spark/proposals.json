@@ -1,6 +1,6 @@
 {
   "project_id": "spark",
-  "generated_at": "2026-11-29T14:50:41.461459+00:00",
+  "generated_at": "2026-11-30T17:54:57.512165+00:00",
   "total": 729,
   "proposals": [
     {
@@ -313,7 +313,7 @@
       "llm_title": "",
       "_content_hash": "ba4301289695",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-ml-zxdn5hj7tb0zb21b4xxzfxz717sx31fj"
+      "initiative_id": "spark-init-spark-jira-SPARK-51162"
     },
     {
       "id": "spark-jira-SPARK-60255",
@@ -528,7 +528,7 @@
       ],
       "llm_title": "",
       "_content_hash": "5b11202abeb3",
-      "initiative_id": "spark-init-spark-ml-zxdn5hj7tb0zb21b4xxzfxz717sx31fj"
+      "initiative_id": "spark-init-spark-jira-SPARK-51162"
     },
     {
       "id": "spark-jira-SPARK-56822",
@@ -1574,7 +1574,7 @@
         "kubernetes-operator"
       ],
       "_content_hash": "8abb53a49d86",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-jira-SPARK-49834",
@@ -2119,33 +2119,43 @@
       "author": "Uro\u0161 Bojani\u0107 via dev <de...@spark.apache.org>",
       "state": "open",
       "created_at": "2026-11-27T13:31:29+00:00",
-      "updated_at": "2026-11-27T13:40:20+00:00",
+      "updated_at": "2026-11-30T14:50:57+00:00",
       "body": "Hi all,\n\nI would like to propose kicking off the Spark 4.0.6 release, and I would be happy to volunteer to drive it.\n\nThe 4.0 line has been maintained and served well until now, and the 18 month window ended on November 23, 2026.\nPer the current versioning policy, the proposed Spark 4.0.6 release would be the final release of the 4.0 line.\n\nAs of today, branch-4.0 has a total of 61 additional patches after Apache Spark 4.0.5 was released on October 27, 2026.\nThis includes several correctness fixes and critical issues. If there are no objections, I plan to cut RC1 early next week.\n\nWhat do you folks think, should we proceed with 4.0.6 as proposed? Please let me know if you have more patches for branch-4.0.\n\nBest,\nUro\u0161\n\n---------------------------------------------------------------------\nTo unsubscribe e-mail: dev-unsubscribe@spark.apache.org\n\n",
       "labels": [],
-      "linked_resources": [],
-      "llm_summary": "The discussion proposes kicking off the final release of the Spark 4.0 line, 4.0.6, with 61 patches including critical fixes. The lead plans to cut RC1 early next week and requests any objections or additional patches. A remaining correctness issue (SPARK-60579) is noted and should be included if 4.0.6 is the last release.",
+      "linked_resources": [
+        {
+          "url": "https://github.com/apache/spark/pull/60993",
+          "kind": "github_pr"
+        },
+        {
+          "url": "https://github.com/apache/spark/pull/60995",
+          "kind": "github_pr"
+        }
+      ],
+      "llm_summary": "Uro\u0161 proposes the final 4.0.6 release of Spark 4.0 line, noting 61 patches including critical fixes. A correctness issue SPARK-60579 is identified and may need inclusion. The community is discussing whether to proceed and who will address the remaining bug.",
       "llm_status": "discussion",
-      "comment_count": 1,
-      "participant_count": 2,
+      "comment_count": 4,
+      "participant_count": 3,
+      "llm_key_points": [
+        "Proposed final 4.0.6 release with 61 patches",
+        "Correctness issue SPARK-60579 identified",
+        "Community discussing inclusion and patch responsibility"
+      ],
+      "llm_topics": [
+        "release",
+        "bug-fix",
+        "versioning"
+      ],
       "summary_generation": {
         "method": "llm",
         "provider": "groq",
         "model": "openai/gpt-oss-20b",
         "prompt_version": 1
       },
-      "llm_key_points": [
-        "4.0.6 is the final release of the 4.0 line",
-        "61 patches have been added since 4.0.5",
-        "Pending issue SPARK-60579 must be addressed"
-      ],
-      "llm_topics": [
-        "release-management",
-        "bug-fixes"
-      ],
+      "_content_hash": "739c4a154936",
       "llm_title": "Apache Spark 4.0.6 Release",
-      "_content_hash": "29166ffc7556",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-z91f43gs4tk1g72j86qpjz43kl2hry3v"
     },
     {
       "id": "spark-ml-ny03mrrg82ofcvx9fccvfj08c5kmgmzd",
@@ -2342,18 +2352,19 @@
           "kind": "github_pr"
         }
       ],
-      "llm_summary": "The discussion proposes adding an opt\u2011in Expression.rowOrderIndependent property to Catalyst, allowing expensive nondeterministic expressions that are independent of row order (e.g., random\u2011IV aes_encrypt, remote UDFs) to have unrelated filters, dynamic partition pruning, and other pushdowns applied. This keeps existing nondeterministic functions (rand, uuid, etc.) unchanged while improving performance for new use cases.",
+      "llm_summary": "The discussion proposes adding an opt\u2011in Expression.rowOrderIndependent flag to separate expressions that vary per row from those that depend on row order or task context. This would allow Catalyst to push down filters, dynamic partition pruning, and other optimizations past nondeterministic projections without compromising safety for truly nondeterministic functions. Existing nondeterministic functions like rand() and uuid() remain unchanged, while expensive stateless UDFs could benefit from reduced scan costs.",
       "llm_status": "discussion",
       "comment_count": 1,
       "participant_count": 2,
       "llm_key_points": [
-        "Introduce Expression.rowOrderIndependent opt\u2011in property",
-        "Enable pushdown of unrelated filters and pruning for row\u2011order\u2011independent expressions",
-        "Maintain existing safety for deterministic=false expressions"
+        "Introduce Expression.rowOrderIndependent flag to distinguish row\u2011order\u2011independent nondeterministic expressions",
+        "Enable pushdown of unrelated filters and pruning for such expressions while keeping existing safety guarantees",
+        "Existing nondeterministic functions remain unchanged; opt\u2011in only"
       ],
       "llm_topics": [
-        "performance",
-        "nondeterministic-expressions"
+        "determinism",
+        "catalyst",
+        "performance"
       ],
       "summary_generation": {
         "method": "llm",
@@ -2362,7 +2373,7 @@
         "prompt_version": 1
       },
       "_content_hash": "abfd7b26416e",
-      "llm_title": "Distinguish row-order-independent nondeterministic expressions",
+      "llm_title": "Row-Order-Independent Nondeterministic Expressions",
       "observed_history": [],
       "initiative_id": "spark-init-spark-jira-SPARK-60031"
     },
@@ -2390,13 +2401,13 @@
           "kind": "github_pr"
         }
       ],
-      "llm_summary": "The discussion centers on adding the SQL-standard GROUPS window frame type to Spark SQL, which currently only supports ROWS and RANGE. The proposal argues that GROUPS semantics cannot be expressed with existing frame types and would not change current behavior or add new operators. Participants are debating implementation feasibility, compatibility with other engines, and the need for a formal review process.",
+      "llm_summary": "The discussion proposes adding the SQL-standard GROUPS window frame type to Spark SQL, which currently supports only ROWS and RANGE. The change would extend the grammar with standard semantics, reuse existing peer row definitions, and avoid any new operators or APIs, preserving current query behavior. The proposal seeks a decision on SPIP requirements and reviewer commitment.",
       "llm_status": "discussion",
       "comment_count": 1,
       "participant_count": 1,
       "llm_key_points": [
-        "GROUPS frame type provides peer-group semantics not covered by ROWS or RANGE",
-        "Proposal aims to add GROUPS without new operators or API changes"
+        "Proposal to add GROUPS window frame type",
+        "No new operator or API, existing queries unchanged"
       ],
       "llm_topics": [
         "window-functions",
@@ -2496,18 +2507,19 @@
           "title": "\ufeffApache Spark Community Sync"
         }
       ],
-      "llm_summary": "A proposal to hold the inaugural Spark community sync on Nov 30, 2026, with a 50\u2011minute agenda covering recent changes, SPIPs, release status, and open floor. Participants discussed time zone alignment and calendar invites, with a final time of 4\u202fPM PST agreed. The meeting will be announced via dev@ and notes posted afterward.",
+      "llm_summary": "The discussion proposes setting up the first Spark community sync on Nov 30, 2026, with a suggested agenda covering recent changes, SPIPs, release status, and open floor topics. Participants express support but raise concerns about the time zone, especially for Asia contributors, and suggest rotating meeting times or finding a more Asia-friendly slot.",
       "llm_status": "discussion",
       "comment_count": 12,
       "participant_count": 10,
       "llm_key_points": [
-        "Scheduling the first community sync for Nov 30, 2026",
-        "Agenda includes recent changes, SPIPs, release status, and open floor"
+        "Scheduling a community sync for Nov 30, 2026",
+        "Agenda includes recent changes, SPIPs, release status, and open floor",
+        "Time zone concerns for Asia participants and potential rotation"
       ],
       "llm_topics": [
-        "community-events",
-        "meeting-scheduling",
-        "spark-communication"
+        "community-meeting",
+        "agenda",
+        "time-zone"
       ],
       "summary_generation": {
         "method": "llm",
@@ -2518,7 +2530,7 @@
       "_content_hash": "bd9766d2e622",
       "llm_title": "First Spark Community Sync",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-ml-r8ms8fgfvtr0zr3hmxn7p01fb8lry352"
+      "initiative_id": "spark-init-spark-jira-SPARK-51162"
     },
     {
       "id": "spark-ml-ksxxpjsj1z0h0yp6yrg0v4b4q9nrlvrj",
@@ -2632,17 +2644,17 @@
           "title": "\ufeffSPIP: Extend DSv2 Push-Downs including Join, Set Operation, and Window Function Support"
         }
       ],
-      "llm_summary": "The discussion proposes extending Spark Data Source V2 push-down to support additional relational operators such as full outer, semi, and anti joins, alias tolerance, set operations, and window functions, moving beyond the current inner/left/right join support. It outlines opt\u2011in interfaces for each feature, allowing sources to decline, and considers making the join push\u2011down configuration public and possibly enabled by default. Participants express support for broader join types and alias tolerance while noting the limited use of semi/anti joins.",
+      "llm_summary": "The discussion proposes extending Spark\u2019s Data Source V2 push\u2011down framework to support additional join types, set operations, and window functions, allowing external sources to execute more of the query natively. Participants debate which join types to include, alias tolerance, and the potential performance benefits, while noting that cross\u2011source push\u2011down remains out of scope.",
       "llm_status": "discussion",
       "comment_count": 1,
       "participant_count": 2,
       "llm_key_points": [
-        "Add opt\u2011in interfaces for full outer, semi, and anti joins",
-        "Enable set operations and window functions push\u2011down",
-        "Discuss alias tolerance and default enabling"
+        "Proposal to add join, set operation, and window function push\u2011down to DSv2",
+        "Debate on supporting FULL OUTER, SEMI, ANTI joins and alias tolerance",
+        "Consideration of performance gains and source opt\u2011in flexibility"
       ],
       "llm_topics": [
-        "data-source-v2",
+        "datasource-v2",
         "push-down",
         "performance"
       ],
@@ -2809,12 +2821,20 @@
           "title": "\ufeffSPIP: Pluggable Row-Filter and Column-Mask Enforcement in Catalyst"
         }
       ],
-      "llm_summary": "The SPIP proposal has been updated to include detailed security guarantees, a dedicated PolicyEnforcement operator, and stricter handling of writes to protected tables. The new design treats the policy row filter as a security barrier, covers leaks outside query results, and forces older Spark releases to fail closed via a capability signal. The discussion continues with reviewers confirming the changes and preparing for a vote.",
+      "llm_summary": "The SPIP proposal has been updated to include detailed security guarantees (G1\u2013G5), a dedicated PolicyEnforcement operator, and safeguards for writes and leaks. Reviewers have largely approved the changes and plan to move to a voting phase. The updated document also ensures older Spark releases fail closed via a capability signal.",
       "llm_status": "discussion",
       "comment_count": 3,
       "participant_count": 3,
-      "llm_key_points": [],
-      "llm_topics": [],
+      "llm_key_points": [
+        "Updated SPIP doc with security guarantees and enforcement operator",
+        "Policy row filter acts as a security barrier; writes to protected tables fail for restricted callers",
+        "Older Spark versions fail closed through enforcesReadPolicies() capability"
+      ],
+      "llm_topics": [
+        "security",
+        "policy-enforcement",
+        "catalyst-optimizer"
+      ],
       "summary_generation": {
         "method": "llm",
         "provider": "groq",
@@ -2822,6 +2842,7 @@
         "prompt_version": 1
       },
       "_content_hash": "61a5fbb2d97e",
+      "llm_title": "SPIP Row-Filter and Column-Mask Enforcement",
       "observed_history": [],
       "initiative_id": "spark-init-spark-jira-SPARK-60031"
     },
@@ -3013,19 +3034,19 @@
           "title": "\ufeff[SPIP] Break the Stage Barrier: Pipelined Spark SQL for Agentic Workloads"
         }
       ],
-      "llm_summary": "The discussion proposes extending Spark\u2019s Real\u2011Time Mode (RTM) to eligible distributed batch SQL and DataFrame queries, enabling downstream stages to consume intermediate data as it arrives and overlap producer, transfer, and consumer work. Early prototype results show a 1.64\u00d7 speedup on TPC\u2011H Q3 and a 95.6% reduction in physical shuffle writes, aiming to reduce p95 agent\u2011step latency and increase throughput. The proposal remains in draft for community discussion.",
+      "llm_summary": "The proposal seeks to extend Spark\u2019s Real\u2011Time Mode to eligible distributed batch SQL and DataFrame queries, allowing downstream stages to consume intermediate data as it arrives and overlap producer, transfer, and consumer work. Early prototype results show a 1.64\u00d7 speedup on a TPC\u2011H workload and a 95.6% reduction in physical shuffle writes, aiming to reduce p95 agent\u2011step latency and increase throughput on a fixed cluster.",
       "llm_status": "discussion",
       "comment_count": 4,
       "participant_count": 5,
       "llm_key_points": [
-        "Extends RTM to batch SQL/DF queries",
-        "Allows pipelined shuffle to overlap stages",
-        "Prototype shows 1.64x speedup on TPC\u2011H Q3"
+        "Extend RTM to batch SQL and DataFrame queries",
+        "Enable pipelined shuffle to overlap stages",
+        "Prototype shows 1.64\u00d7 speedup and 95.6% shuffle write reduction"
       ],
       "llm_topics": [
         "real-time-mode",
-        "pipelined-shuffle",
-        "performance"
+        "performance",
+        "distributed-sql"
       ],
       "summary_generation": {
         "method": "llm",
@@ -3034,6 +3055,7 @@
         "prompt_version": 1
       },
       "_content_hash": "fd1fca8dbe8b",
+      "llm_title": "Extend Real-Time Mode to Distributed Batch SQL",
       "observed_history": [],
       "initiative_id": "spark-init-spark-jira-SPARK-60031"
     },
@@ -3061,12 +3083,20 @@
           "kind": "github_issue"
         }
       ],
-      "llm_summary": "The discussion proposes adding a built\u2011in ADBC data source to Spark to complement the existing JDBC source. It would allow columnar reads via Arrow batches, enabling faster analytical queries and pushdown of predicates and partitioning. No public API changes are required.",
+      "llm_summary": "The discussion proposes adding a built\u2011in ADBC data source to Spark that complements the existing JDBC source without changing the public API. It aims to accelerate analytical reads by returning Arrow record batches, enabling columnar processing and pushdown of predicates, and supports partitioning and bulk writes. The proposal is still in the discussion phase.",
       "llm_status": "discussion",
       "comment_count": 1,
       "participant_count": 1,
-      "llm_key_points": [],
-      "llm_topics": [],
+      "llm_key_points": [
+        "ADBC data source complements JDBC and requires no API changes",
+        "Provides 3\u201110\u00d7 faster reads for columnar databases via Arrow batches",
+        "Supports pushdown, partitioning, and bulk ingest writes"
+      ],
+      "llm_topics": [
+        "adbc",
+        "performance",
+        "data-source"
+      ],
       "summary_generation": {
         "method": "llm",
         "provider": "groq",
@@ -3074,6 +3104,7 @@
         "prompt_version": 1
       },
       "_content_hash": "fd0b33335a38",
+      "llm_title": "ADBC Data Source for Spark",
       "observed_history": [],
       "initiative_id": "spark-init-spark-jira-SPARK-60031"
     },
@@ -3097,14 +3128,13 @@
           "title": "\ufeffSpark Reading From Spark Connect & Parallel Spark Connect Reads"
         }
       ],
-      "llm_summary": "The discussion proposes updating Spark Connect to act as a security barrier between trusted and untrusted Spark code, enabling fine\u2011grained access controls without bypassing read restrictions. It outlines adding support for parallel reads and limiting trusted engine operations to safe ones. The goal is to separate user code from secure read enforcement while maintaining performance.",
+      "llm_summary": "Holden Karau proposes updating Spark Connect to serve as a security barrier between untrusted and trusted Spark code, enabling fine\u2011grained access controls and read restrictions. The discussion focuses on visibility, comments, and the feasibility of adding parallel read support to avoid driver bottlenecks. The proposal aims to separate user\u2011supplied code from secure read operations while maintaining performance.",
       "llm_status": "discussion",
       "comment_count": 1,
       "participant_count": 2,
       "llm_key_points": [
-        "Use Spark Connect as a barrier between trusted and untrusted code",
-        "Add support for parallel reads to avoid driver bottleneck",
-        "Limit trusted engine operations to safe, verified actions"
+        "Proposes using Spark Connect as a barrier between trusted and untrusted code",
+        "Aims to support fine\u2011grained access controls and read restrictions without implementing them directly"
       ],
       "llm_topics": [
         "fine-grained-access",
@@ -3340,18 +3370,20 @@
           "kind": "github_pr"
         }
       ],
-      "llm_summary": "A proposal introduces an ai_query function for PySpark that allows calling AI models via a prompt column, with a prototype that passed end\u2011to\u2011end tests on Databricks and Amazon Bedrock. The discussion has shifted toward a cross\u2011language, native SQL implementation backed by Catalyst, aiming to address performance and reliability issues of high\u2011variance UDFs. Contributors are coordinating a SPIP to formalize the design and explore shared execution backends.",
+      "llm_summary": "The discussion centers on introducing an ai_query function for PySpark that allows model inference via a prompt column, with a prototype passing tests against Databricks and Amazon Bedrock. The community is moving toward a cross\u2011language, native SQL implementation backed by Catalyst to address performance and reliability issues of UDF\u2011based AI calls. Key concerns include handling high\u2011variance execution times and RPC failures while maintaining Spark\u2019s resilience model.",
       "llm_status": "discussion",
       "comment_count": 4,
       "participant_count": 3,
       "llm_key_points": [
-        "Prototype ai_query function for PySpark with model registration",
-        "Discussion on cross\u2011language native implementation and performance challenges"
+        "Proposal of ai_query for model inference in PySpark",
+        "Prototype supports Databricks and Amazon Bedrock",
+        "Move toward cross\u2011language native SQL implementation",
+        "Addressing high\u2011variance and RPC failure challenges"
       ],
       "llm_topics": [
         "ai-functions",
-        "cross-language",
-        "performance"
+        "performance",
+        "cross-language"
       ],
       "summary_generation": {
         "method": "llm",
@@ -3614,12 +3646,20 @@
           "title": "\ufeff[DESIGN] A SERIALIZED_VALUE logical type for Parquet"
         }
       ],
-      "llm_summary": "The discussion proposes adding a SERIALIZED_VALUE logical type to Parquet that annotates BYTE_ARRAY columns holding serialized protobuf, FlatBuffers, or Thrift messages, storing the format and schema in the file so engines like Spark can decode them without Parquet doing so. Spark community is asked for feedback on support and potential integration, with plans to map the annotation to BinaryType and eventually enable direct field projection. The proposal aims to preserve original bytes while providing schema awareness across engines.",
+      "llm_summary": "Neelesh proposes a new Parquet logical type, SERIALIZED_VALUE, to annotate BYTE_ARRAY columns containing serialized protobuf, FlatBuffers, or Thrift messages and store the schema in the file. Spark could read this schema automatically, eliminating the need for users to supply descriptors on each call. The discussion explores feasibility, use cases, and potential extensions for other serialization formats.",
       "llm_status": "discussion",
       "comment_count": 2,
       "participant_count": 2,
-      "llm_key_points": [],
-      "llm_topics": [],
+      "llm_key_points": [
+        "Introduces SERIALIZED_VALUE logical type to annotate BYTE_ARRAY columns with serialized messages and schema",
+        "Spark could automatically read schema from file, reducing user overhead",
+        "Discussion covers use cases, compatibility, and future extensions"
+      ],
+      "llm_topics": [
+        "parquet-serialization",
+        "spark-integration",
+        "logical-types"
+      ],
       "summary_generation": {
         "method": "llm",
         "provider": "groq",
@@ -3627,6 +3667,7 @@
         "prompt_version": 1
       },
       "_content_hash": "3e77999d2bbd",
+      "llm_title": "Spark support for Parquet SERIALIZED_VALUE",
       "observed_history": [],
       "initiative_id": "spark-init-spark-ml-jng7pgo8n7jwkkh35mg5wwcxomxq84ty"
     },
@@ -3806,18 +3847,19 @@
           "title": "\ufeffSPIP: Bring GraphFrames into Apache Spark"
         }
       ],
-      "llm_summary": "The discussion proposes merging the GraphFrames library into the core Spark project to provide a unified, DataFrame\u2011based graph API and close the gap for Spark Connect users. It aims to simplify installation, improve long\u2011term maintenance, and offer a consistent experience across Scala, Python, and remote deployments.",
+      "llm_summary": "The discussion proposes merging the GraphFrames library into the Apache Spark project to provide a unified DataFrame\u2011based graph API and improve maintenance. It highlights benefits such as eliminating separate installation, better support for Spark Connect, and a shared review process, while noting that existing GraphX can remain. The proposal is currently in the discussion phase, awaiting community feedback and a vote.",
       "llm_status": "discussion",
       "comment_count": 3,
       "participant_count": 3,
       "llm_key_points": [
-        "Integrate GraphFrames into Spark for unified graph processing",
-        "Improve maintenance and compatibility across Spark versions and deployments"
+        "Merge GraphFrames into Spark for unified graph API",
+        "Improve maintainability and support for Spark Connect",
+        "Separate installation and versioning issues will be resolved"
       ],
       "llm_topics": [
         "graph-processing",
-        "spark-connect",
-        "maintenance"
+        "in-tree-module",
+        "spark-connect"
       ],
       "summary_generation": {
         "method": "llm",
@@ -3850,18 +3892,18 @@
           "title": "\ufeffSPIP: Extending Spark 3.5 LTS Period For Security Fixes"
         }
       ],
-      "llm_summary": "The thread discusses whether to release Spark 3.5.10, noting that 3.5 is the most popular LTS and has accumulated 36 changes since 3.5.9. It highlights the approved proposal to extend 3.5 LTS for security fixes until November 2027 and suggests waiting for the 4.3 RC3 vote before finalizing the release. The goal is to give users more time to migrate while maintaining security support.",
+      "llm_summary": "Szehon proposes a Spark 3.5.10 release to provide additional security fixes and extend LTS support until November 2027. The discussion considers timing relative to the upcoming 4.3 RC3 vote and whether any outstanding patches need inclusion. Participants are asked for interest and willingness to drive the release.",
       "llm_status": "discussion",
       "comment_count": 0,
       "participant_count": 1,
       "llm_key_points": [
-        "Interest in extending 3.5 LTS for security fixes until Nov 2027",
-        "36 changes accumulated since 3.5.9 need inclusion",
-        "Release timing tied to 4.3 RC3 vote"
+        "Proposing a 3.5.10 release for security fixes",
+        "Extended LTS support until Nov 2027",
+        "Timing tied to 4.3 RC3 vote and patch inclusion"
       ],
       "llm_topics": [
+        "security-fixes",
         "lifecycle",
-        "security",
         "release"
       ],
       "summary_generation": {
@@ -3871,7 +3913,7 @@
         "prompt_version": 1
       },
       "_content_hash": "c0ed1f09ee9f",
-      "llm_title": "Spark 3.5.10 Release Discussion",
+      "llm_title": "Release Apache Spark 3.5.10",
       "observed_history": [],
       "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
     },
@@ -5288,7 +5330,7 @@
       "_content_hash": "10849487e050",
       "llm_title": "Apache Spark 4.2.1 Release",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-jira-SPARK-54783"
+      "initiative_id": "spark-init-spark-ml-0282t19qy3fsh9b4j2q9qwbwpln4c3jw"
     },
     {
       "id": "spark-ml-96goypb9vq64h9t5jkmw8n8yo3xtrogv",
@@ -5365,7 +5407,7 @@
       "_content_hash": "f45f957d028a",
       "llm_title": "Add DECFLOAT data type to Spark",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-ml-zxdn5hj7tb0zb21b4xxzfxz717sx31fj"
+      "initiative_id": "spark-init-spark-jira-SPARK-51162"
     },
     {
       "id": "spark-ml-r3jyf1on98lgnxw6pdhjj0qrh09mnxvz",
@@ -6078,7 +6120,7 @@
       },
       "_content_hash": "d3774da4347d",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-ml-zxdn5hj7tb0zb21b4xxzfxz717sx31fj"
+      "initiative_id": "spark-init-spark-jira-SPARK-51162"
     },
     {
       "id": "spark-ml-vh21614wrjmr7cdd905qhwbwqd25lmjj",
@@ -7024,7 +7066,7 @@
         "peter-toth"
       ],
       "_content_hash": "37899491df81",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-54783"
     },
     {
       "id": "spark-ml-4qozg1rdvv2vvltp858sygj31jrpskx5",
@@ -7486,7 +7528,7 @@
         "peter-toth"
       ],
       "_content_hash": "2943026d2e40",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-jo46380xglltc06rrfmdyv3k7r7x6sxw"
     },
     {
       "id": "spark-ml-sgq3c866w29mgw1ox1vbzmocm16fqskt",
@@ -7866,7 +7908,7 @@
         "vote"
       ],
       "_content_hash": "0fcc736754dd",
-      "initiative_id": "spark-init-spark-jira-SPARK-55668"
+      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
     },
     {
       "id": "spark-ml-qprfz03mqscjq0o09nkkosv4fffhod3z",
@@ -7908,7 +7950,7 @@
         "kousuke-saruta"
       ],
       "_content_hash": "6ebf7cd612a0",
-      "initiative_id": "spark-init-spark-ml-qprfz03mqscjq0o09nkkosv4fffhod3z"
+      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
     },
     {
       "id": "spark-ml-zwdc4tg5o00mmbr3l1xkbhf95s5ol4dn",
@@ -7935,7 +7977,7 @@
         "kubernetes-operator"
       ],
       "_content_hash": "321a70dec377",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-54kpt80xz2bt2wh1zwss8ckp2tmq7pno",
@@ -8800,7 +8842,7 @@
         "spark"
       ],
       "_content_hash": "a7a9e86906e6",
-      "initiative_id": "spark-init-spark-ml-r8ms8fgfvtr0zr3hmxn7p01fb8lry352"
+      "initiative_id": "spark-init-spark-ml-ckpv8z0fqw42xkbrskqf3ggsl1yb81c4"
     },
     {
       "id": "spark-ml-pj765d6xw8yswty5stk0dfw18sqg1q8f",
@@ -8842,7 +8884,7 @@
         "result"
       ],
       "_content_hash": "ce9da5b042de",
-      "initiative_id": "spark-init-spark-ml-zxdn5hj7tb0zb21b4xxzfxz717sx31fj"
+      "initiative_id": "spark-init-spark-jira-SPARK-51162"
     },
     {
       "id": "spark-ml-5nox5f3mj1sjs48gdqhykwcwwx4yypcb",
@@ -9280,7 +9322,7 @@
         "datafusion-comet"
       ],
       "_content_hash": "5f4dae60fa77",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-xq88d310v6nzwtppqsk69x9r9r2qgtmh",
@@ -9449,7 +9491,7 @@
         "spark-community"
       ],
       "_content_hash": "a33aeaa3db50",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-4gk7hqfwsz1s05hj47zyg8dqnqhcsmmr",
@@ -9645,7 +9687,7 @@
         "spark-community"
       ],
       "_content_hash": "6895e1ddb24b",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-v9qmqs2n15g5dp1gzv9jpc3qh6bg3w7c",
@@ -10404,7 +10446,7 @@
         "spark"
       ],
       "_content_hash": "34e97449307d",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-czlg2bbh3hc22810qdcptg04hzrtv424",
@@ -10767,7 +10809,7 @@
         "dongjoon-hyun"
       ],
       "_content_hash": "c3cf5385686c",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-8x7w4k9yqs385fqqctvdnrtrfhkcr766",
@@ -10884,7 +10926,7 @@
         "apache"
       ],
       "_content_hash": "89d4d89686b1",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-wh7jh98xjw9bk8jzw2gr8rk0zn3o5jm9",
@@ -11076,7 +11118,7 @@
         "spip"
       ],
       "_content_hash": "c8ad79b6ff5c",
-      "initiative_id": "spark-init-spark-ml-cgv3fk2lhzkh8q7b31qqxmbc8btjpxmq"
+      "initiative_id": "spark-init-spark-jira-SPARK-55668"
     },
     {
       "id": "spark-ml-18bw3pkdqndnvrnbq8jyqndhcjdyswxv",
@@ -11951,7 +11993,7 @@
         "apache"
       ],
       "_content_hash": "c6025214cd89",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-ft6t2qtkn7sosf18t02pjlv86p631t5x",
@@ -12504,7 +12546,7 @@
         "spark"
       ],
       "_content_hash": "ea685f8cf1cb",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-jml8gjom8pyxs04jm3xx6ttds0z0376g",
@@ -12846,7 +12888,7 @@
         "release"
       ],
       "_content_hash": "e2fe6a545972",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-7t82jvvdy1c57vzm5drztygfb39mk1bz",
@@ -13682,7 +13724,7 @@
         "binding"
       ],
       "_content_hash": "e1e6eb6a2752",
-      "initiative_id": "spark-init-spark-ml-d9x01l77hkys0so677m91mv9bb269rkj"
+      "initiative_id": "spark-init-spark-jira-SPARK-55668"
     },
     {
       "id": "spark-ml-lqy2o29qstyz1knhfxvjodyzcvv5d3v2",
@@ -13886,7 +13928,7 @@
         "binding"
       ],
       "_content_hash": "4f86f4020e0b",
-      "initiative_id": "spark-init-spark-ml-5fppyngm9gbw1dx9w67cht7hhrcbw08x"
+      "initiative_id": "spark-init-spark-jira-SPARK-55668"
     },
     {
       "id": "spark-ml-0x1km3cjq28kfr9fmp3z89v7q5odxh70",
@@ -14207,7 +14249,7 @@
         "apache"
       ],
       "_content_hash": "7f438d9bc5b2",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-hc37pwjvcsvdoydzb2d7ksvg951tq21v",
@@ -14491,7 +14533,7 @@
         "apache"
       ],
       "_content_hash": "6da8d9650cc2",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-wok5jwmzgm5jtg9dzdhq4von5mtg1897",
@@ -14729,7 +14771,7 @@
         "dongjoon"
       ],
       "_content_hash": "e5f3a2a7742d",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-6z3167c04l5s46j6vs07d90gjxxcts6t",
@@ -15234,7 +15276,7 @@
         "spark-devs"
       ],
       "_content_hash": "9358d33f1a76",
-      "initiative_id": "spark-init-spark-jira-SPARK-55668"
+      "initiative_id": "spark-init-spark-jira-SPARK-58240"
     },
     {
       "id": "spark-ml-c3dyyk5nhd8tvzs86whxj4n5d9lk68kr",
@@ -15318,7 +15360,7 @@
         "jdbc-driver"
       ],
       "_content_hash": "ae92541cb210",
-      "initiative_id": "spark-init-spark-jira-SPARK-55668"
+      "initiative_id": "spark-init-spark-jira-SPARK-58240"
     },
     {
       "id": "spark-ml-lghdlpqzdr86yclkql9sqp24pkohxyjf",
@@ -15573,7 +15615,7 @@
         "type"
       ],
       "_content_hash": "a46cbe526749",
-      "initiative_id": "spark-init-spark-ml-zxdn5hj7tb0zb21b4xxzfxz717sx31fj"
+      "initiative_id": "spark-init-spark-jira-SPARK-51162"
     },
     {
       "id": "spark-ml-7rnhn9xfl4bgfg0p6mlwo55y5vmpb9f6",
@@ -15645,7 +15687,7 @@
         "release"
       ],
       "_content_hash": "f52fa49848aa",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-9tm9ggr64b5ykv9yp52vxd18dpknrrtg",
@@ -16061,7 +16103,7 @@
         "operator"
       ],
       "_content_hash": "57a2b5de51f4",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-khl9oglldblfnop56fowvgsy0m06pngf",
@@ -16613,7 +16655,7 @@
         "spark"
       ],
       "_content_hash": "667a8bdd654d",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-xzjcog2hfczlxxp12cfy3x6zdycr1ogc",
@@ -17528,7 +17570,7 @@
         "apache-spark"
       ],
       "_content_hash": "99853a2065e3",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-0blhqx9yhxdhxsmy9fq11ppgg9k0v83j",
@@ -18152,7 +18194,7 @@
         "apache"
       ],
       "_content_hash": "ace6d952b2c1",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-yrbo7wz4y56ytxf448lsogh6rcp20lz8",
@@ -20164,7 +20206,7 @@
         "data-type"
       ],
       "_content_hash": "6c507708e8ac",
-      "initiative_id": "spark-init-spark-ml-zxdn5hj7tb0zb21b4xxzfxz717sx31fj"
+      "initiative_id": "spark-init-spark-jira-SPARK-51162"
     },
     {
       "id": "spark-ml-27lml8r0tj2vqvbzkktkb6wwsj2n6hlh",
@@ -20283,7 +20325,7 @@
         "time"
       ],
       "_content_hash": "7e6ee386c637",
-      "initiative_id": "spark-init-spark-ml-zxdn5hj7tb0zb21b4xxzfxz717sx31fj"
+      "initiative_id": "spark-init-spark-jira-SPARK-51162"
     },
     {
       "id": "spark-ml-3sx86qhnmot1p519lloyprxv9h7nt2xh",
@@ -20373,7 +20415,7 @@
         "targeting-apache"
       ],
       "_content_hash": "3f3c9ae05d5f",
-      "initiative_id": "spark-init-spark-ml-zxdn5hj7tb0zb21b4xxzfxz717sx31fj"
+      "initiative_id": "spark-init-spark-jira-SPARK-51162"
     },
     {
       "id": "spark-ml-2v585fl7zr5p2d1rrckoly4g8lywbp3g",
@@ -22118,7 +22160,7 @@
         "release-notes"
       ],
       "_content_hash": "66077141ace6",
-      "initiative_id": "spark-init-spark-ml-9kgvljw6q27d7b1tvqlll0tgbqtvf3ov"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-g6x3sqylvoyrcnwpfkhffh5fkbgnm6nm",
@@ -24626,7 +24668,7 @@
         "spark"
       ],
       "_content_hash": "bb2e07d0a0dc",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-w3v4fjk9lvxvp3lr5tngg0hvhfrkl5b0",
@@ -25714,7 +25756,7 @@
         "result"
       ],
       "_content_hash": "4b28b0ffadc3",
-      "initiative_id": "spark-init-spark-ml-5bkqlp3k2dpgpl24st4p4xtjqmcpd6nz"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-s9m1pvjogfwpkhjbythpojdvj05yylz7",
@@ -25780,7 +25822,7 @@
         "spark-jira"
       ],
       "_content_hash": "fcfe96f9a833",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-ztlwoz1v1sn81ssks12tb19x37zozxlz",
@@ -27138,7 +27180,7 @@
         "result"
       ],
       "_content_hash": "f47e09858f4a",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-kvcf74n603nspg4j7whhst06zdmk66th",
@@ -27256,7 +27298,7 @@
         "java-based-kubernetes"
       ],
       "_content_hash": "9726f0a6bbee",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-9f5z5lw2tg0yfvhwxvqspyyh45bppkf1",
@@ -30424,7 +30466,7 @@
         "release"
       ],
       "_content_hash": "11ef119282b3",
-      "initiative_id": "spark-init-spark-ml-qqny4lodp13wkljmrpxcl046x82qjdlt"
+      "initiative_id": "spark-init-spark-ml-f28h0brncmkoyv5mtsqtxx38hx309c2j"
     },
     {
       "id": "spark-ml-y6hby3k9nqds4fgx0b1w5yhhlqb2f7gb",
@@ -33476,7 +33518,7 @@
         "release"
       ],
       "_content_hash": "87cbc1c552f5",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-f28h0brncmkoyv5mtsqtxx38hx309c2j"
     },
     {
       "id": "spark-ml-jslhkh9sb5czvdsn7nz4t40xoyvznlc7",
@@ -35243,7 +35285,7 @@
         "announce-spark"
       ],
       "_content_hash": "00193636e2bd",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-n936z3211rw8z9t9gz6d0n47opvcfjo9",

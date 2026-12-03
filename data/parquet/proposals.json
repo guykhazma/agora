@@ -1,6 +1,6 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-02T00:52:05.958481+00:00",
+  "generated_at": "2026-12-03T05:59:23.176485+00:00",
   "total": 321,
   "proposals": [
     {
@@ -3114,6 +3114,60 @@
       "initiative_id": "parquet-init-parquet-gh-m5"
     },
     {
+      "id": "parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls",
+      "source": "mailing_list",
+      "kind": "thread",
+      "title": "Re: [DISCUSS] Ambiguity in the FILE logical type when inline and uri are both set",
+      "url": "https://lists.apache.org/thread/wrr34ljw13ktx59rsoxzywxq8w24dhls",
+      "author": "Andrew Lamb via dev <de...@parquet.apache.org>",
+      "state": "open",
+      "created_at": "2026-12-02T19:13:11+00:00",
+      "updated_at": "2026-12-02T19:13:11+00:00",
+      "body": "I took a look at the PRs too -- I agree that option 2 (aka https://github.com/apache/parquet-format/pull/644) seems reasonable to me\n\nI also think option 1 is effectively a spec change from the current wording. \n\nSpecifically if the referenced file is modified or removed out from under a Parquet that refers to it, I can see different systems wanting to handle it differently (try to use inline value, return a 404/500 type error,  or some application specific retry, etc)\n\nAndrew\n\nOn 2026/11/20 14:23:48 Divjot Arora via dev wrote:\n> Thanks for opening the PRs, Stefan. I don't agree with option 1 as it's an\n> incompatible change. I'm fine with either 2 or 3, with\n> a slight preference for (3) as a simple spec clarification / warning that\n> everything is undefined if the bytes of the remote file\n> change and it's up to engines to impose stricter semantics if they wish\n> (e.g. always require checksums).\n> \n> Best,\n> Div\n> \n> On Fri, Nov 20, 2026 at 2:37\u202fPM Stefan Grafberger via dev <\n> dev@parquet.apache.org> wrote:\n> \n> > Hi all,\n> >\n> > Thanks for all the input so far. We discussed this further at the\n> > community sync on Wednesday. As I understood it, opinions were mixed\n> > on whether the spec should define whether inline or uri takes\n> > precedence, but there seemed to be general agreement that a spec\n> > clarification is reasonable.\n> >\n> > To recap the problem: today, a value with both inline and a locator\n> > can resolve to different bytes in different readers once the\n> > referenced data changes. The current wording can also be read as\n> > producers guaranteeing that inline and the referenced data always\n> > match, which is often out of their control.\n> >\n> > As agreed at the sync, I've opened two draft PRs side by side, so we\n> > can compare the alternatives and discuss their exact wording:\n> >\n> > Option A [1] (reworked from the earlier draft): if inline and a\n> > locator are both set, readers resolve the value from inline.\n> >\n> > Option B [2]: readers may st",
+      "labels": [],
+      "linked_resources": [
+        {
+          "url": "https://github.com/apache/parquet-format/pull/644",
+          "kind": "github_pr"
+        },
+        {
+          "url": "https://github.com/apache/parquet-format/pull/635",
+          "kind": "github_pr"
+        },
+        {
+          "url": "https://github.com/apache/parquet-format/pull/585",
+          "kind": "github_pr"
+        },
+        {
+          "url": "https://github.com/apache/parquet-format/pull/603",
+          "kind": "github_pr"
+        },
+        {
+          "url": "https://github.com/hardwood-hq/hardwood/pull/1494",
+          "kind": "github_pr"
+        },
+        {
+          "url": "https://github.com/apache/parquet-testing/pull/128",
+          "kind": "github_pr"
+        }
+      ],
+      "llm_summary": "The discussion centers on how Parquet should resolve a FILE logical type when both inline data and a URI are present. Participants consider three options: making inline data take precedence, treating the situation as a spec change, or simply adding a warning that behavior is undefined if the referenced file changes. The consensus leans toward a clarification (option\u202f3) or inline precedence (option\u202f2).",
+      "llm_status": "discussion",
+      "comment_count": 9,
+      "participant_count": 1,
+      "llm_key_points": [],
+      "llm_topics": [],
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
+      "_content_hash": "8eb56c9d8459",
+      "observed_history": [],
+      "initiative_id": "parquet-init-parquet-ml-3h0ybjk5bg22msl1czvtjymmppllg59b"
+    },
+    {
       "id": "parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
       "source": "mailing_list",
       "kind": "thread",
@@ -3217,69 +3271,6 @@
       "llm_title": "FastLanes for Parquet: Benchmark results",
       "observed_history": [],
       "initiative_id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533"
-    },
-    {
-      "id": "parquet-ml-yrghnfgghh6l86vg8hfhovo655c9qwtq",
-      "source": "mailing_list",
-      "kind": "thread",
-      "title": "[DISCUSS] Ambiguity in the FILE logical type when inline and uri are both set",
-      "url": "https://lists.apache.org/thread/yrghnfgghh6l86vg8hfhovo655c9qwtq",
-      "author": "Stefan Grafberger via dev <de...@parquet.apache.org>",
-      "state": "open",
-      "created_at": "2026-11-03T13:19:10+00:00",
-      "updated_at": "2026-11-20T14:23:48+00:00",
-      "body": "Hi all,\n\nWhile preparing support for the FILE logical type, we found that a value\nwith both inline and uri set can resolve to different bytes in different\nengines while all of them remain spec compliant. For example, if the object\nat uri is overwritten after the value is written, one reader returns the\ninline bytes and another returns the new object. We want our behavior to\nmatch other engines, so we'd like the spec to define which bytes such a\nvalue resolves to.\n\nWe propose restoring the meaning from the original FILE PR [1]: if inline\nis set, it supplies the bytes, and any locator fields that are set (uri,\noffset, size) are provenance only. This keeps the clarification from [2]\nthat inline and a locator may both be set, so inline can still serve as a\ncached copy of the referenced bytes. We'd also like to allow size with\ninline alone, as its length, so readers can get it without reading the\ninline bytes. When inline and uri are both set, we'd specify that checksum,\nlike the locator, describes the source at uri as it was when inline was\ncopied from it, which the spec currently leaves open. I opened a draft PR\nwith the corresponding changes at [3].\n\nWe also considered making inline and the locator fields mutually exclusive,\nbut that would make values invalid that current writers already produce\n(for example, Hardwood [4] and the proposed parquet-testing fixtures [5])\nand would remove the only way to record where an inline copy came from, for\nuse cases like finding every copy of a file for a deletion request or\nexplicitly refreshing an inline copy from its source. \"Inline wins\"\ninvalidates no data and only narrows what readers may return.\n\nLooking forward to hearing your thoughts.\n\nThanks,\nStefan\n\n[1] https://github.com/apache/parquet-format/pull/585\n[2] https://github.com/apache/parquet-format/pull/603\n[3] https://github.com/apache/parquet-format/pull/635\n[4] https://github.com/hardwood-hq/hardwood/pull/1494\n[5] https://github.com/apache/parquet-testing/pull/128\n",
-      "labels": [],
-      "linked_resources": [
-        {
-          "url": "https://github.com/apache/parquet-format/pull/585",
-          "kind": "github_pr"
-        },
-        {
-          "url": "https://github.com/apache/parquet-format/pull/603",
-          "kind": "github_pr"
-        },
-        {
-          "url": "https://github.com/apache/parquet-format/pull/635",
-          "kind": "github_pr"
-        },
-        {
-          "url": "https://github.com/hardwood-hq/hardwood/pull/1494",
-          "kind": "github_pr"
-        },
-        {
-          "url": "https://github.com/apache/parquet-testing/pull/128",
-          "kind": "github_pr"
-        },
-        {
-          "url": "https://github.com/apache/parquet-format/pull/644",
-          "kind": "github_pr"
-        }
-      ],
-      "llm_summary": "The discussion centers on how a FILE logical type value with both inline data and a URI locator should be interpreted, as different readers can return different bytes if the external file changes. The proposal is that inline data takes precedence, with locator fields serving only provenance, and that the spec be clarified to prevent inconsistent results. Participants largely agree that a spec clarification is needed while maintaining backward compatibility.",
-      "llm_status": "discussion",
-      "comment_count": 9,
-      "participant_count": 7,
-      "summary_generation": {
-        "method": "llm",
-        "provider": "groq",
-        "model": "openai/gpt-oss-20b",
-        "prompt_version": 1
-      },
-      "llm_key_points": [
-        "Inline data should take precedence over locator fields",
-        "Locator fields serve provenance only when inline is present",
-        "Spec clarification needed to avoid inconsistent reader results"
-      ],
-      "llm_topics": [
-        "file-logical-type",
-        "spec-clarification",
-        "data-provenance"
-      ],
-      "llm_title": "Ambiguity in FILE type when inline and uri set",
-      "_content_hash": "85a568e1622a",
-      "observed_history": [],
-      "initiative_id": "parquet-init-parquet-ml-3h0ybjk5bg22msl1czvtjymmppllg59b"
     },
     {
       "id": "parquet-ml-4g8ng2mbrzj01g43dp8fcx7dz49rs529",

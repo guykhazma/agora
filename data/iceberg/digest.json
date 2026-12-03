@@ -1,5 +1,5 @@
 {
-  "summary": "This document records the Iceberg Spark integration updates, covering new features such as DSv2 validation, geometry bounds in Parquet writers, and runtime filtering improvements, along with bug fixes for ORC variant handling and vectorized reads. Proponents cite benefits such as faster streaming writes, cheaper retry logic, and encrypted table support, while concerns center on interoperability and catalog lock\u2011in. The proposal calls for updates to the table spec and REST API to allow optional metadata locations and clarify export mechanisms. The thread explores how Iceberg should define determinism for UDFs used in stored expressions, highlighting the need for consistent results across engines for checks, stats, and derived columns.",
+  "summary": "This document records the Iceberg Spark integration updates, covering new features such as DSv2 validation, geometry bounds in Parquet writers, and runtime filtering improvements, along with bug fixes for ORC variant handling and vectorized reads. Participants highlight interoperability concerns and suggest updating the table and REST specs, providing API endpoints (e.g., unregisterTable) to retrieve or materialize metadata, and ensuring compatibility with existing clients. Subsequent PRs will address remaining parsers, REST codecs, and the Jackson 3 implementation, aiming to resolve compatibility issues for Quarkus 4 and the Polaris community. The thread discusses ensuring cross-engine determinism for stored expressions by explicitly recording session-dependent values such as time zone, locale, and other context.",
   "highlights": [
     {
       "text": "This document records the Iceberg Spark integration updates, covering new features such as DSv2 validation, geometry bounds in Parquet writers, and runtime filt\u2026",
@@ -12,32 +12,32 @@
       ]
     },
     {
-      "text": "Apache Iceberg has re-enabled publishing of its rest-fixture Docker image, releasing a new latest tag that includes cleaned packaging, updated LICENSE/NOTICE fi\u2026",
-      "sources": [
-        {
-          "id": "iceberg-ml-4ymd61bv46qhwxcv5c0kp9g84qx6726y",
-          "title": "[FYI] apache/iceberg-rest-fixture Docker image publishing is re-enabled",
-          "url": "https://lists.apache.org/thread/4ymd61bv46qhwxcv5c0kp9g84qx6726y"
-        }
-      ]
-    },
-    {
-      "text": "The thread discusses the maintenance cost of non\u2011overlapping region files in the index spec, noting that hot keys and spread writes can trigger costly rewrites.\u2026",
-      "sources": [
-        {
-          "id": "iceberg-ml-6hmhsmtzsz9not6lo4do5kp2o520651r",
-          "title": "[DISCUSS] Index maintenance trade-offs with non-overlapping region files",
-          "url": "https://lists.apache.org/thread/6hmhsmtzsz9not6lo4do5kp2o520651r"
-        }
-      ]
-    },
-    {
-      "text": "The discussion focuses on making the metadata.json file optional in Iceberg storage to speed up commits, reduce I/O, and enhance security by keeping metadata ca\u2026",
+      "text": "The discussion proposes removing the requirement to write a metadata.json file to storage on every commit, aiming to speed up streaming and high-frequency write\u2026",
       "sources": [
         {
           "id": "iceberg-ml-tmtd2vobcwsqkgosobbdsl8rsytvmypw",
           "title": "[DISCUSS] Making metadata.json optional in storage",
           "url": "https://lists.apache.org/thread/tmtd2vobcwsqkgosobbdsl8rsytvmypw"
+        }
+      ]
+    },
+    {
+      "text": "The discussion revolves around adding native vector type support to Iceberg, with participants debating whether to treat vectors as primitive types and how to h\u2026",
+      "sources": [
+        {
+          "id": "iceberg-ml-p8v2l2qb5tw8j6ppm76s6fqbxosgj72x",
+          "title": "Re: Extend Thur's biweekly sync to both File and Vector types (starting Oct 8)",
+          "url": "https://lists.apache.org/thread/p8v2l2qb5tw8j6ppm76s6fqbxosgj72x"
+        }
+      ]
+    },
+    {
+      "text": "Fokko highlights the surge of AI-generated pull requests in PyIceberg, noting the strain on reviewers and the lack of AI disclosure. The community agrees on ado\u2026",
+      "sources": [
+        {
+          "id": "iceberg-ml-tj5spv4w2xzbommyqrqvf5347y024h47",
+          "title": "[DISCUSS] AI Generated contributions",
+          "url": "https://lists.apache.org/thread/tj5spv4w2xzbommyqrqvf5347y024h47"
         }
       ]
     }
@@ -47,12 +47,12 @@
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-02T00:57:43.806256+00:00",
-  "item_count": 12,
+  "generated_at": "2026-12-03T06:01:53.856688+00:00",
+  "item_count": 10,
   "period": "last_7_days",
   "coverage": {
-    "from": "2026-11-25",
-    "to": "2026-12-02",
-    "thread_count": 12
+    "from": "2026-12-02",
+    "to": "2026-12-03",
+    "thread_count": 10
   }
 }

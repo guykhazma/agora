@@ -1,12 +1,12 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-04T06:39:08.661585+00:00",
+  "generated_at": "2026-12-05T14:58:38.024694+00:00",
   "total": 85,
   "initiatives": [
     {
       "id": "parquet-init-parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls",
       "title": "How should readers behave with unsupported format versions?",
-      "summary": "The initiative focuses on clarifying the FILE logical type precedence, defining how readers should handle unsupported format versions, and outlining the new features introduced in Parquet Format 2.14.0. Discussions also touch on open spec questions for ALP and plans to promote these updates through blog posts.",
+      "summary": "",
       "status": "discussion",
       "key_points": [],
       "proposal_ids": [
@@ -28,12 +28,12 @@
     {
       "id": "parquet-init-parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
       "title": "Parquet Size Recommendations",
-      "summary": "The initiative seeks to modernize Parquet\u2019s size recommendations by replacing the outdated 512\u202fMB\u20131\u202fGB row group guideline with a set of trade\u2011offs that account for pruning, parallelism, writer memory, and footer size. It also proposes dropping the 8\u202fKB page size recommendation, arguing that such a small page hurts compression, and instead offers guidance on selecting page sizes that balance compression and performance.",
+      "summary": "The initiative proposes updating Parquet configuration guidelines by replacing the outdated 512\u202fMB\u20131\u202fGB row group recommendation with a set of trade\u2011offs that consider pruning, parallelism, writer memory, and footer size, while also removing the 8\u202fKB page size recommendation in favor of guidance on more suitable page sizes for compression.",
       "status": "discussion",
       "key_points": [
-        "Reevaluate row group size using pruning, parallelism, writer memory, and footer size trade\u2011offs",
-        "Remove the 8\u202fKB page size recommendation due to poor compression efficiency",
-        "Provide new guidance on appropriate page sizes to balance compression and performance"
+        "Replace 512\u202fMB\u20131\u202fGB row group recommendation with trade\u2011offs based on pruning, parallelism, writer memory, and footer size",
+        "Remove the 8\u202fKB page size recommendation and provide guidance on larger, more efficient page sizes",
+        "Emphasize compression effectiveness and overall performance in the new recommendations"
       ],
       "proposal_ids": [
         "parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
@@ -49,10 +49,14 @@
     },
     {
       "id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533",
-      "title": "SERIALIZED_VALUE logical type for serialized messages",
-      "summary": "",
-      "status": "discussion",
-      "key_points": [],
+      "title": "Parquet Logical Types & Encodings",
+      "summary": "The initiative expands Parquet with new logical types for storing serialized messages and file metadata, introduces advanced encodings such as ALP, PFOR, FSST, and OnPair, and proposes structural changes like page\u2011first layout and non\u2011contiguous pages to improve compression, decoding speed, and metadata handling.",
+      "status": "released",
+      "key_points": [
+        "New logical types for serialized messages and file metadata",
+        "Advanced encodings (ALP, PFOR, FSST, OnPair) for better compression and speed",
+        "Structural and metadata enhancements (page\u2011first layout, non\u2011contiguous pages, metadata evolution)"
+      ],
       "proposal_ids": [
         "parquet-repo-apache%2Fparquet-format-gh-i640",
         "parquet-repo-apache%2Fparquet-format-gh-i533",
@@ -165,10 +169,15 @@
     },
     {
       "id": "parquet-init-parquet-ml-m3gs0h5qqd14j45pfktxxjk0q621qshb",
-      "title": "Page sizes in OffsetIndex",
-      "summary": "The initiative focuses on improving Parquet\u2019s metadata and indexing to enhance query performance and reduce memory usage. Proposals include extending the OffsetIndex with page size information",
+      "title": "Parquet Index Optimization",
+      "summary": "The initiative focuses on improving Parquet\u2019s metadata handling by adding page size information to the OffsetIndex, introducing a lightweight byte\u2011offset index for column metadata, and enabling page\u2011level GEO statistics to boost query performance. It also considers deprecating rarely used fields such as file_path and file_offset in the footer and column chunk structures to streamline the format.",
       "status": "discussion",
-      "key_points": [],
+      "key_points": [
+        "Add page size info to OffsetIndex for memory bounding",
+        "Introduce compact byte\u2011offset index alongside Thrift footer",
+        "Enable page\u2011level GEO statistics for faster pruning",
+        "Deprecate unused file_path and file_offset fields"
+      ],
       "proposal_ids": [
         "parquet-ml-m3gs0h5qqd14j45pfktxxjk0q621qshb",
         "parquet-ml-czm2bk45wwtkhhpqxqvmx9dk5wkwk1kt",

@@ -1,5 +1,5 @@
 {
-  "summary": "This document records the Iceberg Spark integration updates, covering new features such as DSv2 validation, geometry bounds in Parquet writers, and runtime filtering improvements, along with bug fixes for ORC variant handling and vectorized reads. Vote in progress: 0 binding +1, 2 non-binding +1 The discussion highlights a surge in AI-generated pull requests, raising concerns about quality and resource strain. The discussion explores removing the mandatory storage of metadata.json on every commit to speed up writes and reduce I/O, while allowing catalogs to control metadata access and support encryption. The discussion focuses on adding Spark 4.2 runtime jars to Iceberg 1.13, noting that the build is ready but two bugs need review and a comprehensive smoke test is required.",
+  "summary": "This document records the Iceberg Spark integration updates, covering new features such as DSv2 validation, geometry bounds in Parquet writers, and runtime filtering improvements, along with bug fixes for ORC variant handling and vectorized reads. It also outlines upcoming release decisions and pending items for Spark 4.2, serving as a reference for community sync meetings. Anurag Mantripragada is coordinating the 1.13 milestone for Apache Iceberg, setting freeze dates and reviewing PRs to ensure only critical work remains. Participants highlight encryption, interoperability, and catalog migration concerns, proposing use of unregisterTable and loadTable endpoints to materialize metadata when needed.",
   "highlights": [
     {
       "text": "This document records the Iceberg Spark integration updates, covering new features such as DSv2 validation, geometry bounds in Parquet writers, and runtime filt\u2026",
@@ -12,32 +12,32 @@
       ]
     },
     {
-      "text": "Vote in progress: 0 binding +1, 2 non-binding +1",
-      "sources": [
-        {
-          "id": "iceberg-ml-m3jkcmxbdylgblh005sg1kc0y9l8w0qh",
-          "title": "`[VOTE] Table spec changes to forbid writing ORC files in V4`",
-          "url": "https://lists.apache.org/thread/m3jkcmxbdylgblh005sg1kc0y9l8w0qh"
-        }
-      ]
-    },
-    {
-      "text": "The discussion highlights a surge in AI-generated pull requests, raising concerns about quality and resource strain. Participants advocate adopting a DataFusion\u2026",
-      "sources": [
-        {
-          "id": "iceberg-ml-tj5spv4w2xzbommyqrqvf5347y024h47",
-          "title": "[DISCUSS] AI Generated contributions",
-          "url": "https://lists.apache.org/thread/tj5spv4w2xzbommyqrqvf5347y024h47"
-        }
-      ]
-    },
-    {
-      "text": "The discussion outlines three kinds of deletion vector conflicts in Iceberg: duplicate deletes, updates/merges, and compaction against deletes/updates. Phase\u202f1 \u2026",
+      "text": "The discussion outlines three types of deletion\u2011vector conflicts in Iceberg and proposes a phased solution: first allowing compactions to survive concurrent del\u2026",
       "sources": [
         {
           "id": "iceberg-ml-9xdsxqopty496fqptxznyhh0ptlj6lxf",
           "title": "Re: DISCUSS] Resolving compaction conflicts with concurrent deletion vectors",
           "url": "https://lists.apache.org/thread/9xdsxqopty496fqptxznyhh0ptlj6lxf"
+        }
+      ]
+    },
+    {
+      "text": "Anurag Mantripragada is coordinating the 1.13 milestone for Apache Iceberg, setting freeze dates and reviewing PRs to ensure only critical work remains. He requ\u2026",
+      "sources": [
+        {
+          "id": "iceberg-ml-h0jxqv7067q3vzdd9r6p3pnn7gqv6jlq",
+          "title": "Re: [DISCUSS] Iceberg 1.13 release (Java)",
+          "url": "https://lists.apache.org/thread/h0jxqv7067q3vzdd9r6p3pnn7gqv6jlq"
+        }
+      ]
+    },
+    {
+      "text": "Vote in progress: 2 binding +1, 4 non-binding +1",
+      "sources": [
+        {
+          "id": "iceberg-ml-m3jkcmxbdylgblh005sg1kc0y9l8w0qh",
+          "title": "`[VOTE] Table spec changes to forbid writing ORC files in V4`",
+          "url": "https://lists.apache.org/thread/m3jkcmxbdylgblh005sg1kc0y9l8w0qh"
         }
       ]
     }
@@ -47,12 +47,12 @@
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-04T06:41:13.756921+00:00",
+  "generated_at": "2026-12-05T15:00:46.816773+00:00",
   "item_count": 10,
   "period": "last_7_days",
   "coverage": {
     "from": "2026-12-02",
-    "to": "2026-12-04",
+    "to": "2026-12-05",
     "thread_count": 10
   }
 }

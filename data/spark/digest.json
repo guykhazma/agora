@@ -1,58 +1,65 @@
 {
-  "summary": "It supports FLOAT and DOUBLE coordinates, requires the exact dimension at type definition, and uses Spark\u2019s existing array representation without adding new storage or indexing mechanisms. Vote in progress: 0 binding +1, 16 non-binding +1 The discussion focuses on a SPIP to simplify AI inference within Apache Spark, outlining plans to finalize API signatures, add OpenAI-compatible backend support, and implement concurrency controls and robust execution semantics. The discussion proposes setting up the first Spark community sync on Nov 30, 2026, with a suggested agenda covering recent changes, SPIPs, release status, and an open floor. The discussion proposes using the ADBC specification to enable per-partition reads in Spark Connect, thereby reducing the driver bottleneck and improving performance for parallel data fetching.",
+  "summary": "Recent discussions in Spark focus on enriching the SQL type system with new vector and high\u2011precision timestamp types, while also targeting performance and reliability improvements.  Proposals cover lazy Parquet column materialization, remote shuffle storage, and graceful shutdown of Structured Streaming jobs, all aimed at making Spark more efficient and easier to debug.",
   "highlights": [
     {
-      "text": "The proposal seeks to boost Apache Spark performance for small datasets in local mode, targeting laptops and individual users. It outlines optimizations for sin\u2026",
-      "sources": [
-        {
-          "id": "spark-jira-SPARK-56978",
-          "title": "SPIP: Faster queries in local laptop mode for Apache Spark",
-          "url": "https://issues.apache.org/jira/browse/SPARK-56978"
-        }
-      ]
-    },
-    {
-      "text": "The proposal introduces a new Spark SQL data type, VECTOR(n, type), for dense numeric vectors of fixed dimension, intended for embeddings and vector search. It \u2026",
+      "text": "Spark is proposing a new fixed\u2011dimension VECTOR(n, type) data type for dense numeric vectors, intended for embeddings and vector search.",
       "sources": [
         {
           "id": "spark-jira-SPARK-58787",
           "title": "SPIP: Add a fixed-dimension numeric VECTOR data type",
           "url": "https://issues.apache.org/jira/browse/SPARK-58787"
+        },
+        {
+          "id": "spark-ml-tgbp1wlb0kjsf2psxh5rxr2dgrnpptjn",
+          "title": "Re: [DISCUSS] SPIP: Add a VECTOR data type",
+          "url": "https://lists.apache.org/thread/tgbp1wlb0kjsf2psxh5rxr2dgrnpptjn"
         }
       ]
     },
     {
-      "text": "The proposal introduces a join mechanism that performs on-demand key-based lookups against external storage instead of loading the entire static dataset for eac\u2026",
+      "text": "A new TIMESTAMP_NTZ(n), TIMESTAMP_LTZ(n), and TIMESTAMP(n) type with nanosecond precision is being introduced, allowing a precision parameter from 0 to 9.",
       "sources": [
         {
-          "id": "spark-jira-SPARK-60031",
-          "title": "SPIP: External Lookup Join",
-          "url": "https://issues.apache.org/jira/browse/SPARK-60031"
+          "id": "spark-jira-SPARK-56822",
+          "title": "SPIP: Timestamps with nanosecond precision",
+          "url": "https://issues.apache.org/jira/browse/SPARK-56822"
         }
       ]
     },
     {
-      "text": "Vote in progress: 0 binding +1, 16 non-binding +1",
+      "text": "The Parquet reader will be optimized by lazily materializing columns after filter evaluation, reducing unnecessary work.",
       "sources": [
         {
-          "id": "spark-ml-561o7gwkrt43k34cd15f17x58r2cn227",
-          "title": "Re: [VOTE][SPIP] Add the OBJECT data type",
-          "url": "https://lists.apache.org/thread/561o7gwkrt43k34cd15f17x58r2cn227"
+          "id": "spark-jira-SPARK-42256",
+          "title": "SPIP: Lazy Materialization for Parquet Read Performance Improvement",
+          "url": "https://issues.apache.org/jira/browse/SPARK-42256"
+        }
+      ]
+    },
+    {
+      "text": "Shuffle data will be persisted to remote storage instead of local disk, improving reliability and scalability in containerized environments.",
+      "sources": [
+        {
+          "id": "spark-jira-SPARK-25299",
+          "title": "Use remote storage for persisting shuffle data",
+          "url": "https://issues.apache.org/jira/browse/SPARK-25299"
         }
       ]
     }
   ],
   "generation": {
-    "method": "local",
+    "method": "llm",
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-06T14:55:50.152447+00:00",
-  "item_count": 12,
+  "generated_at": "2026-12-07T17:59:29.455110+00:00",
+  "item_count": 16,
   "period": "last_7_days",
   "coverage": {
-    "from": "2026-12-01",
-    "to": "2026-12-04",
-    "thread_count": 12
+    "from": "2026-12-02",
+    "to": "2026-12-07",
+    "thread_count": 16
   }
 }

@@ -1,6 +1,6 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-07T18:00:55.470479+00:00",
+  "generated_at": "2026-12-08T17:31:58.453721+00:00",
   "total": 321,
   "proposals": [
     {
@@ -3114,6 +3114,55 @@
       "initiative_id": "parquet-init-parquet-gh-m5"
     },
     {
+      "id": "parquet-ml-9rsjf7spn8yl8f50j1ftb920xwjfwtq7",
+      "source": "mailing_list",
+      "kind": "thread",
+      "title": "Re: [Discuss] I want to Break DataPageV2 Encryption in Parquet-Java",
+      "url": "https://lists.apache.org/thread/9rsjf7spn8yl8f50j1ftb920xwjfwtq7",
+      "author": "Russell Spitzer <ru...@gmail.com>",
+      "state": "open",
+      "created_at": "2026-12-08T16:20:57+00:00",
+      "updated_at": "2026-12-08T16:20:57+00:00",
+      "body": "Hi Xinli,\n\nSorry, I replied to this on the PR but not here, so here it is for the list.\n\nI have no problem with being clear about the CTR behavior, but I think we\nshould just break in this release rather than add an opt-out. Parquet-java\n1.18 is already reading files incorrectly: as long as the other\nimplementations exist, a 1.18 reader silently gets wrong nulls and values\nfrom any CTR-encrypted V2 file written by Arrow, parquet-rs, Go or Polars.\nAn opt-out would mean continuing to write files that nothing outside of\nparquet-java can read correctly. Someone who doesn't want the change can\nalways not upgrade to 1.19 until their readers are ready. Personally I'd\nlike to avoid options that are essentially \"keep insecure behavior.\"\n\nTo cover the rolling upgrade case (Prateek's point as well), I updated the\nREADME note in the PR to spell out exactly what happens and to give the\nupgrade order:\n\n\"Versions 1.18 and earlier cannot read the new pages: with AES_GCM_V1\ndecryption fails, and with AES_GCM_CTR_V1 they can return wrong values and\nnulls without an error. Upgrade readers to 1.19.0 before writers.\"\n\n1.19.0 readers handle both layouts, so upgrading readers first is always\nsafe.\n\nPR discussion: #3935\n<https://github.com/apache/parquet-java/pull/3935#discussion_r4590304207>\nREADME\nchange: #3935 <https://github.com/apache/parquet-java/pull/3935/files>\n\nDoes that address your concern, or do you think there is some other set of\nusers who would need the old layout? If you're ok with it, an approval on\nthe PR would be great, since a few folks are waiting on your sign-off\nbefore merging.\n\nThanks, Russell\n\nOn Mon, Nov 16, 2026 at 1:17\u202fPM Russell Spitzer <ru...@gmail.com>\nwrote:\n\n> I definitely want to move the \"V2Encrypted\" files into parquet-testing as\n> soon as we can get agreement here. I can also add some of our \"legacy\"\n> V2EncryptedPages into repo if we want to keep an artifact.\n>\n> On Mon, Nov 16, 2026 at 1:11\u202fPM PRATEEK GAUR <pr...@gmail.com> wrote:\n>\n>> Hi Russell,\n>>\n",
+      "labels": [],
+      "linked_resources": [
+        {
+          "url": "https://github.com/apache/parquet-java/pull/3935",
+          "kind": "github_pr"
+        },
+        {
+          "url": "https://github.com/apache/parquet-format/pull/637",
+          "kind": "github_pr"
+        },
+        {
+          "url": "https://github.com/apache/parquet-java/issues/3934",
+          "kind": "github_issue"
+        }
+      ],
+      "llm_summary": "The discussion proposes breaking DataPageV2 encryption in Parquet\u2011Java 1.19 to prevent incorrect reads by older readers. The change removes the opt\u2011out, requiring readers to upgrade before writers to avoid silent data corruption. The PR includes documentation updates and a clear upgrade order.",
+      "llm_status": "discussion",
+      "comment_count": 8,
+      "participant_count": 1,
+      "llm_key_points": [
+        "Propose breaking DataPageV2 encryption in release 1.19 to avoid insecure behavior",
+        "Readers must upgrade before writers to prevent data corruption"
+      ],
+      "llm_topics": [
+        "parquet-encryption",
+        "compatibility"
+      ],
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
+      "_content_hash": "283d2cbd64ac",
+      "llm_title": "Break DataPageV2 Encryption in Parquet-Java",
+      "observed_history": [],
+      "initiative_id": "parquet-init-parquet-ml-bqn0f3w7v6vw0wkw7vp9zvss1bk8hco7"
+    },
+    {
       "id": "parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls",
       "source": "mailing_list",
       "kind": "thread",
@@ -3358,56 +3407,6 @@
       "_content_hash": "603cd82b17b8",
       "observed_history": [],
       "initiative_id": "parquet-init-parquet-ml-m3gs0h5qqd14j45pfktxxjk0q621qshb"
-    },
-    {
-      "id": "parquet-ml-745yr5o51q3zf3xs5wd6lmm1zz4lj2ch",
-      "source": "mailing_list",
-      "kind": "thread",
-      "title": "[Discuss] I want to Break DataPageV2 Encryption in Parquet-Java",
-      "url": "https://lists.apache.org/thread/745yr5o51q3zf3xs5wd6lmm1zz4lj2ch",
-      "author": "Russell Spitzer <ru...@gmail.com>",
-      "state": "open",
-      "created_at": "2026-11-13T21:17:37+00:00",
-      "updated_at": "2026-11-16T19:17:24+00:00",
-      "body": "Hopefully this got your attention. I promise this is not an exaggeration. I\ndo want to break encryption in parquet-java but I promise it's for a good\nreason.\n\n*TLDR; Parquet-java is writing unencrypted levels with V2Pages, breaking\ncompatibility with all other Apache implementations. We should fix this\neven if it means breaking compatibility with older parquet-java readers.*\n\nSo first a quick story\n\nWhen modular encryption was introduced, it treated DataPageV1 as a nice\nblob of data. Levels and Values all lived together in a happy pile of data.\nEncryption took this happy pile of data and encrypted it all together, just\nlike compression. Whatever was compressed was encrypted.\n\nDataPageV2 is different: the levels are not compressed with the page\nvalues. A V2Page contains uncompressed levels, followed by compressed\nvalues. I do not think this was intentional, but the writer implementation\nin parquet-java re-used existing patterns, causing us to write unencrypted\nlevels alongside encrypted values. A V1 page is written with everything\nencrypted, a V2 page is written with the levels in plaintext.\n\nNow this would only be a minor security issue (Talk to your security team,\nit may be a bigger deal for you) except many implementations did this\ncorrectly.\n\nPME DataPageV2 Interop: Divergent encryption of rep/def levels between\nparquet-java and Arrow <https://github.com/apache/parquet-java/issues/3934>\n\nNow, Parquet-Java (and Trino to my knowledge) writes and reads V2Pages as\nif they don't have encrypted levels. However, Parquet-C++, Parquet-rs,\nParquet-Go, Polars, and DuckDB all write or read V2 pages as if the entire\npage is encrypted.\n\nSo there is essentially a fork now. Implementations either do not encrypt\nthe whole page or they do encrypt the whole page. This only affects\nencrypted columns written with V2 pages, which parquet-java doesn't write\nby default.\n\nMy suggestion is that we unify the two by breaking Parquet-Java's backward\ncompatibility. It's arguable that we are d",
-      "labels": [],
-      "linked_resources": [
-        {
-          "url": "https://github.com/apache/parquet-java/pull/3935",
-          "kind": "github_pr"
-        },
-        {
-          "url": "https://github.com/apache/parquet-format/pull/637",
-          "kind": "github_pr"
-        },
-        {
-          "url": "https://github.com/apache/parquet-java/issues/3934",
-          "kind": "github_issue"
-        }
-      ],
-      "llm_summary": "Parquet-Java currently writes DataPageV2 pages with unencrypted levels, causing incompatibility with other Apache implementations that encrypt the entire page. The discussion proposes breaking backward compatibility to encrypt the whole page, updating the spec, and implementing the fix in version 1.19.0.",
-      "llm_status": "discussion",
-      "comment_count": 8,
-      "participant_count": 5,
-      "summary_generation": {
-        "method": "llm",
-        "provider": "groq",
-        "model": "openai/gpt-oss-20b",
-        "prompt_version": 1
-      },
-      "llm_key_points": [
-        "Parquet-Java writes unencrypted levels in DataPageV2, breaking compatibility with other implementations",
-        "Proposal to encrypt entire DataPageV2 page and update spec, to be fixed in 1.19.0"
-      ],
-      "llm_topics": [
-        "encryption",
-        "data-page-v2",
-        "compatibility"
-      ],
-      "llm_title": "Fix DataPageV2 Encryption in Parquet-Java",
-      "_content_hash": "fa8f387fa8f7",
-      "observed_history": [],
-      "initiative_id": "parquet-init-parquet-ml-bqn0f3w7v6vw0wkw7vp9zvss1bk8hco7"
     },
     {
       "id": "parquet-ml-5xn8o9rvrv1rsjs811t2gn0tkjq0zl02",

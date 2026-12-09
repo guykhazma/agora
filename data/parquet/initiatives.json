@@ -1,12 +1,12 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-08T17:31:58.465221+00:00",
+  "generated_at": "2026-12-09T19:47:12.264604+00:00",
   "total": 85,
   "initiatives": [
     {
       "id": "parquet-init-parquet-ml-bqn0f3w7v6vw0wkw7vp9zvss1bk8hco7",
       "title": "Parquet versioning concrete proposal",
-      "summary": "The initiative focuses on streamlining Apache Parquet\u2019s release process",
+      "summary": "The initiative focuses on establishing a clear versioning scheme",
       "status": "discussion",
       "key_points": [],
       "proposal_ids": [
@@ -79,7 +79,7 @@
           "title": "\ufeffVersioning vote"
         }
       ],
-      "last_activity": "2026-12-08T16:20:57+00:00",
+      "last_activity": "2026-12-09T02:31:11+00:00",
       "signals": [
         "shared_doc",
         "cross_source",
@@ -91,10 +91,14 @@
     },
     {
       "id": "parquet-init-parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls",
-      "title": "How should readers behave with unsupported format versions?",
-      "summary": "The initiative focuses on clarifying ambiguities in the FILE logical type, defining reader behavior for unsupported format versions, and introducing new features in the upcoming Parquet 2.14.0 release. Discussions also cover open spec questions for ALP and plans to promote new types through blog posts.",
+      "title": "Parquet Format 2.14.0 Enhancements",
+      "summary": "The initiative focuses on resolving ambiguities in the FILE logical type, clarifying reader behavior for unsupported format versions, and introducing new features in the upcoming Parquet 2.14.0 release. Discussions also cover open spec questions for ALP and promoting new Variant and Geo types through blog posts.",
       "status": "discussion",
-      "key_points": [],
+      "key_points": [
+        "Resolve FILE logical type ambiguity by prioritizing inline values",
+        "Introduce new features in Parquet 2.14.0 such as chronological INT96 timestamps, adaptive lossless FP, Variant and Geo types",
+        "Address open spec questions for ALP and reader behavior for unsupported format versions"
+      ],
       "proposal_ids": [
         "parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls",
         "parquet-ml-7ghf93l0ss74l3k4jo9qc2bdmrmng3hm",
@@ -113,10 +117,14 @@
     },
     {
       "id": "parquet-init-parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
-      "title": "Update row group size recommendation",
-      "summary": "The initiative seeks to modernize Parquet configuration guidelines by revising the row group size recommendation and eliminating the outdated 8KB page size rule. It proposes new trade\u2011off based guidance that balances pruning, parallelism, writer memory, and footer size while encouraging larger page sizes for better compression.",
+      "title": "Parquet Size Recommendations",
+      "summary": "The initiative seeks to modernize Parquet\u2019s size guidelines by replacing the outdated 512\u202fMB\u20131\u202fGB row group recommendation with a nuanced set of trade\u2011offs that balance pruning, parallelism, writer memory, and footer size. It also proposes eliminating the 8\u202fKB page size rule, offering instead flexible guidance on optimal page sizing for compression and performance.",
       "status": "discussion",
-      "key_points": [],
+      "key_points": [
+        "Replace 512\u202fMB\u20131\u202fGB row group recommendation with trade\u2011offs for pruning, parallelism, writer memory, and footer size",
+        "Remove the 8\u202fKB page size rule and provide flexible guidance on page sizing",
+        "Aim to improve performance and documentation for Parquet users"
+      ],
       "proposal_ids": [
         "parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
         "parquet-ml-4g8ng2mbrzj01g43dp8fcx7dz49rs529"
@@ -132,8 +140,8 @@
     {
       "id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533",
       "title": "SERIALIZED_VALUE logical type for serialized messages",
-      "summary": "",
-      "status": "discussion",
+      "summary": "The initiative expands Parquet\u2019s schema expressiveness by adding logical types for serialized messages and file metadata, while introducing new lossless and efficient encodings such as ALP, FSST, and PFOR. It also proposes structural changes like a page\u2011first layout and non\u2011contiguous pages to improve compression, decoding speed, and memory usage.",
+      "status": "released",
       "key_points": [],
       "proposal_ids": [
         "parquet-repo-apache%2Fparquet-format-gh-i640",
@@ -247,14 +255,13 @@
     },
     {
       "id": "parquet-init-parquet-ml-m3gs0h5qqd14j45pfktxxjk0q621qshb",
-      "title": "Parquet Index & Metadata Enhancements",
-      "summary": "The initiative focuses on improving Parquet\u2019s indexing and metadata handling to enhance query performance and reduce memory usage. It proposes adding page size information to the OffsetIndex, introducing a lightweight byte-offset index for column metadata, enabling page-level GEO statistics, and deprecating rarely used fields such as file_path and file_offset.",
+      "title": "Parquet Metadata Enhancements",
+      "summary": "The initiative focuses on improving the Parquet format by adding page size information to the OffsetIndex, introducing a lightweight byte\u2011offset index that complements the existing Thrift footer, and enabling page\u2011level GEO statistics while deprecating rarely used fields. These changes aim to reduce memory usage, improve query performance, and streamline the file schema.",
       "status": "discussion",
       "key_points": [
-        "Add page size info to OffsetIndex for memory bounds",
-        "Introduce lightweight byte-offset index for column metadata",
-        "Enable page-level GEO statistics for better pruning",
-        "Deprecate unused file_path and file_offset fields"
+        "Add page size metadata to OffsetIndex for memory bounding",
+        "Introduce a lightweight byte\u2011offset index alongside the Thrift footer",
+        "Enable page\u2011level GEO statistics and deprecate unused fields"
       ],
       "proposal_ids": [
         "parquet-ml-m3gs0h5qqd14j45pfktxxjk0q621qshb",

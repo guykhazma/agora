@@ -1,6 +1,6 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-08T17:31:58.453721+00:00",
+  "generated_at": "2026-12-09T19:47:12.250318+00:00",
   "total": 321,
   "proposals": [
     {
@@ -3122,7 +3122,7 @@
       "author": "Russell Spitzer <ru...@gmail.com>",
       "state": "open",
       "created_at": "2026-12-08T16:20:57+00:00",
-      "updated_at": "2026-12-08T16:20:57+00:00",
+      "updated_at": "2026-12-09T02:31:11+00:00",
       "body": "Hi Xinli,\n\nSorry, I replied to this on the PR but not here, so here it is for the list.\n\nI have no problem with being clear about the CTR behavior, but I think we\nshould just break in this release rather than add an opt-out. Parquet-java\n1.18 is already reading files incorrectly: as long as the other\nimplementations exist, a 1.18 reader silently gets wrong nulls and values\nfrom any CTR-encrypted V2 file written by Arrow, parquet-rs, Go or Polars.\nAn opt-out would mean continuing to write files that nothing outside of\nparquet-java can read correctly. Someone who doesn't want the change can\nalways not upgrade to 1.19 until their readers are ready. Personally I'd\nlike to avoid options that are essentially \"keep insecure behavior.\"\n\nTo cover the rolling upgrade case (Prateek's point as well), I updated the\nREADME note in the PR to spell out exactly what happens and to give the\nupgrade order:\n\n\"Versions 1.18 and earlier cannot read the new pages: with AES_GCM_V1\ndecryption fails, and with AES_GCM_CTR_V1 they can return wrong values and\nnulls without an error. Upgrade readers to 1.19.0 before writers.\"\n\n1.19.0 readers handle both layouts, so upgrading readers first is always\nsafe.\n\nPR discussion: #3935\n<https://github.com/apache/parquet-java/pull/3935#discussion_r4590304207>\nREADME\nchange: #3935 <https://github.com/apache/parquet-java/pull/3935/files>\n\nDoes that address your concern, or do you think there is some other set of\nusers who would need the old layout? If you're ok with it, an approval on\nthe PR would be great, since a few folks are waiting on your sign-off\nbefore merging.\n\nThanks, Russell\n\nOn Mon, Nov 16, 2026 at 1:17\u202fPM Russell Spitzer <ru...@gmail.com>\nwrote:\n\n> I definitely want to move the \"V2Encrypted\" files into parquet-testing as\n> soon as we can get agreement here. I can also add some of our \"legacy\"\n> V2EncryptedPages into repo if we want to keep an artifact.\n>\n> On Mon, Nov 16, 2026 at 1:11\u202fPM PRATEEK GAUR <pr...@gmail.com> wrote:\n>\n>> Hi Russell,\n>>\n",
       "labels": [],
       "linked_resources": [
@@ -3139,16 +3139,17 @@
           "kind": "github_issue"
         }
       ],
-      "llm_summary": "The discussion proposes breaking DataPageV2 encryption in Parquet\u2011Java 1.19 to prevent incorrect reads by older readers. The change removes the opt\u2011out, requiring readers to upgrade before writers to avoid silent data corruption. The PR includes documentation updates and a clear upgrade order.",
+      "llm_summary": "The discussion focuses on breaking compatibility for CTR\u2011encrypted DataPageV2 files in Parquet\u2011Java 1.19, removing the opt\u2011out and requiring readers to upgrade before writers. The PR updates the README with clear upgrade instructions and seeks sign\u2011off from reviewers. The goal is to avoid insecure behavior and ensure correct decryption across implementations.",
       "llm_status": "discussion",
-      "comment_count": 8,
-      "participant_count": 1,
+      "comment_count": 2,
+      "participant_count": 2,
       "llm_key_points": [
-        "Propose breaking DataPageV2 encryption in release 1.19 to avoid insecure behavior",
-        "Readers must upgrade before writers to prevent data corruption"
+        "Breaking compatibility for CTR encryption in 1.19",
+        "Updating README with upgrade order",
+        "Seeking approval to merge"
       ],
       "llm_topics": [
-        "parquet-encryption",
+        "encryption",
         "compatibility"
       ],
       "summary_generation": {
@@ -3157,7 +3158,7 @@
         "model": "openai/gpt-oss-20b",
         "prompt_version": 1
       },
-      "_content_hash": "283d2cbd64ac",
+      "_content_hash": "a37fdde6836a",
       "llm_title": "Break DataPageV2 Encryption in Parquet-Java",
       "observed_history": [],
       "initiative_id": "parquet-init-parquet-ml-bqn0f3w7v6vw0wkw7vp9zvss1bk8hco7"

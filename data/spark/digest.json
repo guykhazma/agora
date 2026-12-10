@@ -1,6 +1,26 @@
 {
-  "summary": "Spark proposes a native UUID data type to replace string or binary representations, offering 16\u2011byte canonical storage, built\u2011in functions (uuidv4, uuidv7, extraction), and full SQL support. It supports FLOAT and DOUBLE coordinates, requires the exact dimension at type definition, and uses Spark\u2019s existing array representation without adding new storage or indexing mechanisms. It introduces an internal shutdown trigger that waits a short period (e.g., 2 seconds) to ensure all processing completes before stopping the query, thereby preventing data loss or orphaned transactions. Vote in progress: 0 binding +1, 16 non-binding +1 The discussion outlines the next steps for the AI Functions SPIP, focusing on finalizing API signatures, building a pluggable backend with OpenAI-compatible endpoints, and implementing concurrency controls to manage rate limits and executor load.",
+  "summary": "It highlights the need for small additions to Spark Connect, such as parallel read support, to avoid bottlenecks and ensure secure separation of user code from data access. Spark proposes a native UUID data type to replace string or binary representations, offering 16\u2011byte canonical storage, built\u2011in functions (uuidv4, uuidv7, extraction), and full SQL support. It introduces an internal shutdown trigger that waits a short period (e.g., 2 seconds) to ensure all processing completes before stopping the query, thereby preventing data loss or orphaned transactions. It highlights the need for parallel read support to avoid driver bottlenecks and suggests an alternative of materializing results to storage if Spark Connect enhancements are not adopted.",
   "highlights": [
+    {
+      "text": "The Spark Connect Gateway, which bundles cryptographic libraries in its container image, is preparing its first release. The author is asking whether the gatewa\u2026",
+      "sources": [
+        {
+          "id": "spark-ml-jbs0p9l3hx1oyrc9htv24626yyr7c36l",
+          "title": "Re: [DISCUSS] Does Spark Connect Gateway need to go through the ASF export process?",
+          "url": "https://lists.apache.org/thread/jbs0p9l3hx1oyrc9htv24626yyr7c36l"
+        }
+      ]
+    },
+    {
+      "text": "The discussion proposes using Spark Connect as a bridge between untrusted compute and a trusted enforcement layer to support fine\u2011grained access controls (FGAC)\u2026",
+      "sources": [
+        {
+          "id": "spark-ml-1p0vfkf1yobqnssmlyt2g4pngrln73ff",
+          "title": "[DISCUSS] SPIP: Spark Connect for Spark FGAC",
+          "url": "https://lists.apache.org/thread/1p0vfkf1yobqnssmlyt2g4pngrln73ff"
+        }
+      ]
+    },
     {
       "text": "Spark proposes a native UUID data type to replace string or binary representations, offering 16\u2011byte canonical storage, built\u2011in functions (uuidv4, uuidv7, extr\u2026",
       "sources": [
@@ -20,26 +40,6 @@
           "url": "https://lists.apache.org/thread/p8qd154xgtzlk3gtyb061hnfqqn6z74p"
         }
       ]
-    },
-    {
-      "text": "The proposal introduces a new Spark SQL data type, VECTOR(n, type), for dense numeric vectors of fixed dimension, intended for embeddings and vector search. It \u2026",
-      "sources": [
-        {
-          "id": "spark-jira-SPARK-58787",
-          "title": "SPIP: Add a fixed-dimension numeric VECTOR data type",
-          "url": "https://issues.apache.org/jira/browse/SPARK-58787"
-        }
-      ]
-    },
-    {
-      "text": "Spark\u2019s current external shuffle service writes shuffle data to local disk, leading to reliability, isolation, and scalability problems, especially in container\u2026",
-      "sources": [
-        {
-          "id": "spark-jira-SPARK-25299",
-          "title": "Use remote storage for persisting shuffle data",
-          "url": "https://issues.apache.org/jira/browse/SPARK-25299"
-        }
-      ]
     }
   ],
   "generation": {
@@ -47,12 +47,12 @@
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-09T19:45:10.549414+00:00",
-  "item_count": 16,
+  "generated_at": "2026-12-10T21:41:04.693789+00:00",
+  "item_count": 15,
   "period": "last_7_days",
   "coverage": {
-    "from": "2026-12-03",
-    "to": "2026-12-09",
-    "thread_count": 16
+    "from": "2026-12-06",
+    "to": "2026-12-10",
+    "thread_count": 15
   }
 }

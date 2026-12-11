@@ -1,8 +1,18 @@
 {
-  "summary": "It highlights the need for small additions to Spark Connect, such as parallel read support, to avoid bottlenecks and ensure secure separation of user code from data access. Spark proposes a native UUID data type to replace string or binary representations, offering 16\u2011byte canonical storage, built\u2011in functions (uuidv4, uuidv7, extraction), and full SQL support. It introduces an internal shutdown trigger that waits a short period (e.g., 2 seconds) to ensure all processing completes before stopping the query, thereby preventing data loss or orphaned transactions. It highlights the need for parallel read support to avoid driver bottlenecks and suggests an alternative of materializing results to storage if Spark Connect enhancements are not adopted.",
+  "summary": "Recent discussions cover a range of enhancements and deprecations, from retiring an internal streaming flag to proposing new data types like UUID and VECTOR, and exploring fine\u2011grained access control via Spark Connect. Other threads focus on infrastructure improvements such as remote shuffle storage, lazy Parquet reads, and reducing compile times, while also debating release timing and adding row\u2011level operations to DataSource V2.",
   "highlights": [
     {
-      "text": "The Spark Connect Gateway, which bundles cryptographic libraries in its container image, is preparing its first release. The author is asking whether the gatewa\u2026",
+      "text": "Retirement of the internal streaming configuration flag spark.sql.streaming.statefulOperator.checkCorrectness.enabled (SPARK-62617).",
+      "sources": [
+        {
+          "id": "spark-ml-p8qd154xgtzlk3gtyb061hnfqqn6z74p",
+          "title": "[DISCUSS] Retire spark.sql.streaming.statefulOperator.checkCorrectness.enabled (SPARK-62617)",
+          "url": "https://lists.apache.org/thread/p8qd154xgtzlk3gtyb061hnfqqn6z74p"
+        }
+      ]
+    },
+    {
+      "text": "Discussion on whether the Spark Connect Gateway, which bundles cryptographic libraries, needs to go through the ASF export process.",
       "sources": [
         {
           "id": "spark-ml-jbs0p9l3hx1oyrc9htv24626yyr7c36l",
@@ -12,17 +22,7 @@
       ]
     },
     {
-      "text": "The discussion proposes using Spark Connect as a bridge between untrusted compute and a trusted enforcement layer to support fine\u2011grained access controls (FGAC)\u2026",
-      "sources": [
-        {
-          "id": "spark-ml-1p0vfkf1yobqnssmlyt2g4pngrln73ff",
-          "title": "[DISCUSS] SPIP: Spark Connect for Spark FGAC",
-          "url": "https://lists.apache.org/thread/1p0vfkf1yobqnssmlyt2g4pngrln73ff"
-        }
-      ]
-    },
-    {
-      "text": "Spark proposes a native UUID data type to replace string or binary representations, offering 16\u2011byte canonical storage, built\u2011in functions (uuidv4, uuidv7, extr\u2026",
+      "text": "Proposal to add a native UUID data type to replace string or binary representations.",
       "sources": [
         {
           "id": "spark-ml-scnn86902m0hqmx4nb53b6ymjwsq5sm1",
@@ -32,27 +32,29 @@
       ]
     },
     {
-      "text": "The internal config spark.sql.streaming.statefulOperator.checkCorrectness.enabled enforces a check on chained stateful operators that are unsupported and can le\u2026",
+      "text": "Proposal to use remote storage for persisting shuffle data to improve reliability and scalability.",
       "sources": [
         {
-          "id": "spark-ml-p8qd154xgtzlk3gtyb061hnfqqn6z74p",
-          "title": "[DISCUSS] Retire spark.sql.streaming.statefulOperator.checkCorrectness.enabled (SPARK-62617)",
-          "url": "https://lists.apache.org/thread/p8qd154xgtzlk3gtyb061hnfqqn6z74p"
+          "id": "spark-jira-SPARK-25299",
+          "title": "Use remote storage for persisting shuffle data",
+          "url": "https://issues.apache.org/jira/browse/SPARK-25299"
         }
       ]
     }
   ],
   "generation": {
-    "method": "local",
+    "method": "llm",
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-10T21:41:04.693789+00:00",
+  "generated_at": "2026-12-11T22:42:53.936800+00:00",
   "item_count": 15,
   "period": "last_7_days",
   "coverage": {
     "from": "2026-12-06",
-    "to": "2026-12-10",
+    "to": "2026-12-11",
     "thread_count": 15
   }
 }

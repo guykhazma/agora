@@ -1,7 +1,7 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-10T21:42:39.385249+00:00",
-  "total": 321,
+  "generated_at": "2026-12-11T22:45:22.219817+00:00",
+  "total": 322,
   "proposals": [
     {
       "id": "parquet-repo-apache%2Fparquet-format-gh-i640",
@@ -3114,6 +3114,109 @@
       "initiative_id": "parquet-init-parquet-gh-m5"
     },
     {
+      "id": "parquet-ml-gc0vldcqnm44ddm83s8dcbtw03h537ys",
+      "source": "mailing_list",
+      "kind": "thread",
+      "title": "[DISCUSS] FINITE_VECTOR crossing page boundaries",
+      "url": "https://lists.apache.org/thread/gc0vldcqnm44ddm83s8dcbtw03h537ys",
+      "author": "Ed Seidl <et...@LIVE.COM>",
+      "state": "open",
+      "created_at": "2026-12-11T17:46:39+00:00",
+      "updated_at": "2026-12-11T17:46:39+00:00",
+      "body": "Hi all,\n\nWhile looking into an implementation of FINITE_VECTOR for arrow-rs, I took a look at the test fixture [1] and saw that one of the examples splits vectors across page boundaries. I understand that that is still allowed for V1 pages without page indexes enabled, but I\u2019m wondering if we should disallow it for the logical type? We already have writers on the hook to verify elements are finite and non-null, so I don\u2019t see why we can\u2019t also mandate that a vector must be entirely within a single page. I don\u2019t see any value to allowing them to be split. Since the vectors are of uniform length, we won\u2019t get wildly uneven pages like we do for regular lists.\n\nAm I alone in thinking this? If not, I\u2019d like to amend the spec before any writers implementing the current spec are released.\n\nThanks,\nEd\n\n[1] https://github.com/apache/parquet-testing/pull/133\n",
+      "labels": [],
+      "linked_resources": [
+        {
+          "url": "https://github.com/apache/parquet-testing/pull/133",
+          "kind": "github_pr"
+        }
+      ],
+      "llm_summary": "The discussion examines whether vectors of the FINITE_VECTOR logical type should be prohibited from spanning page boundaries in Parquet V1 pages. Currently the spec allows such splits, but the proposer argues that uniform-length vectors do not cause uneven pages and that enforcing containment would simplify writers and improve consistency.",
+      "llm_status": "discussion",
+      "comment_count": 0,
+      "participant_count": 1,
+      "llm_key_points": [
+        "Current spec permits vectors to cross page boundaries",
+        "Proposal to disallow crossing for FINITE_VECTOR type",
+        "Uniform vector length means no uneven page distribution"
+      ],
+      "llm_topics": [
+        "performance"
+      ],
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
+      "_content_hash": "c8fa9335b752",
+      "llm_title": "FINITE_VECTOR crossing page boundaries",
+      "observed_history": [],
+      "initiative_id": "parquet-init-parquet-ml-gc0vldcqnm44ddm83s8dcbtw03h537ys"
+    },
+    {
+      "id": "parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls",
+      "source": "mailing_list",
+      "kind": "thread",
+      "title": "Re: [DISCUSS] Ambiguity in the FILE logical type when inline and uri are both set",
+      "url": "https://lists.apache.org/thread/wrr34ljw13ktx59rsoxzywxq8w24dhls",
+      "author": "Andrew Lamb via dev <de...@parquet.apache.org>",
+      "state": "open",
+      "created_at": "2026-12-02T19:13:11+00:00",
+      "updated_at": "2026-12-11T14:50:53+00:00",
+      "body": "I took a look at the PRs too -- I agree that option 2 (aka https://github.com/apache/parquet-format/pull/644) seems reasonable to me\n\nI also think option 1 is effectively a spec change from the current wording. \n\nSpecifically if the referenced file is modified or removed out from under a Parquet that refers to it, I can see different systems wanting to handle it differently (try to use inline value, return a 404/500 type error,  or some application specific retry, etc)\n\nAndrew\n\nOn 2026/11/20 14:23:48 Divjot Arora via dev wrote:\n> Thanks for opening the PRs, Stefan. I don't agree with option 1 as it's an\n> incompatible change. I'm fine with either 2 or 3, with\n> a slight preference for (3) as a simple spec clarification / warning that\n> everything is undefined if the bytes of the remote file\n> change and it's up to engines to impose stricter semantics if they wish\n> (e.g. always require checksums).\n> \n> Best,\n> Div\n> \n> On Fri, Nov 20, 2026 at 2:37\u202fPM Stefan Grafberger via dev <\n> dev@parquet.apache.org> wrote:\n> \n> > Hi all,\n> >\n> > Thanks for all the input so far. We discussed this further at the\n> > community sync on Wednesday. As I understood it, opinions were mixed\n> > on whether the spec should define whether inline or uri takes\n> > precedence, but there seemed to be general agreement that a spec\n> > clarification is reasonable.\n> >\n> > To recap the problem: today, a value with both inline and a locator\n> > can resolve to different bytes in different readers once the\n> > referenced data changes. The current wording can also be read as\n> > producers guaranteeing that inline and the referenced data always\n> > match, which is often out of their control.\n> >\n> > As agreed at the sync, I've opened two draft PRs side by side, so we\n> > can compare the alternatives and discuss their exact wording:\n> >\n> > Option A [1] (reworked from the earlier draft): if inline and a\n> > locator are both set, readers resolve the value from inline.\n> >\n> > Option B [2]: readers may st",
+      "labels": [],
+      "linked_resources": [
+        {
+          "url": "https://github.com/apache/parquet-format/pull/644",
+          "kind": "github_pr"
+        },
+        {
+          "url": "https://github.com/apache/parquet-format/pull/635",
+          "kind": "github_pr"
+        },
+        {
+          "url": "https://github.com/apache/parquet-format/pull/585",
+          "kind": "github_pr"
+        },
+        {
+          "url": "https://github.com/apache/parquet-format/pull/603",
+          "kind": "github_pr"
+        },
+        {
+          "url": "https://github.com/hardwood-hq/hardwood/pull/1494",
+          "kind": "github_pr"
+        },
+        {
+          "url": "https://github.com/apache/parquet-testing/pull/128",
+          "kind": "github_pr"
+        }
+      ],
+      "llm_summary": "The discussion centers on how to handle Parquet FILE logical types when both inline data and a URI are provided. Participants favor a spec clarification that declares the behavior undefined if the referenced data changes, and have updated PR\u00a01 accordingly. The consensus leans toward allowing engines to impose stricter semantics if desired.",
+      "llm_status": "discussion",
+      "comment_count": 2,
+      "participant_count": 3,
+      "llm_key_points": [
+        "Preference for undefined behavior when inline and URI both set",
+        "PR\u00a01 updated to reflect this clarification",
+        "Consensus on allowing engines to enforce stricter semantics"
+      ],
+      "llm_topics": [
+        "spec-clarification",
+        "file-logical-type"
+      ],
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
+      "_content_hash": "d91e06e016f0",
+      "llm_title": "FILE type ambiguity with inline and URI",
+      "observed_history": [],
+      "initiative_id": "parquet-init-parquet-ml-3h0ybjk5bg22msl1czvtjymmppllg59b"
+    },
+    {
       "id": "parquet-ml-bcpt4vzs1tzny5y7qm4x3szvx7qclyzq",
       "source": "mailing_list",
       "kind": "thread",
@@ -3122,28 +3225,39 @@
       "author": "Burak Yavuz <br...@gmail.com>",
       "state": "open",
       "created_at": "2026-12-10T21:21:30+00:00",
-      "updated_at": "2026-12-10T21:21:30+00:00",
+      "updated_at": "2026-12-11T02:04:36+00:00",
       "body": "Hi all,\n\nHow would people think about cutting a new parquet-java release now that an\nimplementation of File type is available? We'd like to start adding support\nto Apache Spark.\n\nThanks,\nBurak\n",
       "labels": [],
-      "linked_resources": [],
-      "llm_summary": "How would people think about cutting a new parquet-java release now that an implementation of File type is available? We'd like to start adding support to Apache Spark. Thanks, Burak",
+      "linked_resources": [
+        {
+          "url": "https://github.com/apache/parquet-java/issues/3877",
+          "kind": "github_issue"
+        }
+      ],
+      "llm_summary": "The discussion centers on releasing a new version of parquet-java now that a File type implementation is available, with the goal of adding support to Apache Spark. Contributors also note that the DatapageV2 encryption fix has been merged and propose including the approved FINITE_VECTOR PR along with the necessary parquet-testing changes. The conversation reflects coordination on merging these features and updating resource files before the release.",
       "llm_status": "discussion",
-      "comment_count": 13,
-      "participant_count": 1,
-      "llm_key_points": [],
+      "comment_count": 3,
+      "participant_count": 4,
+      "llm_key_points": [
+        "File type implementation ready for release",
+        "DatapageV2 encryption fix merged",
+        "Include FINITE_VECTOR and testing PRs"
+      ],
       "llm_topics": [
-        "parquet-java-release",
-        "file-type",
-        "discuss",
-        "apache-spark"
+        "parquet-java",
+        "spark-support",
+        "encryption"
       ],
       "summary_generation": {
-        "method": "local",
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
         "prompt_version": 1
       },
-      "_content_hash": "0a5c0ce48ad7",
+      "_content_hash": "d20eb0412f90",
+      "llm_title": "New parquet-java release",
       "observed_history": [],
-      "initiative_id": "parquet-init-parquet-ml-bcpt4vzs1tzny5y7qm4x3szvx7qclyzq"
+      "initiative_id": "parquet-init-parquet-ml-bqn0f3w7v6vw0wkw7vp9zvss1bk8hco7"
     },
     {
       "id": "parquet-ml-9rsjf7spn8yl8f50j1ftb920xwjfwtq7",
@@ -3194,68 +3308,6 @@
       "_content_hash": "a37fdde6836a",
       "observed_history": [],
       "initiative_id": "parquet-init-parquet-ml-bqn0f3w7v6vw0wkw7vp9zvss1bk8hco7"
-    },
-    {
-      "id": "parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls",
-      "source": "mailing_list",
-      "kind": "thread",
-      "title": "Re: [DISCUSS] Ambiguity in the FILE logical type when inline and uri are both set",
-      "url": "https://lists.apache.org/thread/wrr34ljw13ktx59rsoxzywxq8w24dhls",
-      "author": "Andrew Lamb via dev <de...@parquet.apache.org>",
-      "state": "open",
-      "created_at": "2026-12-02T19:13:11+00:00",
-      "updated_at": "2026-12-02T19:13:11+00:00",
-      "body": "I took a look at the PRs too -- I agree that option 2 (aka https://github.com/apache/parquet-format/pull/644) seems reasonable to me\n\nI also think option 1 is effectively a spec change from the current wording. \n\nSpecifically if the referenced file is modified or removed out from under a Parquet that refers to it, I can see different systems wanting to handle it differently (try to use inline value, return a 404/500 type error,  or some application specific retry, etc)\n\nAndrew\n\nOn 2026/11/20 14:23:48 Divjot Arora via dev wrote:\n> Thanks for opening the PRs, Stefan. I don't agree with option 1 as it's an\n> incompatible change. I'm fine with either 2 or 3, with\n> a slight preference for (3) as a simple spec clarification / warning that\n> everything is undefined if the bytes of the remote file\n> change and it's up to engines to impose stricter semantics if they wish\n> (e.g. always require checksums).\n> \n> Best,\n> Div\n> \n> On Fri, Nov 20, 2026 at 2:37\u202fPM Stefan Grafberger via dev <\n> dev@parquet.apache.org> wrote:\n> \n> > Hi all,\n> >\n> > Thanks for all the input so far. We discussed this further at the\n> > community sync on Wednesday. As I understood it, opinions were mixed\n> > on whether the spec should define whether inline or uri takes\n> > precedence, but there seemed to be general agreement that a spec\n> > clarification is reasonable.\n> >\n> > To recap the problem: today, a value with both inline and a locator\n> > can resolve to different bytes in different readers once the\n> > referenced data changes. The current wording can also be read as\n> > producers guaranteeing that inline and the referenced data always\n> > match, which is often out of their control.\n> >\n> > As agreed at the sync, I've opened two draft PRs side by side, so we\n> > can compare the alternatives and discuss their exact wording:\n> >\n> > Option A [1] (reworked from the earlier draft): if inline and a\n> > locator are both set, readers resolve the value from inline.\n> >\n> > Option B [2]: readers may st",
-      "labels": [],
-      "linked_resources": [
-        {
-          "url": "https://github.com/apache/parquet-format/pull/644",
-          "kind": "github_pr"
-        },
-        {
-          "url": "https://github.com/apache/parquet-format/pull/635",
-          "kind": "github_pr"
-        },
-        {
-          "url": "https://github.com/apache/parquet-format/pull/585",
-          "kind": "github_pr"
-        },
-        {
-          "url": "https://github.com/apache/parquet-format/pull/603",
-          "kind": "github_pr"
-        },
-        {
-          "url": "https://github.com/hardwood-hq/hardwood/pull/1494",
-          "kind": "github_pr"
-        },
-        {
-          "url": "https://github.com/apache/parquet-testing/pull/128",
-          "kind": "github_pr"
-        }
-      ],
-      "llm_summary": "The discussion centers on how to resolve a FILE logical type when both an inline value and a URI are provided. Participants favor Option\u00a02, which gives precedence to the inline value, but some prefer Option\u00a03, a spec clarification that leaves behavior undefined if the referenced file changes. The consensus is to clarify the spec to avoid ambiguity and inconsistent reader behavior.",
-      "llm_status": "discussion",
-      "comment_count": 0,
-      "participant_count": 1,
-      "summary_generation": {
-        "method": "llm",
-        "provider": "groq",
-        "model": "openai/gpt-oss-20b",
-        "prompt_version": 1
-      },
-      "llm_key_points": [
-        "Option\u00a02 (inline precedence) is considered reasonable by many participants",
-        "Option\u00a03 (spec clarification) is preferred by some to handle changes to the referenced file"
-      ],
-      "llm_topics": [
-        "specification",
-        "file-logic",
-        "parquet-format"
-      ],
-      "llm_title": "FILE logical type ambiguity with inline and uri",
-      "_content_hash": "8eb56c9d8459",
-      "observed_history": [],
-      "initiative_id": "parquet-init-parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls"
     },
     {
       "id": "parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
@@ -4032,7 +4084,7 @@
       },
       "_content_hash": "7a1266424016",
       "observed_history": [],
-      "initiative_id": "parquet-init-parquet-ml-bqn0f3w7v6vw0wkw7vp9zvss1bk8hco7"
+      "initiative_id": "parquet-init-parquet-ml-4shtj5szb363clbo77m3fp0lx79lxpbq"
     },
     {
       "id": "parquet-ml-l74wtjl9qtxy5dozvo236dsx885zto0f",
@@ -4569,7 +4621,7 @@
       "llm_title": "",
       "_content_hash": "7a564df9ef8b",
       "observed_history": [],
-      "initiative_id": "parquet-init-parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls"
+      "initiative_id": "parquet-init-parquet-ml-3h0ybjk5bg22msl1czvtjymmppllg59b"
     },
     {
       "id": "parquet-ml-v11pw7sbnkdxzjhkmcbsx06clyvjv0xx",
@@ -4802,7 +4854,7 @@
       "llm_title": "Parquet Format 2.14.0 release",
       "_content_hash": "21a551e54057",
       "observed_history": [],
-      "initiative_id": "parquet-init-parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls"
+      "initiative_id": "parquet-init-parquet-ml-3h0ybjk5bg22msl1czvtjymmppllg59b"
     },
     {
       "id": "parquet-ml-qlff21wcqj17wt6m7mjyok19x49085l0",
@@ -7728,7 +7780,7 @@
       ],
       "_content_hash": "34499784c579",
       "llm_title": "Open Questions for ALP Specification",
-      "initiative_id": "parquet-init-parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls"
+      "initiative_id": "parquet-init-parquet-ml-nkfowy04f73cfo7g43p2v0wl79spqkpz"
     },
     {
       "id": "parquet-ml-mk4lp6wnxwbp4xf2bh95tjy7n6t4kwzy",
@@ -8144,7 +8196,7 @@
       ],
       "_content_hash": "b3b2732f83b7",
       "llm_title": "Parquet blog discussion",
-      "initiative_id": "parquet-init-parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls",
+      "initiative_id": "parquet-init-parquet-ml-3h0ybjk5bg22msl1czvtjymmppllg59b",
       "observed_history": [],
       "summary_generation": {
         "method": "llm",

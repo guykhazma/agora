@@ -1,8 +1,18 @@
 {
-  "summary": "Recent discussions cover a range of enhancements and deprecations, from retiring an internal streaming flag to proposing new data types like UUID and VECTOR, and exploring fine\u2011grained access control via Spark Connect. Other threads focus on infrastructure improvements such as remote shuffle storage, lazy Parquet reads, and reducing compile times, while also debating release timing and adding row\u2011level operations to DataSource V2.",
+  "summary": "It suggests adding small enhancements to Spark Connect for parallel reads to avoid bottlenecks, and notes that the approach could also support partial workload acceleration and multi\u2011vendor data bridging. Spark proposes a native UUID data type to replace string or binary representations, offering 16\u2011byte canonical storage, built\u2011in functions (uuidv4, uuidv7, extraction), and full SQL support. It introduces an internal shutdown trigger that waits a short period (e.g., 2 seconds) to ensure all processing completes before stopping the query, thereby preventing data loss or orphaned transactions. The proposal introduces a new data source that allows users to read the contents of Spark\u2019s state store from outside a streaming query, enabling easier debugging and unit testing.",
   "highlights": [
     {
-      "text": "Retirement of the internal streaming configuration flag spark.sql.streaming.statefulOperator.checkCorrectness.enabled (SPARK-62617).",
+      "text": "The proposal introduces a native UUID data type to SPIP, allowing 128\u2011bit identifiers to be stored in canonical form and compared by value. It also adds functio\u2026",
+      "sources": [
+        {
+          "id": "spark-jira-SPARK-62609",
+          "title": "SPIP: Add the UUID data type",
+          "url": "https://issues.apache.org/jira/browse/SPARK-62609"
+        }
+      ]
+    },
+    {
+      "text": "The discussion centers on retiring the internal streaming configuration spark.sql.streaming.statefulOperator.checkCorrectness.enabled. Participants agree to dep\u2026",
       "sources": [
         {
           "id": "spark-ml-p8qd154xgtzlk3gtyb061hnfqqn6z74p",
@@ -12,7 +22,7 @@
       ]
     },
     {
-      "text": "Discussion on whether the Spark Connect Gateway, which bundles cryptographic libraries, needs to go through the ASF export process.",
+      "text": "The Spark Connect Gateway, which bundles cryptographic libraries in its container image, is preparing its first release. The author is asking whether the gatewa\u2026",
       "sources": [
         {
           "id": "spark-ml-jbs0p9l3hx1oyrc9htv24626yyr7c36l",
@@ -22,39 +32,27 @@
       ]
     },
     {
-      "text": "Proposal to add a native UUID data type to replace string or binary representations.",
+      "text": "The discussion proposes using Spark Connect as a bridge between untrusted compute and a trusted Spark cluster to enforce fine\u2011grained access controls (FGAC) and\u2026",
       "sources": [
         {
-          "id": "spark-ml-scnn86902m0hqmx4nb53b6ymjwsq5sm1",
-          "title": "[DISCUSS] SPIP: Add the UUID data type",
-          "url": "https://lists.apache.org/thread/scnn86902m0hqmx4nb53b6ymjwsq5sm1"
-        }
-      ]
-    },
-    {
-      "text": "Proposal to use remote storage for persisting shuffle data to improve reliability and scalability.",
-      "sources": [
-        {
-          "id": "spark-jira-SPARK-25299",
-          "title": "Use remote storage for persisting shuffle data",
-          "url": "https://issues.apache.org/jira/browse/SPARK-25299"
+          "id": "spark-ml-1p0vfkf1yobqnssmlyt2g4pngrln73ff",
+          "title": "[DISCUSS] SPIP: Spark Connect for Spark FGAC",
+          "url": "https://lists.apache.org/thread/1p0vfkf1yobqnssmlyt2g4pngrln73ff"
         }
       ]
     }
   ],
   "generation": {
-    "method": "llm",
-    "provider": "groq",
-    "model": "openai/gpt-oss-20b",
+    "method": "local",
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-11T22:42:53.936800+00:00",
+  "generated_at": "2026-12-12T21:19:42.092800+00:00",
   "item_count": 15,
   "period": "last_7_days",
   "coverage": {
     "from": "2026-12-06",
-    "to": "2026-12-11",
+    "to": "2026-12-12",
     "thread_count": 15
   }
 }

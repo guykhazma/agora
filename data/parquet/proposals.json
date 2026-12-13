@@ -1,6 +1,6 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-12T21:21:20.938132+00:00",
+  "generated_at": "2026-12-13T20:42:14.894576+00:00",
   "total": 322,
   "proposals": [
     {
@@ -3122,7 +3122,7 @@
       "author": "Ed Seidl <et...@LIVE.COM>",
       "state": "open",
       "created_at": "2026-12-11T17:46:39+00:00",
-      "updated_at": "2026-12-12T09:12:15+00:00",
+      "updated_at": "2026-12-13T15:03:47+00:00",
       "body": "Hi all,\n\nWhile looking into an implementation of FINITE_VECTOR for arrow-rs, I took a look at the test fixture [1] and saw that one of the examples splits vectors across page boundaries. I understand that that is still allowed for V1 pages without page indexes enabled, but I\u2019m wondering if we should disallow it for the logical type? We already have writers on the hook to verify elements are finite and non-null, so I don\u2019t see why we can\u2019t also mandate that a vector must be entirely within a single page. I don\u2019t see any value to allowing them to be split. Since the vectors are of uniform length, we won\u2019t get wildly uneven pages like we do for regular lists.\n\nAm I alone in thinking this? If not, I\u2019d like to amend the spec before any writers implementing the current spec are released.\n\nThanks,\nEd\n\n[1] https://github.com/apache/parquet-testing/pull/133\n",
       "labels": [],
       "linked_resources": [
@@ -3131,18 +3131,19 @@
           "kind": "github_pr"
         }
       ],
-      "llm_summary": "Ed proposes disallowing FINITE_VECTOR vectors that span page boundaries, arguing there is no benefit to allowing such splits. Gunnar agrees, noting that current writers already enforce record-aligned pages, preventing vectors from being split across pages. The discussion suggests a potential spec amendment to mandate vectors stay within a single page.",
+      "llm_summary": "Ed proposes disallowing FINITE_VECTORs that cross page boundaries, arguing they should stay within a single page. Gunnar agrees, noting writers already enforce record-aligned pages and that the rule would be type-specific but acceptable. The discussion suggests amending the spec to clarify or mandate this behavior.",
       "llm_status": "discussion",
-      "comment_count": 1,
-      "participant_count": 2,
+      "comment_count": 2,
+      "participant_count": 3,
       "llm_key_points": [
-        "Ed proposes disallowing vectors that cross page boundaries",
-        "Gunnar agrees, noting existing record alignment prevents splits"
+        "Proposal to disallow vectors spanning page boundaries",
+        "Existing writers already enforce record-aligned pages",
+        "Suggestion to amend spec to clarify or mandate rule"
       ],
       "llm_topics": [
         "finite-vector",
-        "page-alignment",
-        "spec"
+        "page-boundaries",
+        "spec-change"
       ],
       "summary_generation": {
         "method": "llm",
@@ -3150,8 +3151,8 @@
         "model": "openai/gpt-oss-20b",
         "prompt_version": 1
       },
-      "_content_hash": "89d0d2f4cec8",
-      "llm_title": "FINITE_VECTOR page boundary crossing",
+      "_content_hash": "94d880cab571",
+      "llm_title": "FINITE_VECTOR page boundary policy discussion",
       "observed_history": [],
       "initiative_id": "parquet-init-parquet-ml-gc0vldcqnm44ddm83s8dcbtw03h537ys"
     },

@@ -1,30 +1,31 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-12T21:21:20.953380+00:00",
+  "generated_at": "2026-12-13T20:42:14.911882+00:00",
   "total": 87,
   "initiatives": [
     {
       "id": "parquet-init-parquet-ml-gc0vldcqnm44ddm83s8dcbtw03h537ys",
-      "title": "FINITE_VECTOR page boundary crossing",
-      "summary": "Ed proposes disallowing FINITE_VECTOR vectors that span page boundaries, arguing there is no benefit to allowing such splits. Gunnar agrees, noting that current writers already enforce record-aligned pages, preventing vectors from being split across pages. The discussion suggests a potential spec amendment to mandate vectors stay within a single page.",
+      "title": "FINITE_VECTOR page boundary policy discussion",
+      "summary": "Ed proposes disallowing FINITE_VECTORs that cross page boundaries, arguing they should stay within a single page. Gunnar agrees, noting writers already enforce record-aligned pages and that the rule would be type-specific but acceptable. The discussion suggests amending the spec to clarify or mandate this behavior.",
       "status": "discussion",
       "key_points": [
-        "Ed proposes disallowing vectors that cross page boundaries",
-        "Gunnar agrees, noting existing record alignment prevents splits"
+        "Proposal to disallow vectors spanning page boundaries",
+        "Existing writers already enforce record-aligned pages",
+        "Suggestion to amend spec to clarify or mandate rule"
       ],
       "proposal_ids": [
         "parquet-ml-gc0vldcqnm44ddm83s8dcbtw03h537ys"
       ],
       "proposal_count": 1,
       "shared_docs": [],
-      "last_activity": "2026-12-12T09:12:15+00:00",
+      "last_activity": "2026-12-13T15:03:47+00:00",
       "signals": [],
       "archived": false
     },
     {
       "id": "parquet-init-parquet-ml-3h0ybjk5bg22msl1czvtjymmppllg59b",
       "title": "How should readers behave with unsupported format versions?",
-      "summary": "The initiative focuses on clarifying the Parquet FILE logical type behavior, defining reader handling for unsupported format versions, and introducing new features in the upcoming 2.14.0 release. Discussions also aim to promote these enhancements through blog posts and community outreach.",
+      "summary": "",
       "status": "discussion",
       "key_points": [],
       "proposal_ids": [
@@ -130,12 +131,12 @@
     {
       "id": "parquet-init-parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
       "title": "Parquet Size Recommendations",
-      "summary": "The initiative seeks to modernize Parquet documentation by revising row group and page size guidelines. It proposes replacing the outdated 512MB-1GB row group recommendation with a trade\u2011off framework that balances pruning, parallelism, writer memory, and footer size, while also removing the 8KB page size recommendation in favor of more flexible guidance.",
+      "summary": "The initiative proposes updating Parquet file format guidelines by replacing the outdated 512\u202fMB\u20131\u202fGB row group recommendation with a set of trade\u2011offs that consider pruning, parallelism, writer memory, and footer size. It also seeks to remove the 8\u202fKB page size recommendation, offering guidance on selecting larger page sizes to improve compression and performance.",
       "status": "discussion",
       "key_points": [
-        "Replace 512MB\u20111GB row group recommendation with trade\u2011off framework considering pruning, parallelism, writer memory, and footer size",
-        "Remove 8KB page size recommendation and provide flexible guidance on page size trade\u2011offs",
-        "Aim to improve compression efficiency and overall performance in Parquet files"
+        "Replace 512\u202fMB\u20131\u202fGB row group recommendation with trade\u2011offs for pruning, parallelism, writer memory, and footer size",
+        "Remove 8\u202fKB page size recommendation and provide guidance on larger page sizes for better compression",
+        "Offer overall guidance on selecting optimal row group and page sizes based on workload characteristics"
       ],
       "proposal_ids": [
         "parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
@@ -267,10 +268,15 @@
     },
     {
       "id": "parquet-init-parquet-ml-m3gs0h5qqd14j45pfktxxjk0q621qshb",
-      "title": "Page sizes in OffsetIndex",
-      "summary": "This initiative focuses on enhancing Parquet's metadata and indexing to improve performance and reduce memory usage. It proposes adding page",
+      "title": "Parquet Indexing Enhancements",
+      "summary": "The initiative focuses on improving Parquet\u2019s metadata and indexing to reduce memory usage and boost query performance. It proposes adding page size information to the OffsetIndex, a lightweight byte\u2011offset index for column metadata, page\u2011level GEO statistics, and deprecating rarely used fields such as file_path and file_offset.",
       "status": "discussion",
-      "key_points": [],
+      "key_points": [
+        "Add page size metadata to OffsetIndex for memory bounding",
+        "Introduce a compact byte\u2011offset index pointing to column metadata",
+        "Enable page\u2011level GEO statistics for faster pruning",
+        "Deprecate unused file_path and file_offset fields"
+      ],
       "proposal_ids": [
         "parquet-ml-m3gs0h5qqd14j45pfktxxjk0q621qshb",
         "parquet-ml-czm2bk45wwtkhhpqxqvmx9dk5wkwk1kt",

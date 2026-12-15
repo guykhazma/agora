@@ -1,33 +1,43 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-13T20:42:14.911882+00:00",
-  "total": 87,
+  "generated_at": "2026-12-15T00:00:50.278294+00:00",
+  "total": 86,
   "initiatives": [
     {
-      "id": "parquet-init-parquet-ml-gc0vldcqnm44ddm83s8dcbtw03h537ys",
-      "title": "FINITE_VECTOR page boundary policy discussion",
-      "summary": "Ed proposes disallowing FINITE_VECTORs that cross page boundaries, arguing they should stay within a single page. Gunnar agrees, noting writers already enforce record-aligned pages and that the rule would be type-specific but acceptable. The discussion suggests amending the spec to clarify or mandate this behavior.",
+      "id": "parquet-init-parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40",
+      "title": "Parquet Page Boundary Rules",
+      "summary": "The initiative focuses on clarifying how Parquet pages interact with row boundaries, specifically whether a page must start at a row boundary when an OffsetIndex is present. It also proposes that FINITE_VECTOR values should not be split across page boundaries to simplify reading, and addresses remaining open spec questions for the ALP implementation, such as hard\u2011coded vector sizes and unsigned math handling.",
       "status": "discussion",
       "key_points": [
-        "Proposal to disallow vectors spanning page boundaries",
-        "Existing writers already enforce record-aligned pages",
-        "Suggestion to amend spec to clarify or mandate rule"
+        "Clarify row boundary rule for pages with OffsetIndex",
+        "Prevent splitting FINITE_VECTOR values across pages",
+        "Resolve ALP spec issues: vector size and unsigned math"
       ],
       "proposal_ids": [
-        "parquet-ml-gc0vldcqnm44ddm83s8dcbtw03h537ys"
+        "parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40",
+        "parquet-ml-gc0vldcqnm44ddm83s8dcbtw03h537ys",
+        "parquet-ml-nkfowy04f73cfo7g43p2v0wl79spqkpz"
       ],
-      "proposal_count": 1,
+      "proposal_count": 3,
       "shared_docs": [],
-      "last_activity": "2026-12-13T15:03:47+00:00",
-      "signals": [],
+      "last_activity": "2026-12-14T19:30:53+00:00",
+      "signals": [
+        "topic:specification",
+        "topic:page-boundaries"
+      ],
       "archived": false
     },
     {
       "id": "parquet-init-parquet-ml-3h0ybjk5bg22msl1czvtjymmppllg59b",
-      "title": "How should readers behave with unsupported format versions?",
-      "summary": "",
+      "title": "Parquet Format Enhancements",
+      "summary": "The initiative focuses on clarifying and extending the Parquet format, addressing ambiguities in the FILE logical type, defining reader behavior for unsupported format versions, and introducing new features such as adaptive lossless floating\u2011point, Variant, and Geo types in the upcoming 2.14.0 release. It also includes efforts to promote these updates through community blog posts.",
       "status": "discussion",
-      "key_points": [],
+      "key_points": [
+        "Clarify FILE logical type behavior when inline data and URI are both set",
+        "Define how readers should handle unsupported format versions",
+        "Release Parquet Format 2.14.0 with new features like adaptive lossless floating\u2011point, Variant, and Geo types",
+        "Promote new features via community blog posts"
+      ],
       "proposal_ids": [
         "parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls",
         "parquet-ml-7ghf93l0ss74l3k4jo9qc2bdmrmng3hm",
@@ -130,14 +140,10 @@
     },
     {
       "id": "parquet-init-parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
-      "title": "Parquet Size Recommendations",
-      "summary": "The initiative proposes updating Parquet file format guidelines by replacing the outdated 512\u202fMB\u20131\u202fGB row group recommendation with a set of trade\u2011offs that consider pruning, parallelism, writer memory, and footer size. It also seeks to remove the 8\u202fKB page size recommendation, offering guidance on selecting larger page sizes to improve compression and performance.",
+      "title": "Update row group size recommendation",
+      "summary": "The initiative seeks to modernize Parquet configuration guidance by revising the row group size recommendation to reflect tradeoffs such as pruning, parallelism, writer memory, and footer size, while also removing the outdated 8KB page size recommendation in favor of larger, more compression\u2011friendly page sizes. Together, these changes aim to improve performance and storage efficiency for Parquet workloads.",
       "status": "discussion",
-      "key_points": [
-        "Replace 512\u202fMB\u20131\u202fGB row group recommendation with trade\u2011offs for pruning, parallelism, writer memory, and footer size",
-        "Remove 8\u202fKB page size recommendation and provide guidance on larger page sizes for better compression",
-        "Offer overall guidance on selecting optimal row group and page sizes based on workload characteristics"
-      ],
+      "key_points": [],
       "proposal_ids": [
         "parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
         "parquet-ml-4g8ng2mbrzj01g43dp8fcx7dz49rs529"
@@ -153,8 +159,8 @@
     {
       "id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533",
       "title": "SERIALIZED_VALUE logical type for serialized messages",
-      "summary": "",
-      "status": "discussion",
+      "summary": "The initiative advances the Parquet format by adding new logical types for serialized messages and file metadata, introducing efficient encodings such as ALP, PFOR, FSST, and OnPair, and redesigning page layouts for better compression and decoding performance. It also enhances metadata handling for wide schemas and supports non\u2011contiguous pages to reduce memory pressure.",
+      "status": "released",
       "key_points": [],
       "proposal_ids": [
         "parquet-repo-apache%2Fparquet-format-gh-i640",
@@ -268,15 +274,10 @@
     },
     {
       "id": "parquet-init-parquet-ml-m3gs0h5qqd14j45pfktxxjk0q621qshb",
-      "title": "Parquet Indexing Enhancements",
-      "summary": "The initiative focuses on improving Parquet\u2019s metadata and indexing to reduce memory usage and boost query performance. It proposes adding page size information to the OffsetIndex, a lightweight byte\u2011offset index for column metadata, page\u2011level GEO statistics, and deprecating rarely used fields such as file_path and file_offset.",
+      "title": "Page sizes in OffsetIndex",
+      "summary": "The proposal suggests retaining the existing Thrift footer as the sole source of truth while appending a compact byte-offset index that points to each column\u2019s metadata within the footer. This approac",
       "status": "discussion",
-      "key_points": [
-        "Add page size metadata to OffsetIndex for memory bounding",
-        "Introduce a compact byte\u2011offset index pointing to column metadata",
-        "Enable page\u2011level GEO statistics for faster pruning",
-        "Deprecate unused file_path and file_offset fields"
-      ],
+      "key_points": [],
       "proposal_ids": [
         "parquet-ml-m3gs0h5qqd14j45pfktxxjk0q621qshb",
         "parquet-ml-czm2bk45wwtkhhpqxqvmx9dk5wkwk1kt",
@@ -811,24 +812,6 @@
       "proposal_count": 1,
       "shared_docs": [],
       "last_activity": "2026-05-12T02:28:44+00:00",
-      "signals": [],
-      "archived": false
-    },
-    {
-      "id": "parquet-init-parquet-ml-nkfowy04f73cfo7g43p2v0wl79spqkpz",
-      "title": "Open Questions for ALP Specification",
-      "summary": "The discussion highlights two main concerns regarding the C++ implementation of ALP: the hard-coded vector size and the handling of unsigned math in Java. Participants are debating whether to keep the vector size fixed for simplicity or to make it configurable, while also ensuring proper cross-compatibility with Java and Rust implementations.",
-      "status": "discussion",
-      "key_points": [
-        "Hard-coded vector size may simplify testing",
-        "Need to ensure Java handles unsigned math correctly"
-      ],
-      "proposal_ids": [
-        "parquet-ml-nkfowy04f73cfo7g43p2v0wl79spqkpz"
-      ],
-      "proposal_count": 1,
-      "shared_docs": [],
-      "last_activity": "2026-05-07T19:03:14+00:00",
       "signals": [],
       "archived": false
     },

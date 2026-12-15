@@ -1,7 +1,7 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-13T20:42:14.894576+00:00",
-  "total": 322,
+  "generated_at": "2026-12-15T00:00:50.264031+00:00",
+  "total": 323,
   "proposals": [
     {
       "id": "parquet-repo-apache%2Fparquet-format-gh-i640",
@@ -3114,6 +3114,48 @@
       "initiative_id": "parquet-init-parquet-gh-m5"
     },
     {
+      "id": "parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40",
+      "source": "mailing_list",
+      "kind": "thread",
+      "title": "[DISCUSS] Clarify rules for rows spanning page boundaries",
+      "url": "https://lists.apache.org/thread/1yh8vqbyfo7wm20c622n308cxczo0q40",
+      "author": "Ed Seidl via dev <de...@parquet.apache.org>",
+      "state": "open",
+      "created_at": "2026-12-14T19:30:53+00:00",
+      "updated_at": "2026-12-14T19:30:53+00:00",
+      "body": "Following up on my FINITE_VECTOR thread[1], to clear my own confusion I've proposed\na small clarification to the spec[2]. The change I'm proposing is to clarify that\nV1 pages are only required to begin at a row boundary if there is a corresponding\nOffsetIndex for the enclosing column chunk, not one for any column chunk in the file. \n\nPlease take a look.\n\nCheers,\nEd\n\n[1] https://lists.apache.org/thread.html/gc0vldcqnm44ddm83s8dcbtw03h537ys\n[2] https://github.com/apache/parquet-format/pull/658\n",
+      "labels": [],
+      "linked_resources": [
+        {
+          "url": "https://github.com/apache/parquet-format/pull/658",
+          "kind": "github_pr"
+        }
+      ],
+      "llm_summary": "Ed proposes a clarification to the Parquet V1 spec, stating that a page only needs to start at a row boundary if the enclosing column chunk has an OffsetIndex, not if any column chunk in the file has one. This change aims to reduce confusion about page alignment requirements. The discussion focuses on refining the spec to reflect this rule.",
+      "llm_status": "discussion",
+      "comment_count": 0,
+      "participant_count": 1,
+      "llm_key_points": [
+        "Clarify V1 page row boundary rule",
+        "OffsetIndex required only for enclosing column chunk"
+      ],
+      "llm_topics": [
+        "specification",
+        "page-boundaries",
+        "offset-index"
+      ],
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
+      "_content_hash": "9ed1e9cbd95f",
+      "llm_title": "Clarify rules for rows spanning page boundaries",
+      "observed_history": [],
+      "initiative_id": "parquet-init-parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40"
+    },
+    {
       "id": "parquet-ml-gc0vldcqnm44ddm83s8dcbtw03h537ys",
       "source": "mailing_list",
       "kind": "thread",
@@ -3122,7 +3164,7 @@
       "author": "Ed Seidl <et...@LIVE.COM>",
       "state": "open",
       "created_at": "2026-12-11T17:46:39+00:00",
-      "updated_at": "2026-12-13T15:03:47+00:00",
+      "updated_at": "2026-12-14T15:58:36+00:00",
       "body": "Hi all,\n\nWhile looking into an implementation of FINITE_VECTOR for arrow-rs, I took a look at the test fixture [1] and saw that one of the examples splits vectors across page boundaries. I understand that that is still allowed for V1 pages without page indexes enabled, but I\u2019m wondering if we should disallow it for the logical type? We already have writers on the hook to verify elements are finite and non-null, so I don\u2019t see why we can\u2019t also mandate that a vector must be entirely within a single page. I don\u2019t see any value to allowing them to be split. Since the vectors are of uniform length, we won\u2019t get wildly uneven pages like we do for regular lists.\n\nAm I alone in thinking this? If not, I\u2019d like to amend the spec before any writers implementing the current spec are released.\n\nThanks,\nEd\n\n[1] https://github.com/apache/parquet-testing/pull/133\n",
       "labels": [],
       "linked_resources": [
@@ -3131,19 +3173,19 @@
           "kind": "github_pr"
         }
       ],
-      "llm_summary": "Ed proposes disallowing FINITE_VECTORs that cross page boundaries, arguing they should stay within a single page. Gunnar agrees, noting writers already enforce record-aligned pages and that the rule would be type-specific but acceptable. The discussion suggests amending the spec to clarify or mandate this behavior.",
+      "llm_summary": "Ed suggested that FINITE_VECTOR values should not be split across page boundaries, arguing that it would simplify reading. The community largely agreed that while the rule would be useful, the format is already released and changing it would be unnecessary; instead a 'should not' guidance could be added. Ultimately the proposal was dropped in favor of keeping the spec unchanged.",
       "llm_status": "discussion",
-      "comment_count": 2,
-      "participant_count": 3,
+      "comment_count": 6,
+      "participant_count": 6,
       "llm_key_points": [
-        "Proposal to disallow vectors spanning page boundaries",
-        "Existing writers already enforce record-aligned pages",
-        "Suggestion to amend spec to clarify or mandate rule"
+        "Disallowing FINITE_VECTOR split across pages",
+        "Spec already released, change unnecessary",
+        "Add 'should not' guidance instead of hard rule"
       ],
       "llm_topics": [
         "finite-vector",
         "page-boundaries",
-        "spec-change"
+        "spec-modification"
       ],
       "summary_generation": {
         "method": "llm",
@@ -3151,10 +3193,10 @@
         "model": "openai/gpt-oss-20b",
         "prompt_version": 1
       },
-      "_content_hash": "94d880cab571",
-      "llm_title": "FINITE_VECTOR page boundary policy discussion",
+      "_content_hash": "130e90fce774",
+      "llm_title": "FINITE_VECTOR page boundary split",
       "observed_history": [],
-      "initiative_id": "parquet-init-parquet-ml-gc0vldcqnm44ddm83s8dcbtw03h537ys"
+      "initiative_id": "parquet-init-parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40"
     },
     {
       "id": "parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls",
@@ -7782,7 +7824,7 @@
       ],
       "_content_hash": "34499784c579",
       "llm_title": "Open Questions for ALP Specification",
-      "initiative_id": "parquet-init-parquet-ml-nkfowy04f73cfo7g43p2v0wl79spqkpz"
+      "initiative_id": "parquet-init-parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40"
     },
     {
       "id": "parquet-ml-mk4lp6wnxwbp4xf2bh95tjy7n6t4kwzy",

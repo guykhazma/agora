@@ -1,8 +1,18 @@
 {
-  "summary": "Recent discussions in the Parquet community focus on refining data page handling and logical type specifications, while also advancing the Java library and tightening encryption compatibility. Contributors debated disallowing FINITE_VECTORs that cross page boundaries, clarified the FILE logical type when both inline data and a URI are present, and announced a new parquet\u2011java release that adds a File type implementation. Additionally, a decision was made to break compatibility for CTR\u2011encrypted DataPageV2 files in Parquet\u2011Java 1.19, requiring readers to upgrade before writers.",
+  "summary": "The discussion centers on how to handle Parquet FILE logical types when both inline data and a URI are provided. Participants favor a spec clarification that declares the behavior undefined if the referenced data changes, and have updated PR\u00a01 accordingly. The discussion centers on releasing a new version of parquet-java now that a File type implementation is available, with the goal of adding support to Apache Spark. Contributors also note that the DatapageV2 encryption fix has been merged and propose including the approved FINITE_VECTOR PR along with the necessary parquet-testing changes.",
   "highlights": [
     {
-      "text": "Disallowing FINITE_VECTORs that cross page boundaries to keep them within a single page",
+      "text": "Ed proposes a clarification to the Parquet V1 spec, stating that a page only needs to start at a row boundary if the enclosing column chunk has an OffsetIndex, \u2026",
+      "sources": [
+        {
+          "id": "parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40",
+          "title": "[DISCUSS] Clarify rules for rows spanning page boundaries",
+          "url": "https://lists.apache.org/thread/1yh8vqbyfo7wm20c622n308cxczo0q40"
+        }
+      ]
+    },
+    {
+      "text": "Ed suggested that FINITE_VECTOR values should not be split across page boundaries, arguing that it would simplify reading. The community largely agreed that whi\u2026",
       "sources": [
         {
           "id": "parquet-ml-gc0vldcqnm44ddm83s8dcbtw03h537ys",
@@ -12,7 +22,7 @@
       ]
     },
     {
-      "text": "Clarifying the FILE logical type when both inline data and a URI are set",
+      "text": "The discussion centers on how to handle Parquet FILE logical types when both inline data and a URI are provided. Participants favor a spec clarification that de\u2026",
       "sources": [
         {
           "id": "parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls",
@@ -22,7 +32,7 @@
       ]
     },
     {
-      "text": "Releasing a new parquet\u2011java version with a File type implementation to support Apache Spark",
+      "text": "The discussion centers on releasing a new version of parquet-java now that a File type implementation is available, with the goal of adding support to Apache Sp\u2026",
       "sources": [
         {
           "id": "parquet-ml-bcpt4vzs1tzny5y7qm4x3szvx7qclyzq",
@@ -30,31 +40,19 @@
           "url": "https://lists.apache.org/thread/bcpt4vzs1tzny5y7qm4x3szvx7qclyzq"
         }
       ]
-    },
-    {
-      "text": "Breaking compatibility for CTR\u2011encrypted DataPageV2 files in Parquet\u2011Java 1.19, requiring readers to upgrade before writers",
-      "sources": [
-        {
-          "id": "parquet-ml-9rsjf7spn8yl8f50j1ftb920xwjfwtq7",
-          "title": "Re: [Discuss] I want to Break DataPageV2 Encryption in Parquet-Java",
-          "url": "https://lists.apache.org/thread/9rsjf7spn8yl8f50j1ftb920xwjfwtq7"
-        }
-      ]
     }
   ],
   "generation": {
-    "method": "llm",
-    "provider": "groq",
-    "model": "openai/gpt-oss-20b",
+    "method": "local",
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-13T20:41:39.103214+00:00",
-  "item_count": 4,
+  "generated_at": "2026-12-15T00:00:18.074776+00:00",
+  "item_count": 5,
   "period": "last_7_days",
   "coverage": {
     "from": "2026-12-09",
-    "to": "2026-12-13",
-    "thread_count": 4
+    "to": "2026-12-14",
+    "thread_count": 5
   }
 }

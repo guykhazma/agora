@@ -1,6 +1,16 @@
 {
-  "summary": "It highlights the need for small additions to Spark Connect, particularly parallel read support, to avoid bottlenecks and ensure secure separation of user code from data access. Spark proposes a native UUID data type to replace string or binary representations, offering 16\u2011byte canonical storage, built\u2011in functions (uuidv4, uuidv7, extraction), and full SQL support. It introduces an internal shutdown trigger that waits a short period (e.g., 2 seconds) to ensure all processing completes before stopping the query, thereby preventing data loss or orphaned transactions. The proposal introduces a new data source that allows users to read the contents of Spark\u2019s state store from outside a streaming query, enabling easier debugging and unit testing.",
+  "summary": "The proposal suggests leveraging Iceberg V4 constraints\u2014functional and order dependencies\u2014to inform Spark\u2019s query planner and avoid unnecessary shuffles. The proposal introduces a native UUID data type to SPIP, allowing 128\u2011bit identifiers to be stored in canonical form and compared by value. The discussion proposes using Spark Connect as a bridge between untrusted compute and a trusted enforcement layer to enable fine\u2011grained access controls (FGAC) for reads. It highlights the need for small additions to Spark Connect to support parallel reads and avoid bottlenecks, while also ensuring that only safe operations are allowed on the trusted side.",
   "highlights": [
+    {
+      "text": "The discussion proposes adding a native UUID data type to Spark SQL, offering 16\u2011byte storage, typed literals, and functions like uuidv4 and uuidv7. It would im\u2026",
+      "sources": [
+        {
+          "id": "spark-ml-scnn86902m0hqmx4nb53b6ymjwsq5sm1",
+          "title": "[DISCUSS] SPIP: Add the UUID data type",
+          "url": "https://lists.apache.org/thread/scnn86902m0hqmx4nb53b6ymjwsq5sm1"
+        }
+      ]
+    },
     {
       "text": "An interactive visual guide that demystifies Apache Spark\u2019s internals, showing architecture flow, RPC protocols, and cross-language interactions. It also offers\u2026",
       "sources": [
@@ -12,7 +22,7 @@
       ]
     },
     {
-      "text": "The proposal suggests leveraging Iceberg\u2019s V4 constraints\u2014such as functional and order dependencies\u2014to inform Spark\u2019s query planner and avoid unnecessary shuffl\u2026",
+      "text": "The proposal suggests leveraging Iceberg V4 constraints\u2014functional and order dependencies\u2014to inform Spark\u2019s query planner and avoid unnecessary shuffles. By tru\u2026",
       "sources": [
         {
           "id": "spark-ml-9wworjnn2zcs15m83dlfphq0bb8jkqt5",
@@ -30,16 +40,6 @@
           "url": "https://issues.apache.org/jira/browse/SPARK-62609"
         }
       ]
-    },
-    {
-      "text": "The discussion centers on retiring the internal streaming configuration spark.sql.streaming.statefulOperator.checkCorrectness.enabled. Participants agree to dep\u2026",
-      "sources": [
-        {
-          "id": "spark-ml-p8qd154xgtzlk3gtyb061hnfqqn6z74p",
-          "title": "[DISCUSS] Retire spark.sql.streaming.statefulOperator.checkCorrectness.enabled (SPARK-62617)",
-          "url": "https://lists.apache.org/thread/p8qd154xgtzlk3gtyb061hnfqqn6z74p"
-        }
-      ]
     }
   ],
   "generation": {
@@ -47,12 +47,12 @@
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-13T20:40:35.731347+00:00",
-  "item_count": 16,
+  "generated_at": "2026-12-14T23:59:04.940408+00:00",
+  "item_count": 7,
   "period": "last_7_days",
   "coverage": {
-    "from": "2026-12-07",
-    "to": "2026-12-13",
-    "thread_count": 16
+    "from": "2026-12-10",
+    "to": "2026-12-14",
+    "thread_count": 7
   }
 }

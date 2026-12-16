@@ -1,6 +1,6 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-16T01:49:57.103448+00:00",
+  "generated_at": "2026-12-16T16:34:18.364930+00:00",
   "total": 323,
   "proposals": [
     {
@@ -3114,6 +3114,70 @@
       "initiative_id": "parquet-init-parquet-gh-m5"
     },
     {
+      "id": "parquet-ml-77tjdlrhmosvd9s7q1f1gyfbzxc110wp",
+      "source": "mailing_list",
+      "kind": "thread",
+      "title": "Re: [Discuss] Onpair : String Encoding",
+      "url": "https://lists.apache.org/thread/77tjdlrhmosvd9s7q1f1gyfbzxc110wp",
+      "author": "PRATEEK GAUR <pr...@gmail.com>",
+      "state": "open",
+      "created_at": "2026-12-16T06:43:42+00:00",
+      "updated_at": "2026-12-16T06:43:42+00:00",
+      "body": "Hi all,\n\nAs promised at the last Parquet sync, here is an update on OnPair.\n\nI updated the OnPair implementation to train only on 12-bit and 16-bit\ndictionaries\nper column chunk and keep the one with the smaller estimated stored size. I\nfound\nthat training every width from 8 to 16 bits gave the median column no gain\nand only added to the write cost. FastPair (Gargiulo et al.) and OnPair+\nalso settle on\n12 and 16 bits. (Also fixed a few performance things).\n\nCompression ratio (raw bytes over file bytes):\n\n                                                 PLAIN   DLBA   DLBA    DBA\n  FSST OnPair\n  Shape                                     +zstd  +zstd       +lz4\n+zstd   8-bit  12/16\n  Long prose, comments (6)      3.08   3.43   2.33   3.37   2.25   5.05\n  Short and search text (5)        2.08   2.22   1.42   2.20   1.62   2.98\n  URLs (2)                                 3.60   3.61   2.51   3.81   2.16\n  4.17\n  All target text (13)                   2.75   2.81   2.00   2.82   1.95\n3.57\n  Web-log repeats (5)                5.64   5.44   3.98   5.63   1.70   3.86\n\nDecompress and decode speed, in MB/s of raw values:\n\n                                                 PLAIN   DLBA   DLBA    DBA\n  FSST OnPair\n  Shape                                     +zstd  +zstd       +lz4\n+zstd   8-bit  12/16\n  Long prose, comments (6)       880    932  2,561    865   2,243   5,588\n  Short and search text (5)         895    945  2,686    782   1,771   3,439\n  URLs (2)                                1,126  1,159  3,042  1,125  2,124\n 5,120\n  All target text (13)                    895    945  2,670    864\n1,828   4,493\n  Web-log repeats (5)              1,775  1,896  3,999  1,874  2,033   5,142\n\nBottom line:\n\n  1. OnPair performs great. On the 13 text columns it targets, OnPair\nreaches\n      a compression ratio of 3.57, against 2.82 for the best of the others,\nand\n      decodes at 4.5 GB/s, about five times the speed of the zstd encodings.\n\n  2. OnPair gains little where whole values repea",
+      "labels": [],
+      "linked_resources": [
+        {
+          "url": "https://docs.google.com/document/d/1cctFqNVh_Ul6huiXyMeFWNaGhZba0fMJ",
+          "kind": "google_doc",
+          "fetched": true,
+          "title": "\ufeffOnPair: A Viable String Encoding for Apache Parquet"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1Xg2b8HR19QnI3nhtQUDWZJhCLwJzW6y9tU1ziiLFZrM/edit?tab=t.0#heading=h.52l8mh2dqmg8",
+          "kind": "google_doc",
+          "fetched": true,
+          "title": "\ufeffParquet: Specification for FSST[a] Encoding"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1-rRJHFbZcF5ljqzOUXwzclj4sVfT8tzi/edit",
+          "kind": "google_doc",
+          "fetched": true,
+          "title": "\ufeffFSST vs OnPair: one mechanism, and a case for combining them"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1cctFqNVh_Ul6huiXyMeFWNaGhZba0fMJ/edit",
+          "kind": "google_doc"
+        },
+        {
+          "url": "https://github.com/apache/arrow/pull/50791",
+          "kind": "github_pr"
+        }
+      ],
+      "llm_summary": "The discussion updates OnPair to train only 12\u2011bit and 16\u2011bit dictionaries per column chunk, achieving higher compression ratios and faster decode speeds than FSST, zstd, and lz4. Performance tests show OnPair reaches a median ratio of 3.57 and decodes at 4.5\u202fGB/s, outperforming other codecs on high\u2011cardinality text columns.",
+      "llm_status": "discussion",
+      "comment_count": 5,
+      "participant_count": 1,
+      "llm_key_points": [
+        "OnPair achieves higher compression ratio and faster decode than FSST, zstd, and lz4",
+        "Training only 12\u2011bit and 16\u2011bit dictionaries per column chunk is optimal"
+      ],
+      "llm_topics": [
+        "string-encoding",
+        "compression",
+        "performance"
+      ],
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
+      "_content_hash": "03f1289c5a29",
+      "llm_title": "OnPair string encoding discussion",
+      "observed_history": [],
+      "initiative_id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533"
+    },
+    {
       "id": "parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40",
       "source": "mailing_list",
       "kind": "thread",
@@ -5515,67 +5579,6 @@
       ],
       "_content_hash": "d1dbd08ecf3a",
       "llm_title": "Self-references in FILE should inherit inline codec",
-      "initiative_id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533",
-      "summary_generation": {
-        "method": "llm",
-        "provider": "groq",
-        "model": "openai/gpt-oss-20b",
-        "prompt_version": 1
-      },
-      "observed_history": []
-    },
-    {
-      "id": "parquet-ml-hfoltdl6o6txc3zp4680nns1mh29h0r8",
-      "source": "mailing_list",
-      "kind": "thread",
-      "title": "[Discuss] Onpair : String Encoding",
-      "url": "https://lists.apache.org/thread/hfoltdl6o6txc3zp4680nns1mh29h0r8",
-      "author": "PRATEEK GAUR <pr...@gmail.com>",
-      "state": "open",
-      "created_at": "2026-08-03T06:12:09+00:00",
-      "updated_at": "2026-08-12T17:14:15+00:00",
-      "body": "Hi team,\n\nI came across a recent string compression algorithm called OnPair and spent\nsome time experimenting with it as a Parquet encoding, benchmarked against\nFSST, DELTA_LENGTH_BYTE_ARRAY, dictionary encoding, and the usual\nzstd/lz4/snappy page compression across 30 string corpora.\n\n Report\n<https://docs.google.com/document/d/1cctFqNVh_Ul6huiXyMeFWNaGhZba0fMJ/edit>\n\nShort version: it trades encode speed for ratio and decode speed \u2014 it\ndecodes faster than every compressed alternative measured and wins ratio on\nmost text-heavy columns, but its training pass makes encode substantially\nslower.\n\nApologies in advance for slow replies \u2014 I'm travelling.\n\nBest\nPrateek\n",
-      "labels": [],
-      "linked_resources": [
-        {
-          "url": "https://docs.google.com/document/d/1cctFqNVh_Ul6huiXyMeFWNaGhZba0fMJ/edit",
-          "kind": "google_doc",
-          "fetched": true,
-          "title": "\ufeffOnPair: A Viable String Encoding for Apache Parquet"
-        },
-        {
-          "url": "https://docs.google.com/document/d/1-rRJHFbZcF5ljqzOUXwzclj4sVfT8tzi/edit",
-          "kind": "google_doc",
-          "fetched": true,
-          "title": "\ufeffFSST vs OnPair: one mechanism, and a case for combining them"
-        },
-        {
-          "url": "https://docs.google.com/document/d/1Xg2b8HR19QnI3nhtQUDWZJhCLwJzW6y9tU1ziiLFZrM/edit?tab=t.0#heading=h.52l8mh2dqmg8",
-          "kind": "google_doc",
-          "fetched": true,
-          "title": "\ufeffParquet: Specification for FSST Encoding"
-        },
-        {
-          "url": "https://github.com/apache/arrow/pull/50791",
-          "kind": "github_pr"
-        }
-      ],
-      "llm_summary": "OnPair is a string compression algorithm evaluated as a Parquet encoding. It achieves a better compression ratio and faster decoding than alternatives such as FSST, DELTA_LENGTH_BYTE_ARRAY, dictionary, zstd, lz4, and snappy, but its training pass makes encoding noticeably slower.",
-      "llm_status": "discussion",
-      "comment_count": 5,
-      "participant_count": 3,
-      "llm_key_points": [
-        "Better compression ratio on text-heavy columns",
-        "Faster decoding than other compressed alternatives",
-        "Encode slower due to training pass"
-      ],
-      "llm_topics": [
-        "string-encoding",
-        "compression",
-        "parquet"
-      ],
-      "_content_hash": "a5571351ee6d",
-      "llm_title": "Onpair String Encoding",
       "initiative_id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533",
       "summary_generation": {
         "method": "llm",

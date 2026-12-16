@@ -1,28 +1,33 @@
 {
-  "summary": "Spark SQL proposes a native UUID data type that stores 128\u2011bit identifiers in canonical form, enabling efficient comparison, hashing, and Parquet storage. The discussion proposes adding an opt\u2011in Expression.rowOrderIndependent property to mark nondeterministic expressions that are independent of row order, enabling Catalyst to push down filters, dynamic partition pruning, and other optimizations while preserving safety. It supports FLOAT and DOUBLE coordinates, requires the exact dimension at type definition, and uses Spark\u2019s existing array representation without adding new storage or indexing mechanisms. The proposal aims to let Spark trust Iceberg\u2019s V4 constraints\u2014functional and order dependencies\u2014to avoid unnecessary shuffles during query planning.",
+  "summary": "Recent discussions in the Spark community focus on extending Spark SQL with new native data types\u2014UUID and fixed\u2011dimension VECTOR\u2014alongside proposals to refine AI function signatures and error handling.  There is also a push to make query planning aware of Iceberg dependency constraints to reduce shuffles, and a conversation about retiring an internal streaming configuration flag.",
   "highlights": [
     {
-      "text": "Spark SQL proposes a native UUID data type that stores 128\u2011bit identifiers in canonical form, enabling efficient comparison, hashing, and Parquet storage. The p\u2026",
+      "text": "Proposal to add a native UUID data type to Spark SQL, enabling 16\u2011byte storage, typed literals, and functions like uuidv4 and uuidv7.",
       "sources": [
         {
           "id": "spark-jira-SPARK-62609",
           "title": "SPIP: Add the UUID data type",
           "url": "https://issues.apache.org/jira/browse/SPARK-62609"
+        },
+        {
+          "id": "spark-ml-scnn86902m0hqmx4nb53b6ymjwsq5sm1",
+          "title": "[DISCUSS] SPIP: Add the UUID data type",
+          "url": "https://lists.apache.org/thread/scnn86902m0hqmx4nb53b6ymjwsq5sm1"
         }
       ]
     },
     {
-      "text": "The discussion proposes adding an opt\u2011in Expression.rowOrderIndependent property to mark nondeterministic expressions that are independent of row order, enablin\u2026",
+      "text": "Introduction of a fixed\u2011dimension numeric VECTOR(n, type) data type for dense vectors, supporting FLOAT and DOUBLE, aimed at embeddings and vector search.",
       "sources": [
         {
-          "id": "spark-ml-17p3jhd9cnrhmgj0q83pvpnqp0wc2sg9",
-          "title": "Re: [DISCUSS] SPIP: Distinguish row-order-independent nondeterministic expressions in Catalyst",
-          "url": "https://lists.apache.org/thread/17p3jhd9cnrhmgj0q83pvpnqp0wc2sg9"
+          "id": "spark-jira-SPARK-58787",
+          "title": "SPIP: Add a fixed-dimension numeric VECTOR data type",
+          "url": "https://issues.apache.org/jira/browse/SPARK-58787"
         }
       ]
     },
     {
-      "text": "Prashant Singh proposes new signatures and error handling semantics for AI functions in Spark, building on SPIP. He seeks community feedback and suggests a dedi\u2026",
+      "text": "Discussion on new signatures and error handling semantics for AI functions in Spark, building on the SPIP initiative.",
       "sources": [
         {
           "id": "spark-ml-ct04nwryqro7g9b79yrlqr4yfpbqrl5s",
@@ -32,22 +37,24 @@
       ]
     },
     {
-      "text": "The proposal introduces a new Spark SQL data type, VECTOR(n, type), for dense numeric vectors of fixed dimension, intended for embeddings and vector search. It \u2026",
+      "text": "Proposal for Dependency\u2011Constraints Aware Query Planning using Iceberg V4 constraints to inform Spark\u2019s planner and avoid unnecessary shuffles.",
       "sources": [
         {
-          "id": "spark-jira-SPARK-58787",
-          "title": "SPIP: Add a fixed-dimension numeric VECTOR data type",
-          "url": "https://issues.apache.org/jira/browse/SPARK-58787"
+          "id": "spark-ml-9wworjnn2zcs15m83dlfphq0bb8jkqt5",
+          "title": "[DISCUSS] SPIP: Dependency-Constraints Aware Query Planning",
+          "url": "https://lists.apache.org/thread/9wworjnn2zcs15m83dlfphq0bb8jkqt5"
         }
       ]
     }
   ],
   "generation": {
-    "method": "local",
+    "method": "llm",
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-16T01:48:30.940593+00:00",
+  "generated_at": "2026-12-16T16:32:23.138821+00:00",
   "item_count": 10,
   "period": "last_7_days",
   "coverage": {

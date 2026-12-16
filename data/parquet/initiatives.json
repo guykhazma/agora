@@ -1,17 +1,17 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-15T00:00:50.278294+00:00",
+  "generated_at": "2026-12-16T01:49:57.117528+00:00",
   "total": 86,
   "initiatives": [
     {
       "id": "parquet-init-parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40",
       "title": "Parquet Page Boundary Rules",
-      "summary": "The initiative focuses on clarifying how Parquet pages interact with row boundaries, specifically whether a page must start at a row boundary when an OffsetIndex is present. It also proposes that FINITE_VECTOR values should not be split across page boundaries to simplify reading, and addresses remaining open spec questions for the ALP implementation, such as hard\u2011coded vector sizes and unsigned math handling.",
+      "summary": "The initiative seeks to clarify how Parquet pages interact with row boundaries, specifically that a page only needs to start at a row boundary if the enclosing column chunk has an OffsetIndex. It also proposes that FINITE_VECTOR values should not be split across page boundaries to simplify reading, and addresses remaining spec-level questions for ALP such as hard\u2011coded vector size and unsigned math handling.",
       "status": "discussion",
       "key_points": [
-        "Clarify row boundary rule for pages with OffsetIndex",
-        "Prevent splitting FINITE_VECTOR values across pages",
-        "Resolve ALP spec issues: vector size and unsigned math"
+        "Page must start at a row boundary only if the enclosing column chunk has an OffsetIndex",
+        "FINITE_VECTOR values should not be split across page boundaries",
+        "Open spec questions for ALP: hard\u2011coded vector size and unsigned math handling"
       ],
       "proposal_ids": [
         "parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40",
@@ -29,15 +29,10 @@
     },
     {
       "id": "parquet-init-parquet-ml-3h0ybjk5bg22msl1czvtjymmppllg59b",
-      "title": "Parquet Format Enhancements",
-      "summary": "The initiative focuses on clarifying and extending the Parquet format, addressing ambiguities in the FILE logical type, defining reader behavior for unsupported format versions, and introducing new features such as adaptive lossless floating\u2011point, Variant, and Geo types in the upcoming 2.14.0 release. It also includes efforts to promote these updates through community blog posts.",
+      "title": "How should readers behave with unsupported format versions?",
+      "summary": "{\"title\":\"Parquet Format Enhancements",
       "status": "discussion",
-      "key_points": [
-        "Clarify FILE logical type behavior when inline data and URI are both set",
-        "Define how readers should handle unsupported format versions",
-        "Release Parquet Format 2.14.0 with new features like adaptive lossless floating\u2011point, Variant, and Geo types",
-        "Promote new features via community blog posts"
-      ],
+      "key_points": [],
       "proposal_ids": [
         "parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls",
         "parquet-ml-7ghf93l0ss74l3k4jo9qc2bdmrmng3hm",
@@ -141,7 +136,7 @@
     {
       "id": "parquet-init-parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
       "title": "Update row group size recommendation",
-      "summary": "The initiative seeks to modernize Parquet configuration guidance by revising the row group size recommendation to reflect tradeoffs such as pruning, parallelism, writer memory, and footer size, while also removing the outdated 8KB page size recommendation in favor of larger, more compression\u2011friendly page sizes. Together, these changes aim to improve performance and storage efficiency for Parquet workloads.",
+      "summary": "The initiative seeks to modernize Parquet\u2019s size guidelines by replacing the legacy 512\u202fMB\u20131\u202fGB row\u2011group recommendation with a nuanced set of trade\u2011offs that account for pruning, parallelism, writer memory, and footer size. It also proposes dropping the 8\u202fKB page\u2011size rule, offering guidance on larger pages to improve compression and overall performance.",
       "status": "discussion",
       "key_points": [],
       "proposal_ids": [
@@ -159,7 +154,7 @@
     {
       "id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533",
       "title": "SERIALIZED_VALUE logical type for serialized messages",
-      "summary": "The initiative advances the Parquet format by adding new logical types for serialized messages and file metadata, introducing efficient encodings such as ALP, PFOR, FSST, and OnPair, and redesigning page layouts for better compression and decoding performance. It also enhances metadata handling for wide schemas and supports non\u2011contiguous pages to reduce memory pressure.",
+      "summary": "The initiative introduces new logical types such as SERIALIZED_VALUE, WIRE, and File to store serialized messages and file metadata directly in Parquet schemas. It also adds advanced encodings\u2014including ALP, FSST, PFOR, and Delta\u2014to improve compression ratios and decoding speed, while revising page layout and metadata to support non\u2011contiguous pages and wide schemas.",
       "status": "released",
       "key_points": [],
       "proposal_ids": [

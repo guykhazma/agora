@@ -1,65 +1,58 @@
 {
-  "summary": "Recent discussions in the Spark community focus on extending Spark SQL with new native data types\u2014UUID and fixed\u2011dimension VECTOR\u2014alongside proposals to refine AI function signatures and error handling.  There is also a push to make query planning aware of Iceberg dependency constraints to reduce shuffles, and a conversation about retiring an internal streaming configuration flag.",
+  "summary": "Spark SQL proposes a native UUID data type that stores 128\u2011bit identifiers in canonical form, enabling efficient comparison, hashing, and Parquet storage. The thread discusses proposed signatures and error handling semantics for AI functions in Spark, referencing a detailed Google doc and analysis of other engines. It supports FLOAT and DOUBLE coordinates, requires the exact dimension at type definition, and uses Spark\u2019s existing array representation without adding new storage or indexing mechanisms. The discussion proposes leveraging Iceberg V4 constraints\u2014functional and order dependencies\u2014to inform Spark\u2019s query planner and avoid unnecessary shuffles.",
   "highlights": [
     {
-      "text": "Proposal to add a native UUID data type to Spark SQL, enabling 16\u2011byte storage, typed literals, and functions like uuidv4 and uuidv7.",
+      "text": "The proposal recommends deprecating the SQL config spark.sql.orc.impl and the hive-based ORC implementation in Spark 4.5, with removal in Spark 5.0. It explains\u2026",
+      "sources": [
+        {
+          "id": "spark-ml-ygw4gb2382363ok4vtmlowfv1rnwswxc",
+          "title": "[DISCUSS] Deprecate `spark.sql.orc.impl` and its `hive` ORC impl in Spark 4.5, remove them in Spark 5.0",
+          "url": "https://lists.apache.org/thread/ygw4gb2382363ok4vtmlowfv1rnwswxc"
+        }
+      ]
+    },
+    {
+      "text": "The discussion proposes adding materialized view support to Spark DSv2 catalogs, including a catalog API, SQL commands, and default correct reads that avoid sta\u2026",
+      "sources": [
+        {
+          "id": "spark-ml-f25kjvskjfr8z2yjopv3wns7ktq9byvx",
+          "title": "[DISCUSS] SPIP: Materialized Views in DSv2 Catalogs",
+          "url": "https://lists.apache.org/thread/f25kjvskjfr8z2yjopv3wns7ktq9byvx"
+        }
+      ]
+    },
+    {
+      "text": "Spark SQL proposes a native UUID data type that stores 128\u2011bit identifiers in canonical form, enabling efficient comparison, hashing, and Parquet storage. The p\u2026",
       "sources": [
         {
           "id": "spark-jira-SPARK-62609",
           "title": "SPIP: Add the UUID data type",
           "url": "https://issues.apache.org/jira/browse/SPARK-62609"
-        },
-        {
-          "id": "spark-ml-scnn86902m0hqmx4nb53b6ymjwsq5sm1",
-          "title": "[DISCUSS] SPIP: Add the UUID data type",
-          "url": "https://lists.apache.org/thread/scnn86902m0hqmx4nb53b6ymjwsq5sm1"
         }
       ]
     },
     {
-      "text": "Introduction of a fixed\u2011dimension numeric VECTOR(n, type) data type for dense vectors, supporting FLOAT and DOUBLE, aimed at embeddings and vector search.",
+      "text": "Two SPIPs propose optimizer rewrites that leverage primary key, unique, and foreign key constraints to eliminate unnecessary joins, push aggregates before joins\u2026",
       "sources": [
         {
-          "id": "spark-jira-SPARK-58787",
-          "title": "SPIP: Add a fixed-dimension numeric VECTOR data type",
-          "url": "https://issues.apache.org/jira/browse/SPARK-58787"
-        }
-      ]
-    },
-    {
-      "text": "Discussion on new signatures and error handling semantics for AI functions in Spark, building on the SPIP initiative.",
-      "sources": [
-        {
-          "id": "spark-ml-ct04nwryqro7g9b79yrlqr4yfpbqrl5s",
-          "title": "[DISCUSS] AI functions signature and error handling semantics",
-          "url": "https://lists.apache.org/thread/ct04nwryqro7g9b79yrlqr4yfpbqrl5s"
-        }
-      ]
-    },
-    {
-      "text": "Proposal for Dependency\u2011Constraints Aware Query Planning using Iceberg V4 constraints to inform Spark\u2019s planner and avoid unnecessary shuffles.",
-      "sources": [
-        {
-          "id": "spark-ml-9wworjnn2zcs15m83dlfphq0bb8jkqt5",
-          "title": "[DISCUSS] SPIP: Dependency-Constraints Aware Query Planning",
-          "url": "https://lists.apache.org/thread/9wworjnn2zcs15m83dlfphq0bb8jkqt5"
+          "id": "spark-ml-gcvg2m6fm0wqnxvl7bkr23m977650g2y",
+          "title": "[DISCUSS] SPIP: Query Rewrites Based on Table Constraints (Unique Keys and Foreign Keys)",
+          "url": "https://lists.apache.org/thread/gcvg2m6fm0wqnxvl7bkr23m977650g2y"
         }
       ]
     }
   ],
   "generation": {
-    "method": "llm",
-    "provider": "groq",
-    "model": "openai/gpt-oss-20b",
+    "method": "local",
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-16T16:32:23.138821+00:00",
+  "generated_at": "2026-12-17T12:09:08.714780+00:00",
   "item_count": 10,
   "period": "last_7_days",
   "coverage": {
-    "from": "2026-12-10",
-    "to": "2026-12-15",
+    "from": "2026-12-13",
+    "to": "2026-12-17",
     "thread_count": 10
   }
 }

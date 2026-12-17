@@ -1,12 +1,12 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-16T16:34:18.379759+00:00",
+  "generated_at": "2026-12-17T12:11:20.169439+00:00",
   "total": 86,
   "initiatives": [
     {
       "id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533",
       "title": "SERIALIZED_VALUE logical type for serialized messages",
-      "summary": "",
+      "summary": "{\"title\":\"Parquet Encoding & Logical Types\",\"",
       "status": "discussion",
       "key_points": [],
       "proposal_ids": [
@@ -121,10 +121,14 @@
     },
     {
       "id": "parquet-init-parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40",
-      "title": "Clarify rules for rows spanning page boundaries",
-      "summary": "The initiative focuses on clarifying how Parquet pages interact with row boundaries, specifically that a page only needs to start at a row boundary if the enclosing column chunk has an OffsetIndex. It also proposes that FINITE_VECTOR values should not be split across page boundaries to simplify reading, and addresses remaining spec-level questions for ALP regarding hard\u2011coded vector sizes and unsigned math handling.",
+      "title": "Parquet Page Boundary Rules",
+      "summary": "The initiative focuses on clarifying how Parquet pages interact with row boundaries, particularly for FINITE_VECTOR values and the use of OffsetIndex. Discussions aim to prevent splitting of values across pages and address remaining spec questions for ALP implementation.",
       "status": "discussion",
-      "key_points": [],
+      "key_points": [
+        "Page must start at a row boundary only if the column chunk has an OffsetIndex",
+        "FINITE_VECTOR values should not be split across page boundaries",
+        "Open spec questions for ALP include hard\u2011coded vector size and unsigned math handling"
+      ],
       "proposal_ids": [
         "parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40",
         "parquet-ml-gc0vldcqnm44ddm83s8dcbtw03h537ys",
@@ -141,10 +145,14 @@
     },
     {
       "id": "parquet-init-parquet-ml-3h0ybjk5bg22msl1czvtjymmppllg59b",
-      "title": "How should readers behave with unsupported format versions?",
-      "summary": "The initiative focuses on clarifying the behavior of the FILE logical type when both inline data and a URI are provided, defining how readers should handle unsupported format versions, and announcing the upcoming 2.14.0 release that adds chronological INT96 timestamps, the FILE logical type, and adaptive lossless floating\u2011point support. Additionally, the group plans to publicize these new features through blog posts to raise awareness and encourage ecosystem adoption.",
+      "title": "Parquet Format 2.14.0",
+      "summary": "The initiative focuses on the upcoming Parquet Format 2.14.0 release, which introduces new features such as chronological INT96 timestamps, a FILE logical type, adaptive lossless floating\u2011point, and Variant and Geo types. Discussions address clarifying the behavior of the FILE logical type when both inline data and a URI are provided, and how readers should handle unsupported format versions.",
       "status": "discussion",
-      "key_points": [],
+      "key_points": [
+        "Clarify FILE logical type behavior when inline data and URI coexist",
+        "Define reader behavior for unsupported format versions",
+        "Release of Parquet Format 2.14.0 with new features like chronological INT96, adaptive lossless floating\u2011point, Variant and Geo types"
+      ],
       "proposal_ids": [
         "parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls",
         "parquet-ml-7ghf93l0ss74l3k4jo9qc2bdmrmng3hm",
@@ -247,10 +255,14 @@
     },
     {
       "id": "parquet-init-parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
-      "title": "Update row group size recommendation",
-      "summary": "The initiative seeks to modernize Parquet\u2019s size guidance by replacing the legacy 512\u202fMB\u20131\u202fGB row\u2011group recommendation with a trade\u2011off\u2011based approach that balances pruning, parallelism, writer memory, and footer size. It also proposes dropping the 8\u202fKB page\u2011size rule, arguing that larger pages improve compression and overall performance.",
+      "title": "Parquet Size Recommendations",
+      "summary": "The initiative seeks to modernize Parquet configuration guidance by revising the row group size recommendation and eliminating the outdated 8KB page size rule. It proposes a trade\u2011off based approach that balances pruning, parallelism, writer memory usage, and footer size while encouraging more effective compression.",
       "status": "discussion",
-      "key_points": [],
+      "key_points": [
+        "Replace the 512MB\u20111GB row group size with a trade\u2011off based recommendation that considers pruning, parallelism, writer memory, and footer size.",
+        "Remove the 8KB page size recommendation because it is too small for efficient compression.",
+        "Provide new guidance on selecting page sizes that optimize compression and performance across typical workloads."
+      ],
       "proposal_ids": [
         "parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
         "parquet-ml-4g8ng2mbrzj01g43dp8fcx7dz49rs529"

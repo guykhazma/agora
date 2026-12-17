@@ -1,7 +1,7 @@
 {
   "project_id": "iceberg",
-  "generated_at": "2026-12-16T16:38:42.386692+00:00",
-  "total": 1429,
+  "generated_at": "2026-12-17T12:15:36.924276+00:00",
+  "total": 1430,
   "proposals": [
     {
       "id": "iceberg-doc-19nno1RoPznb",
@@ -12,7 +12,7 @@
       "author": "community",
       "state": "open",
       "created_at": "",
-      "updated_at": "2026-12-16T16:35:02.834620+00:00",
+      "updated_at": "2026-12-17T12:12:13.444449+00:00",
       "body": "\ufeffIceberg - Spark Community Sync Notes\r\n\r\n\r\n* This doc has notes from Iceberg Spark integration work, it will include all past discussions in this area.\r\n* Everyone is welcome to join the Iceberg spark syncs to discuss Spark related topics.\r\n* The general community sync notes can be found here.\r\n* Join the \u201cIceberg Dev Events\u201d calendar to see the calendar event!\r\nIceberg - Spark Community Sync\r\nTuesday, January 20\u22c510:00 \u2013 11:00am (recurring Monthly on the third Tuesday) \r\nmeet.google.com/aqg-mdpq-myf\r\n\r\n\r\n\r\n\r\nDec 15, 2026\r\nHighlights\r\nWrite path and DML\r\n* Core: Parquet per column compression (#16094)\r\n   * Feature: new table properties write.parquet.compression-codec.column.<col> andwrite.parquet.compression-level.column.<col> set the codec and level per column. Other columns keep the table-wide codec.\r\n* Core: Keep all per-column properties in sync on schema changes (#18885)\r\n   * Bug fix: renaming or dropping a column, including fields inside a struct, now renames or removes its bloom filter, dictionary and metrics properties. A dropped-and-re-added column no longer inherits the old column's settings.\r\nMaintenance actions and procedures\r\n* Spark 4.2: Implement RepairTable action (#17622)\r\n   * Feature: a new RepairTable Spark action checks record counts and file sizes (and, with repair-column-metrics, column stats) in manifests against the real files, and rewrites only the manifests with wrong entries. Supports dryRun(). Backported to 3.5, 4.0 and 4.1 (#19068).\r\n* Spark: Reject ExpireSnapshots action on v4 tables (#18999)\r\n   * Behavior change: the Spark ExpireSnapshots action fails before committing on tables that have snapshots with root manifests, since its file cleanup cannot read v4 metadata yet. Narrowed from all v4 tables in #19012; backports #19005 and #19016.\r\nRewrite Table Path bug fixes\r\n* Core, Spark 4.2: Select RewriteTablePath copy plan by sequence number (#19242)\r\n   * Bug fix: rewrite_table_path picks files to copy by sequence number instead of sna",
       "labels": [],
       "linked_resources": [],
@@ -54,7 +54,7 @@
       "author": "community",
       "state": "open",
       "created_at": "2026-11-18T17:42:43Z",
-      "updated_at": "2026-12-15T23:08:34Z",
+      "updated_at": "2026-12-17T11:37:14Z",
       "due_on": null,
       "body": "",
       "labels": [],
@@ -89,7 +89,7 @@
       "author": "community",
       "state": "open",
       "created_at": "2026-06-03T21:56:19Z",
-      "updated_at": "2026-12-15T16:24:04Z",
+      "updated_at": "2026-12-16T17:15:07Z",
       "due_on": null,
       "body": "",
       "labels": [],
@@ -1214,7 +1214,7 @@
       ],
       "_content_hash": "3797d1002734",
       "llm_title": "",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-yt-5AIuVFfdbGs",
@@ -3204,7 +3204,7 @@
       ],
       "_content_hash": "42a9f2e90ccc",
       "llm_title": "Iceberg Spark Community Sync April 2026",
-      "initiative_id": "iceberg-init-iceberg-yt-CDiwC0uEfoE"
+      "initiative_id": "iceberg-init-iceberg-yt-ytT4bW6_wEo"
     },
     {
       "id": "iceberg-yt-Tj6DdpdPAZg",
@@ -3329,7 +3329,7 @@
       ],
       "_content_hash": "82e0de49f8db",
       "llm_title": "Fine Grained Access Control Proposal",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-yt-cbNaqGQgTzU",
@@ -3526,7 +3526,7 @@
         }
       ],
       "comment_count": 3,
-      "initiative_id": "iceberg-init-iceberg-gh-i13959",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Proposal to extend Iceberg's branch merge capabilities beyond fast-forward merges to support cases where destination branches have advanced since source branch creation. The proposal includes detailed specifications and use cases documented in an external design document.",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -5861,7 +5861,7 @@
           "kind": "github_pr"
         }
       ],
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "* API\r\n  - Implement bound expression sanitization ([\\#8149](https://github.com/apache/iceberg/pull/8149))\r\n  - Remove overflow checks in `DefaultCounter` causing performance issues ([\\#8297](https://github.com/apache/iceberg/pull/8297))\r\n  - Support incremental scanning with branch ([\\#5984](https://github.com/apache/iceberg/pull/5984))\r\n  - Add a validation API to `DeleteFiles` which validates files exist ([\\#8525](https://github.com/apache/iceberg/pull/8525))\r\n* Core\r\n  - Use V2 format by default in new tables ([\\#8381](https://github.com/apache/iceberg/pull/8381))\r\n  - Use `zstd` compression for Parquet by default in new tables ([\\#8593](https://github.com/apache/iceberg/pull/8593))\r\n  - Add strict metadata cleanup mode and enable it by default ([\\#8397](https://github.com/apache/iceberg/pull/8397)) ([\\#8599](https://github.com/apache/iceberg/pull/8599))\r\n  - Avoid generating huge manifests during commits ([\\#6335](https://github.com/apache/iceberg/pull/6335))\r\n  - Add a writer for unordered position deletes ([\\#7692](https://github.com/apache/iceberg/pull/7692))\r\n  - Optimize `DeleteFileIndex` ([\\#8157](https://github.com/apache/iceberg/pull/8157))\r\n  - Optimize lookup in `DeleteFileIndex` without useful bounds ([\\#8278](https://github.com/apache/iceberg/pull/8278))\r\n  - Optimize split offsets handling ([\\#8336](https://github.com/apache/iceberg/pull/8336))\r\n  - Optimize computing user-facing state in data tasks ([\\#8346](https://github.com/apache/iceberg/pull/8346))\r\n  - Don't persist useless file and position bounds for deletes ([\\#8360](https://github.com/apache/iceberg/pull/8360))\r\n  - Don't persist counts for paths and positions in position delete files ([\\#8590](https://github.com/apache/iceberg/pull/8590))\r\n  - Support setting system-level properties via environmental variables ([\\#5659](https://github.com/apache/iceberg/pull/5659))\r\n  - Add JSON parser for `ContentFile` and `FileScanTask` ([\\#6934](https://github.com/apache/iceberg/pull/6934))\r\n  - Add",
       "llm_status": "discussion",
       "llm_key_points": [],
@@ -6319,22 +6319,22 @@
       "author": "Russell Spitzer <ru...@gmail.com>",
       "state": "open",
       "created_at": "2026-12-16T16:26:05+00:00",
-      "updated_at": "2026-12-16T16:26:05+00:00",
+      "updated_at": "2026-12-17T06:48:50+00:00",
       "body": "Hi y'all,\n\nI wanted to take a quick temperature check to see if the community is okay\nwith me posting some promotional videos for Iceberg Summit on the Iceberg\nYoutube account. Nothing vendor specific, just short ads for the event.\n\nJust let me know if you approve, disapprove, or just want me to take care\nof it so you can get back to V4\n\nThanks, Russ\n",
       "labels": [],
       "linked_resources": [],
-      "llm_summary": "The poster asks the community for approval to post short promotional videos for Iceberg Summit on the Iceberg YouTube account. They emphasize the videos are non\u2011vendor specific and will be brief ads. The community is invited to approve, disapprove, or delegate the task.",
+      "llm_summary": "The community discussed posting promotional videos for the upcoming Iceberg Summit on the project's YouTube channel. Most participants expressed support, noting the content is vendor-neutral and will help raise awareness and attendance. No objections were raised, and the proposal was broadly approved.",
       "llm_status": "discussion",
-      "comment_count": 0,
-      "participant_count": 1,
+      "comment_count": 9,
+      "participant_count": 10,
       "llm_key_points": [
-        "Request for community approval to post promotional videos",
-        "Videos are short, non\u2011vendor specific ads",
-        "Invite to approve, disapprove, or delegate"
+        "Community support for promotional videos",
+        "Vendor-neutral content",
+        "Goal to increase summit awareness"
       ],
       "llm_topics": [
-        "promotion",
-        "community-approval"
+        "event-promotion",
+        "vendor-neutral"
       ],
       "summary_generation": {
         "method": "llm",
@@ -6342,10 +6342,44 @@
         "model": "openai/gpt-oss-20b",
         "prompt_version": 1
       },
-      "_content_hash": "c0691c69b799",
+      "_content_hash": "34aa8dca4ba9",
       "llm_title": "Iceberg Summit Promotional Videos on YouTube",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-c91ph82tnrlhj8qq9lj8n72b0s7qq5r0"
+      "initiative_id": "iceberg-init-iceberg-ml-1bo2cbs4wvnrko6fm8xmxc99tqptblv3"
+    },
+    {
+      "id": "iceberg-ml-s5p7vglxgrkh13yfsmczvvrdjbh2tk7c",
+      "source": "mailing_list",
+      "kind": "thread",
+      "title": "Re: [DISCUSS] SPIP: Materialized Views in DSv2 Catalogs",
+      "url": "https://lists.apache.org/thread/s5p7vglxgrkh13yfsmczvvrdjbh2tk7c",
+      "author": "Walaa Eldin Moustafa <wa...@gmail.com>",
+      "state": "open",
+      "created_at": "2026-12-17T06:24:12+00:00",
+      "updated_at": "2026-12-17T06:24:12+00:00",
+      "body": "+dev@iceberg.apache.org\n\nThanks, Huaxin! As part of the Iceberg project's implementation of the\nspec [1], we have built a Spark DSv2 catalog implementation that\nsupports most of these commands.\n\nI also raised an architectural design question back in June, outlining\ntwo alternative approaches [2].\n\nIdeally, the Spark and Iceberg-Spark implementations should be\ncompatible. We can coordinate on this.\n\n[1] https://github.com/apache/iceberg/pull/9830\n[2] https://lists.apache.org/thread.html/m3mw2k4os1swvxz387rgf1rmfxm4xozo\n\nThanks,\nWalaa.\n\n\nOn Wed, Dec 16, 2026 at 9:46\u202fPM huaxin gao <hu...@gmail.com> wrote:\n>\n> Hi all,\n>\n> I'd like to start a discussion on a SPIP that adds materialized views to DSv2 catalogs:\n>\n> SPIP: Materialized Views in DSv2 Catalogs\n>\n> Today, DSv2 catalogs have no support for materialized views. Spark accepts CREATE MATERIALIZED VIEW only inside a Declarative Pipeline, where the result is stored as a plain table.\n>\n> The proposal adds:\n>\n> 1. A DSv2 API for materialized views: a view definition, a storage table that holds the data, and a refresh record of the source table versions the data was computed from.\n> 2. SQL commands outside pipelines: CREATE, REFRESH, DROP, ALTER, SHOW, and DESCRIBE MATERIALIZED VIEW.\n> 3. Correct reads by default: Spark reads the stored data only when no source has changed since the last refresh, and otherwise runs the view query. Users can allow stale reads per view.\n>\n> The model matches the Iceberg materialized view spec (apache/iceberg#11041), which is being voted on. If the vote changes the spec, I'll update the API before calling a vote on this SPIP.\n>\n> Two follow-up SPIPs build on this one, and I will propose and work on both: having Declarative Pipelines create and refresh catalog materialized views, and query rewrite using materialized views. They are split out so each can be reviewed on its own.\n>\n> The doc is open for comments. I'd especially appreciate feedback on the catalog API, the read behavior for stale",
+      "labels": [],
+      "linked_resources": [
+        {
+          "url": "https://github.com/apache/iceberg/pull/9830",
+          "kind": "github_pr"
+        }
+      ],
+      "llm_summary": "The discussion centers on adding materialized view support to DSv2 catalogs via a new SPIP, outlining an API, SQL commands, and read semantics that align with the Iceberg materialized view spec. Walaa notes that Iceberg\u2019s Spark DSv2 catalog already implements many commands and seeks compatibility with the new design, while Huaxin invites feedback on the catalog API and stale\u2011read behavior.",
+      "llm_status": "discussion",
+      "comment_count": 0,
+      "participant_count": 1,
+      "llm_key_points": [],
+      "llm_topics": [],
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
+      "_content_hash": "f24e1c885954",
+      "observed_history": [],
+      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
     },
     {
       "id": "iceberg-ml-yryrr30z12k03b5yydqdvcq95j3qqfrm",
@@ -6418,7 +6452,7 @@
       },
       "_content_hash": "84641f07beee",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274"
+      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
     },
     {
       "id": "iceberg-ml-4x8d6ghp8gc4rtz316986ojq6f0jsmwl",
@@ -6446,6 +6480,12 @@
       "llm_status": "discussion",
       "comment_count": 5,
       "participant_count": 5,
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
       "llm_key_points": [
         "Arrow readers outperform serde and match spec field\u2011ID resolution",
         "Small\u2011file performance regression and ongoing serde fixes need addressing",
@@ -6455,14 +6495,8 @@
         "performance",
         "decoding"
       ],
-      "summary_generation": {
-        "method": "llm",
-        "provider": "groq",
-        "model": "openai/gpt-oss-20b",
-        "prompt_version": 1
-      },
-      "_content_hash": "fb72a269c764",
       "llm_title": "Arrow as sole manifest decoder",
+      "_content_hash": "fb72a269c764",
       "observed_history": [],
       "initiative_id": "iceberg-init-iceberg-ml-4x8d6ghp8gc4rtz316986ojq6f0jsmwl"
     },
@@ -6560,6 +6594,12 @@
       "llm_status": "discussion",
       "comment_count": 0,
       "participant_count": 1,
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
       "llm_key_points": [
         "Proposes optional root manifest to cut storage round trips",
         "Three approaches: catalog\u2011built, lazy, and catalog\u2011only roots",
@@ -6570,14 +6610,8 @@
         "performance",
         "catalog"
       ],
-      "summary_generation": {
-        "method": "llm",
-        "provider": "groq",
-        "model": "openai/gpt-oss-20b",
-        "prompt_version": 1
-      },
-      "_content_hash": "8e8130aae22d",
       "llm_title": "Zero file commit",
+      "_content_hash": "8e8130aae22d",
       "observed_history": [],
       "initiative_id": "iceberg-init-iceberg-ml-4x8d6ghp8gc4rtz316986ojq6f0jsmwl"
     },
@@ -6625,7 +6659,7 @@
       "llm_title": "Add current-kek-id to table metadata",
       "_content_hash": "e4828dfb8055",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-nkqp9s917xd3vg85yc0cxt2b537h4fnk",
@@ -6697,19 +6731,19 @@
           "kind": "github_pr"
         }
       ],
-      "llm_summary": "The discussion explores removing the mandatory storage of metadata.json to speed up commits and reduce I/O, especially for v4 single-file commits. Participants highlight benefits such as cheaper retries, encryption concerns, and catalog-controlled metadata, while noting interoperability challenges and the need for API support like unregisterTable or loadTable to materialize metadata. The proposal calls for spec changes to make metadata-location optional and to clarify portability contracts.",
+      "llm_summary": "The discussion explores removing the mandatory storage of metadata.json to accelerate commits, reduce I/O, and improve security for encrypted tables. It highlights the need for catalog\u2011controlled metadata via REST endpoints such as unregisterTable, while addressing interoperability and migration concerns. The proposal suggests minimal spec changes, mainly making metadata-location optional in load responses and ensuring APIs can materialize metadata when required.",
       "llm_status": "discussion",
       "comment_count": 9,
       "participant_count": 9,
       "llm_key_points": [
-        "Remove mandatory metadata.json writes to improve commit performance",
-        "Address interoperability via unregisterTable and loadTable APIs",
-        "Clarify spec to make metadata-location optional and support catalog-controlled metadata"
+        "Eliminate mandatory metadata.json writes to speed commits",
+        "Enable catalog\u2011controlled metadata via REST API",
+        "Address interoperability with unregisterTable and export endpoints"
       ],
       "llm_topics": [
         "metadata-management",
         "performance",
-        "interoperability"
+        "catalog-api"
       ],
       "summary_generation": {
         "method": "llm",
@@ -6718,7 +6752,7 @@
         "prompt_version": 1
       },
       "_content_hash": "8127549f9e40",
-      "llm_title": "Making metadata.json optional in storage",
+      "llm_title": "Make metadata.json optional in storage",
       "observed_history": [],
       "initiative_id": "iceberg-init-iceberg-ml-4x8d6ghp8gc4rtz316986ojq6f0jsmwl"
     },
@@ -6862,14 +6896,16 @@
           "kind": "github_pr"
         }
       ],
-      "llm_summary": "The discussion highlights the surge of AI-generated pull requests in the Iceberg project and the resulting strain on reviewers and CI resources. Participants propose adopting a DataFusion-style policy, including AI disclosure requirements and a per-user open PR limit, to improve quality and reduce noise. The community seeks consensus on formalizing these guidelines to balance contributor productivity with maintainability.",
+      "llm_summary": "The discussion highlights the surge of AI-generated pull requests in the Iceberg project, noting that many are edge-case fixes that add complexity. Participants propose adopting a DataFusion-style AI contribution policy, including AI disclosure and per-user PR limits, to reduce reviewer burden and resource waste. The community seeks consensus on formalizing these guidelines.",
       "llm_status": "discussion",
       "comment_count": 23,
       "participant_count": 19,
       "llm_key_points": [
-        "Need policy for AI-generated contributions",
-        "Per-user PR limits to reduce noise",
-        "DataFusion policy as model"
+        "Surge of AI-generated PRs adding edge-case complexity",
+        "Need for AI disclosure and formal policy",
+        "DataFusion policy as a model",
+        "Per-user open PR limits to reduce load",
+        "Impact on reviewer workload and compute resources"
       ],
       "llm_topics": [
         "ai-contributions",
@@ -6884,7 +6920,7 @@
       "_content_hash": "0fddfbcf5d3d",
       "llm_title": "AI Generated Contributions",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-m3jkcmxbdylgblh005sg1kc0y9l8w0qh",
@@ -7486,18 +7522,17 @@
           "kind": "github_issue"
         }
       ],
-      "llm_summary": "The proposal adds two new V4 constraint types\u2014functional-dependency (with optional injective flag) and order-dependency (isotonic or antitonic)\u2014to allow users to declare column relationships that can be trusted via RELY. These constraints are unenforced by default due to their expensive verification, but engines can use them to avoid shuffles and improve query planning. The goal is to enable more efficient query execution by leveraging user-specified column dependencies.",
+      "llm_summary": "The proposal adds two new V4 constraint types\u2014functional-dependency and order-dependency\u2014to allow users to declare relationships between columns. These constraints can be left unenforced and trusted via a RELY flag, enabling query planners to avoid unnecessary shuffles and improve performance. The goal is to let engines optimize queries based on user-provided, potentially unverifiable, column relationships.",
       "llm_status": "discussion",
       "comment_count": 0,
       "participant_count": 1,
       "llm_key_points": [
-        "Introduce functional-dependency and order-dependency constraint types to V4.",
-        "Constraints are unenforced by default and can be trusted via RELY to optimize query plans.",
-        "Functional dependency can be injective; order dependency can be isotonic or antitonic."
+        "Introduce functional-dependency and order-dependency constraint types",
+        "Constraints can be unenforced and trusted via RELY",
+        "Aim to reduce shuffles by leveraging declared relationships"
       ],
       "llm_topics": [
         "constraint-types",
-        "query-planning",
         "performance"
       ],
       "summary_generation": {
@@ -8054,7 +8089,7 @@
       },
       "_content_hash": "cca8b71ed406",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-f9mbnlz3ht343okfnlwhbjhp5gr5m5s1",
@@ -8165,7 +8200,7 @@
           "source_updated_at": "2026-12-08T00:07:46+00:00"
         }
       ],
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-2fx0o7lygjmrhfqy8h9z7x16kq85d4bn",
@@ -8278,7 +8313,7 @@
       "llm_title": "Make format version 3 the default",
       "_content_hash": "beb934ab018a",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb"
     },
     {
       "id": "iceberg-ml-nw89lfz0rcqo01jbmldlhspxgmt5vrxr",
@@ -8300,19 +8335,18 @@
           "title": "\ufeffSummary"
         }
       ],
-      "llm_summary": "The proposal introduces shared fixtures for validating apache-datasketches-theta-v1 blobs in Puffin files across Iceberg implementations, focusing initially on Java and C++ uncompressed sketches. It outlines an architecture that separates fixture generation, management, and verification, allowing each implementation to generate and consume fixtures while comparing decoded sketches to expected values. The goal is to establish cross-language interoperability without requiring byte-for-byte equality.",
+      "llm_summary": "The proposal introduces shared fixtures for verifying interoperability of apache-datasketches-theta-v1 blobs in Puffin files across Iceberg implementations, focusing initially on Java and C++ uncompressed sketches. It outlines an architecture that separates fixture generation, management, and validation, with each implementation generating and consuming fixtures independently. The goal is to confirm correct puffin generation and deserialization logic without requiring byte\u2011for\u2011byte equality.",
       "llm_status": "proposal",
       "comment_count": 0,
       "participant_count": 1,
       "llm_key_points": [
-        "Need shared ground truth for Theta sketch blobs in Puffin files",
-        "Separate fixture generation and verification across implementations",
-        "Focus on Java and C++ uncompressed sketches"
+        "Need shared fixtures for Theta sketch blobs across implementations",
+        "Architecture separates fixture generation, management, and verification",
+        "Initial focus on Java and C++ uncompressed sketches"
       ],
       "llm_topics": [
         "interoperability",
-        "theta-sketch",
-        "puffin-files"
+        "testing"
       ],
       "summary_generation": {
         "method": "llm",
@@ -8323,7 +8357,7 @@
       "_content_hash": "a5be52788096",
       "llm_title": "Theta sketch interoperability fixtures",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-nw89lfz0rcqo01jbmldlhspxgmt5vrxr"
+      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg"
     },
     {
       "id": "iceberg-ml-q8ln7k0290blw1pbbqswhh91oopkx869",
@@ -8443,7 +8477,7 @@
       "llm_title": "Fast-Forward Branch Support and Multi-Table Transactions",
       "_content_hash": "46559a609d7a",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-gh-i13959"
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
     },
     {
       "id": "iceberg-ml-9xdsxqopty496fqptxznyhh0ptlj6lxf",
@@ -8513,18 +8547,18 @@
           "kind": "github_issue"
         }
       ],
-      "llm_summary": "The discussion focuses on a proposal to make compaction survive concurrent deletion vector (DV) operations in Apache Iceberg. It outlines a phased approach: Phase\u00a01 allows compaction to commit even when deletes occur during its run, while Phase\u00a02 aims to let deletes or updates survive concurrent compaction by translating DV positions. Participants also consider re\u2011planning and retry strategies and whether a persisted compaction map is necessary.",
+      "llm_summary": "The discussion focuses on handling conflicts between compaction rewrites and concurrent deletion vectors in Apache Iceberg. It outlines three types of conflicts, proposes a phased approach where phase\u202f1 lets compaction survive concurrent deletes and phase\u202f2 aims to let deletes or updates survive concurrent compaction, possibly without persisting a compaction map. The conversation also considers re\u2011planning compaction groups and leveraging row lineage to avoid spec changes.",
       "llm_status": "discussion",
       "comment_count": 3,
       "participant_count": 4,
       "llm_key_points": [
-        "Phase\u00a01 lets compaction survive concurrent deletes",
-        "Phase\u00a02 aims to let deletes/updates survive concurrent compaction",
-        "Re\u2011planning and retry are proposed to avoid spec changes"
+        "Three distinct deletion\u2011vector conflict scenarios identified",
+        "Phase\u202f1 allows compaction to survive concurrent deletes, Phase\u202f2 targets delete/update survival",
+        "Re\u2011planning compaction groups and row lineage may eliminate the need for a persisted compaction map"
       ],
       "llm_topics": [
         "compaction",
-        "deletion-vector",
+        "deletion-vectors",
         "concurrency"
       ],
       "summary_generation": {
@@ -8534,9 +8568,9 @@
         "prompt_version": 1
       },
       "_content_hash": "a1a0da6d3354",
-      "llm_title": "Compaction conflicts with concurrent deletion vectors",
+      "llm_title": "Resolving compaction conflicts with concurrent deletion vectors",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-h0jxqv7067q3vzdd9r6p3pnn7gqv6jlq",
@@ -8655,18 +8689,19 @@
           "kind": "google_drive"
         }
       ],
-      "llm_summary": "The meeting reviewed responsibilities for ensuring UDF consistency across engines, concluding that users should handle it rather than adding spec guardrails. Participants also discussed collaboration on UDF PR authoring and reviewing, with volunteers identified. The group confirmed the biweekly sync schedule and next meeting date.",
+      "llm_summary": "The biweekly UDF sync covered cross\u2011engine consistency responsibilities and PR collaboration for UDF development. Participants agreed that users should ensure UDFs work across engines, and volunteers will handle PR authoring and reviews. The group also confirmed the recurring meeting schedule and shared the recording link.",
       "llm_status": "discussion",
       "comment_count": 0,
       "participant_count": 1,
       "llm_key_points": [
-        "Responsibility for cross-engine UDF consistency lies with users",
-        "Collaboration on UDF PR authoring and reviewing"
+        "Cross\u2011engine consistency responsibility lies with users",
+        "PR collaboration for UDF authoring and reviewing",
+        "Recurring meeting schedule confirmed"
       ],
       "llm_topics": [
         "udf",
-        "cross-engine",
-        "collaboration"
+        "collaboration",
+        "expression-analysis"
       ],
       "summary_generation": {
         "method": "llm",
@@ -8675,7 +8710,7 @@
         "prompt_version": 1
       },
       "_content_hash": "3546b46d2df4",
-      "llm_title": "UDF biweekly sync",
+      "llm_title": "biweekly UDF sync",
       "observed_history": [],
       "initiative_id": "iceberg-init-iceberg-ml-qf65nz1jcrj1pdlz4d3g3rtphbrqoc3x"
     },
@@ -8727,12 +8762,19 @@
           "kind": "github_pr"
         }
       ],
-      "llm_summary": "The discussion centers on how to represent fixed\u2011shape vectors in Iceberg, with participants debating treating vectors as a primitive type versus a complex type. Practical concerns include Parquet statistics overhead and compatibility with existing systems like pgvector and Snowflake. The group is moving toward a native vector type that enforces dimension and element constraints while simplifying write performance.",
+      "llm_summary": "The discussion centers on extending the biweekly sync to cover both File and Vector types, with the vote process for the vector type support spec PR underway. Participants debated treating vectors as a primitive type versus a complex type, noting performance implications such as disabling Parquet stats for vector columns to speed writes. The meeting was canceled for the next session as the vote progressed.",
       "llm_status": "discussion",
       "comment_count": 0,
       "participant_count": 1,
-      "llm_key_points": [],
-      "llm_topics": [],
+      "llm_key_points": [
+        "Vector type treated as primitive",
+        "Parquet stats disabled for vector columns to improve write performance",
+        "Vote process started for spec PR"
+      ],
+      "llm_topics": [
+        "vector-types",
+        "performance"
+      ],
       "summary_generation": {
         "method": "llm",
         "provider": "groq",
@@ -8740,6 +8782,7 @@
         "prompt_version": 1
       },
       "_content_hash": "8555e11df852",
+      "llm_title": "Extend biweekly sync to File and Vector types",
       "observed_history": [],
       "initiative_id": "iceberg-init-iceberg-ml-4x8d6ghp8gc4rtz316986ojq6f0jsmwl"
     },
@@ -8946,7 +8989,7 @@
       ],
       "llm_summary": "Vote PASSED with 9 binding +1 votes and 20 non-binding +1",
       "llm_status": "released",
-      "comment_count": 63,
+      "comment_count": 65,
       "participant_count": 30,
       "vote_data": {
         "binding_plus1": 9,
@@ -9111,7 +9154,7 @@
       ],
       "llm_summary": "Vote in progress: 2 binding +1, 6 non-binding +1",
       "llm_status": "proposal",
-      "comment_count": 69,
+      "comment_count": 73,
       "participant_count": 9,
       "vote_data": {
         "binding_plus1": 2,
@@ -9371,7 +9414,7 @@
       },
       "_content_hash": "8eae4729201b",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-xv3l70f66n816yfdzml5b6ym6dtkggyv",
@@ -10575,7 +10618,7 @@
       "llm_title": "Initial IRC changes needed for Iceberg V4",
       "_content_hash": "6e85feef3a35",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-m91m8vkw0g5fhsszmf2ton4djbwb3lr1"
+      "initiative_id": "iceberg-init-iceberg-ml-zrn1jb7g9wm7jgn4fx3klmtxs03k65zg"
     },
     {
       "id": "iceberg-ml-sl67qzcqqnqpdk25c90wq7xyqfq1ogmy",
@@ -10706,7 +10749,7 @@
       "llm_title": "Final review request for cache policy PR",
       "_content_hash": "1ef49dc4d000",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-mfo1bbd6gcc7969obj7wzzbrhmsdwq38",
@@ -11125,7 +11168,7 @@
       "llm_title": "",
       "_content_hash": "6de945582a6f",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6"
     },
     {
       "id": "iceberg-ml-t53xb61k1gg3qmf5rc4zbmfc3g2zfqvs",
@@ -11295,7 +11338,7 @@
       },
       "_content_hash": "dab16726bfc3",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-1nfwnk1j8sppmsry675ygr1jbxyhvrdx",
@@ -11606,7 +11649,7 @@
       "_content_hash": "dfff48a5efe9",
       "llm_title": "Broaden AMT sync to V4 Metadata",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-cgsbm3rbplyo8wnm6281dwp0rx5vrtbn",
@@ -11803,7 +11846,7 @@
       },
       "_content_hash": "74305bd80561",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-6jg89899o7j968wjss7vordchp1m00l1",
@@ -12243,7 +12286,7 @@
       "llm_title": "Drop PyIceberg Python 3.10 support",
       "_content_hash": "7d054891a393",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg"
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
     },
     {
       "id": "iceberg-ml-hc2764vozz7ygx5fjj64104hotrof0lk",
@@ -12324,7 +12367,7 @@
       },
       "_content_hash": "1046b5fca465",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-c5ldjw25fplxjfplfx8fnvbkv598yy3p",
@@ -12376,7 +12419,7 @@
       },
       "_content_hash": "5e715c4adfe5",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-58hj4fjyxnh7or9zbl96c1hbzrjdv9t4",
@@ -12603,7 +12646,7 @@
       },
       "_content_hash": "82efeff9b507",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-cv1ks4gcvqpy3jmm8x00hxxyjz776d8r",
@@ -12723,7 +12766,7 @@
       "llm_title": "",
       "_content_hash": "2c76ec62a9ca",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb"
+      "initiative_id": "iceberg-init-iceberg-ml-883h6g1291cx53rspfy9p782vt2omc86"
     },
     {
       "id": "iceberg-ml-lvmhz1w0ly6kpdpl8s7wk3rbt5q4dqh1",
@@ -13289,7 +13332,7 @@
       "llm_title": "NaN and Infinity in JSON serialization",
       "_content_hash": "b0cdd3ab840b",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb"
     },
     {
       "id": "iceberg-ml-z5zghh5thvl2r23g7p9ndwqdxtqdfoqx",
@@ -13377,7 +13420,7 @@
       "llm_title": "Server behavior for X-Iceberg-Access-Delegation",
       "_content_hash": "95c0aa179732",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-5lwrmk6cd0z9128wcs97ksh41j7g6ypf",
@@ -13478,7 +13521,7 @@
       "llm_title": "Apache Iceberg Community Meetups NY Bellevue",
       "_content_hash": "caa71951068c",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb"
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw"
     },
     {
       "id": "iceberg-ml-l703q6mcyzbgkfczs91mj5bffk1k5pj4",
@@ -14191,7 +14234,7 @@
       "llm_title": "Row-granular concurrency for V3 deletion vectors",
       "_content_hash": "698482a1f1a3",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-883h6g1291cx53rspfy9p782vt2omc86",
@@ -14271,7 +14314,7 @@
       "llm_title": "make appendUpdate public",
       "_content_hash": "2ddba92a8d79",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-gh-i13959"
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
     },
     {
       "id": "iceberg-ml-y2fvgh4ojfcss7o76drkgdvdrpb17ccm",
@@ -14544,7 +14587,7 @@
       },
       "_content_hash": "d25c63ef4e93",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_title": "KMS credentials for REST catalog encryption"
     },
     {
@@ -15234,7 +15277,7 @@
       "llm_title": "Reusable encryption keys for V4 root metadata",
       "_content_hash": "f9245489181c",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-tj5w3bp5p6y86j2ynn5s0hctlqp1d138",
@@ -15376,7 +15419,7 @@
       "_content_hash": "e903a9302413",
       "llm_title": "Catalog-provided metadata tables",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb"
+      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg"
     },
     {
       "id": "iceberg-ml-5bzhcv52spldl4490qv9s1pmjq1crd0j",
@@ -15528,7 +15571,7 @@
       "llm_title": "Remove dependency TSV files in iceberg-rust",
       "_content_hash": "df58b32f65c0",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg"
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
     },
     {
       "id": "iceberg-ml-rxf3sb2srgmjdkq9vys67q9ppns5d8fg",
@@ -15696,7 +15739,7 @@
       },
       "_content_hash": "045fea555768",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3"
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
     },
     {
       "id": "iceberg-ml-ychjvqbmt7ksmczhct3mnw8j3yowwbcr",
@@ -16044,7 +16087,7 @@
       "_content_hash": "132c79d45e87",
       "llm_title": "File-Level Access Delegation in Iceberg REST Catalog",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
+      "initiative_id": "iceberg-init-iceberg-ml-ntb9r6n4d4ohhjvvswzkbgt1yd1p56kl"
     },
     {
       "id": "iceberg-ml-pq1z3vk09kkqs87j522ksg67lj66bkwb",
@@ -16333,7 +16376,7 @@
       "llm_title": "",
       "_content_hash": "d8225aea9744",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-qqrg1l5qntf2m8h11gvopyvojrffgbw3",
@@ -16816,7 +16859,7 @@
       "_content_hash": "ec4830b17e8d",
       "llm_title": "Iceberg FILE type access delegation",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
+      "initiative_id": "iceberg-init-iceberg-ml-ntb9r6n4d4ohhjvvswzkbgt1yd1p56kl"
     },
     {
       "id": "iceberg-ml-yfjj2p96w4s0fd7067fkr5dgknwp62d1",
@@ -17106,7 +17149,7 @@
       "llm_title": "",
       "_content_hash": "cf043ea31583",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb"
+      "initiative_id": "iceberg-init-iceberg-ml-883h6g1291cx53rspfy9p782vt2omc86"
     },
     {
       "id": "iceberg-ml-c350wkfbo7wj9qczlnnsghr8cjyhjlqv",
@@ -17327,7 +17370,7 @@
       "_content_hash": "ec79798608b3",
       "llm_title": "Move Iceberg Rust DataFusion integration to separate repo",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-xyq8m7thmbt602g8hzz19oq8csp9gfrr",
@@ -17417,7 +17460,7 @@
       },
       "_content_hash": "25f25c670b8a",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-nxbxbs0x8h7xc73czgg3pryl42tr0zz5",
@@ -17549,7 +17592,7 @@
       "_content_hash": "6da866e0ebcb",
       "llm_title": "Dedicated sync for Iceberg constraint support",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-ytb9x7x8ff3b7031kcrc05nzjtmh091s",
@@ -17707,7 +17750,7 @@
       },
       "_content_hash": "088afde94976",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3"
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh"
     },
     {
       "id": "iceberg-ml-hstl6z6qp55hxgdlljpc5xg8wc3kq800",
@@ -17739,7 +17782,7 @@
       "llm_title": "",
       "_content_hash": "2451d0745ac0",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm"
+      "initiative_id": "iceberg-init-iceberg-ml-hstl6z6qp55hxgdlljpc5xg8wc3kq800"
     },
     {
       "id": "iceberg-ml-5v8j1zj2l8ntygph47r0k61xyskxc5o1",
@@ -17882,7 +17925,7 @@
       "llm_title": "",
       "_content_hash": "6a4a7a135198",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb"
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw"
     },
     {
       "id": "iceberg-ml-1q2z60qkx57y5lbl6wwgq6zk9dgmxpqc",
@@ -17985,7 +18028,7 @@
       },
       "_content_hash": "997e4d0fc68d",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-d6hkx66o8qc1lolh11l1lmswxlq0bpj9",
@@ -18201,7 +18244,7 @@
       "_content_hash": "7579c32ab51f",
       "llm_title": "Removal of _pos column in Iceberg updates",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-od2qyt4b5yz3tobgfv10hgz3h79m6t4g",
@@ -18254,7 +18297,7 @@
       },
       "_content_hash": "a4d98e7dc231",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-wynq4kt6mcj5by6vg4hy642lrvbnzdb3",
@@ -18300,7 +18343,7 @@
       "llm_title": "",
       "_content_hash": "382ae54248a5",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-j72hlmr6t9d9l2bttrmzqxfv9xmd1js8",
@@ -18533,7 +18576,7 @@
       },
       "_content_hash": "1972201b9699",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb"
+      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg"
     },
     {
       "id": "iceberg-ml-6s6kw5b9jktr6oztw63s9gtm51k1pz3w",
@@ -18567,7 +18610,7 @@
       "llm_title": "",
       "_content_hash": "a25dea991c8b",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-9hytbjpmkp47c45dy45snrfg9bgm3pyh",
@@ -18644,7 +18687,7 @@
       },
       "_content_hash": "afb013c3eb58",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg",
       "llm_title": "Table and Column Label Metadata in Iceberg REST Catalog"
     },
     {
@@ -18692,7 +18735,7 @@
       },
       "_content_hash": "d51e4b22ed77",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-9285j5scqb4bqcd15qtyg1j8fdhptszt",
@@ -18843,7 +18886,7 @@
       },
       "_content_hash": "7bf4ffc620de",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-cybrg94x0727wkrwm7n7zptvxhhscxkp",
@@ -19222,7 +19265,7 @@
       "llm_title": "",
       "_content_hash": "e071b331be0e",
       "observed_history": [],
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-htjlnybn9h7d6jjv69n0qlx1of0hh9f0",
@@ -19495,7 +19538,7 @@
       ],
       "llm_title": "",
       "_content_hash": "59a7db5040b9",
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-0kb5h8zf64jzd90dr1t5886x84j94lfy",
@@ -19705,7 +19748,7 @@
         "read-restrictions"
       ],
       "_content_hash": "fa86497d0322",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-zh25o2msbjw3skd577qzsyrcorobcthz",
@@ -19755,7 +19798,7 @@
         "restrictions"
       ],
       "_content_hash": "6745384a9373",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-m388qg6hj0z3xw9923j8qmw3xs28kzpv",
@@ -19788,7 +19831,7 @@
       ],
       "llm_title": "",
       "_content_hash": "2188bcbec341",
-      "initiative_id": "iceberg-init-iceberg-ml-47222k6v9p6pzyr0hxsb1dg1qzywhvyg"
+      "initiative_id": "iceberg-init-iceberg-ml-m388qg6hj0z3xw9923j8qmw3xs28kzpv"
     },
     {
       "id": "iceberg-ml-tnx2p2hbot2vpn5rbz5xd24chn871d27",
@@ -19939,7 +19982,7 @@
         "statistics"
       ],
       "_content_hash": "5d5937f0169e",
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-d5v1gtzwhs29rfzs3dlr3n01pw5rvg3b"
     },
     {
       "id": "iceberg-ml-nvt5ddytf99jnjr58q1lsnpbn9j0ddb0",
@@ -20001,7 +20044,7 @@
       ],
       "llm_title": "",
       "_content_hash": "4f174fc26697",
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb"
+      "initiative_id": "iceberg-init-iceberg-ml-3jcdq4w6kvyfjbczddch6hzhbt1qjor0"
     },
     {
       "id": "iceberg-ml-98ntkfmtrqhfj5w54x27tnxfq14fftqb",
@@ -20605,7 +20648,7 @@
         "clarify"
       ],
       "_content_hash": "ad887d3a74fe",
-      "initiative_id": "iceberg-init-iceberg-ml-orwny91fqyfmzx7w7p6wj7cgmndvd8r3"
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh"
     },
     {
       "id": "iceberg-ml-5lw2s0zs14p8tlmj2mlwdbg46fq7tkxt",
@@ -20642,7 +20685,7 @@
         "table-spec"
       ],
       "_content_hash": "fc4e127140e5",
-      "initiative_id": "iceberg-init-iceberg-ml-orwny91fqyfmzx7w7p6wj7cgmndvd8r3"
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh"
     },
     {
       "id": "iceberg-ml-zbox1xkkz8qd5h3t3dmcm9bkctyxwmrj",
@@ -20803,7 +20846,7 @@
         "read"
       ],
       "_content_hash": "d98d0d31284b",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-y93010hlq2m59jjw9lsjbrs38xw8nkdb",
@@ -20844,7 +20887,7 @@
       ],
       "llm_title": "",
       "_content_hash": "88103cbfad6f",
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-7h4jm71g2mj989f06rw4dpvftf6wogt5",
@@ -20900,7 +20943,7 @@
       ],
       "llm_title": "",
       "_content_hash": "02076c474140",
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb"
+      "initiative_id": "iceberg-init-iceberg-ml-883h6g1291cx53rspfy9p782vt2omc86"
     },
     {
       "id": "iceberg-ml-ktmz3k8mjg2kzmlo54zz7jx4n4vwpbx6",
@@ -21167,7 +21210,7 @@
       ],
       "llm_title": "",
       "_content_hash": "c771bb2819f1",
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-ko8cs3tgol97f0m20yozchpxlotzl1mj",
@@ -21231,7 +21274,7 @@
       ],
       "llm_title": "",
       "_content_hash": "af7a9b97c8c6",
-      "initiative_id": "iceberg-init-iceberg-ml-0wqsv94hy4sgw1js557ps4xfonjpfbf2"
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw"
     },
     {
       "id": "iceberg-ml-5qhn33k5kr0t9g3vvqqxc893bs11jxlc",
@@ -21405,7 +21448,7 @@
       ],
       "_content_hash": "9fc11903f792",
       "llm_title": "Use PR title and description for squash commits",
-      "initiative_id": "iceberg-init-iceberg-gh-i13959",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "observed_history": [],
       "summary_generation": {
         "method": "llm",
@@ -21538,7 +21581,7 @@
       ],
       "llm_title": "",
       "_content_hash": "160e87f5aa4e",
-      "initiative_id": "iceberg-init-iceberg-ml-nw89lfz0rcqo01jbmldlhspxgmt5vrxr"
+      "initiative_id": "iceberg-init-iceberg-ml-qk86lyqylgfg52qn99hlz7h711mbl0on"
     },
     {
       "id": "iceberg-ml-q1bybsc9owhf9xq68lv1317ggf4rr8hs",
@@ -21718,7 +21761,7 @@
         "rest-catalog"
       ],
       "_content_hash": "f9f254da6aec",
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274"
+      "initiative_id": "iceberg-init-iceberg-ml-ybo8xst7h2p8vt6nctxf4nxfc0jbc6rq"
     },
     {
       "id": "iceberg-ml-mxnsnjjkjyhs706db60jqtfnl1xr52wo",
@@ -21746,7 +21789,7 @@
       ],
       "llm_title": "",
       "_content_hash": "782d7d3156ad",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-bg80qn7v5v13s7tqxps9w6kwg4mdt91v",
@@ -21782,7 +21825,7 @@
         "release-apache"
       ],
       "_content_hash": "4ec5ef68d358",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-j9d118xxpmkgpl9cblfv766wczgfrdzk",
@@ -21884,7 +21927,7 @@
         "eduard-tudenh-fner"
       ],
       "_content_hash": "98fe65e4a96b",
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-n4hyqr3k2gnzbxvs3l1o4cz3ggdfwkx2",
@@ -21952,7 +21995,7 @@
         "remote-signing"
       ],
       "_content_hash": "da69c9955fa0",
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-mgtkn0oprblt1tg7m0h3k1jo3lln6mc2",
@@ -22027,7 +22070,7 @@
         "rust-version"
       ],
       "_content_hash": "1a752f56e5c0",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-5px7r0103bpxjvtzf9q75jp5klm5mj0q",
@@ -22336,7 +22379,7 @@
         "ryan-blue"
       ],
       "_content_hash": "7c6005ee9ed0",
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-krophr3htb39xhxr3ldbcn7ghqm82ohj",
@@ -22491,7 +22534,7 @@
         "rest-catalog"
       ],
       "_content_hash": "975b35704474",
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3"
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh"
     },
     {
       "id": "iceberg-ml-7jkblrlvx9qoc0dt4cj9gvmvyvqjjfs8",
@@ -22648,7 +22691,7 @@
         "column-update"
       ],
       "_content_hash": "b2389e4e68c4",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-ohgwhy8x2cw4coons0kb000s0f8lv7jk",
@@ -22685,7 +22728,7 @@
       ],
       "llm_title": "",
       "_content_hash": "3bcdee28fe4f",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6"
     },
     {
       "id": "iceberg-ml-hof6fnxtq9vsnnxt9y152m0m32kzldb4",
@@ -22721,7 +22764,7 @@
         "release-apache"
       ],
       "_content_hash": "25a6d7da4f14",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-221q2qconm1zyxtor0fs86yt3st0xmo6",
@@ -22800,7 +22843,7 @@
         "rust-version"
       ],
       "_content_hash": "1808930beb49",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-n2s6z7rt745cgftsb8j9yob0kc70cgny",
@@ -23175,7 +23218,7 @@
       ],
       "llm_title": "Review PR #16507 for OAuth2 Errors",
       "_content_hash": "efc9dcea0778",
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-ktd6jqhhfxrj2o6y99dkv7qwkdlnp58t",
@@ -23280,7 +23323,7 @@
       ],
       "llm_title": "Clarifying Unique Live Manifest Entries",
       "_content_hash": "25485dfdc973",
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3"
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh"
     },
     {
       "id": "iceberg-ml-fymfyn86yr1zzhlc3l1fb3j27o5v5t75",
@@ -23316,7 +23359,7 @@
         "release-apache"
       ],
       "_content_hash": "450b697ccd91",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-h8ohxh44g1zc32clg3sgxr80xjc4nnr9",
@@ -23400,7 +23443,7 @@
         "rust-version"
       ],
       "_content_hash": "b14ad51139a7",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-0zjm6wmptbz4rpgsp4h3c1v6fsm0492n",
@@ -23514,7 +23557,7 @@
         "credential-vending"
       ],
       "_content_hash": "e79d14253aae",
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-zk86rlp55xjcdj5t10m4s7str7rszqh9",
@@ -23705,7 +23748,7 @@
       ],
       "llm_title": "Clarifying schema JSON type serialization",
       "_content_hash": "c217433d8894",
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb"
     },
     {
       "id": "iceberg-ml-bvb36z39p04322vtr1j1bgk8gvllf6h7",
@@ -23747,7 +23790,7 @@
         "read"
       ],
       "_content_hash": "bc69305aadc9",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-3mdjz2ogqdmgzzpsqbxl2gpnh6rk3ng9",
@@ -23785,7 +23828,7 @@
       ],
       "llm_title": "Clarify field id handling in REST Spec",
       "_content_hash": "e3b2c3cab410",
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-jy1qlv7qk1gw078c9cn1wzqbxtmovxxx",
@@ -23958,7 +24001,7 @@
         "primary"
       ],
       "_content_hash": "13a3370f8d72",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-m35vm2j7z9pdv2o3jtyvd5vls0bko0xj",
@@ -24038,7 +24081,7 @@
         "rust-version"
       ],
       "_content_hash": "a097a34fa742",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-bj0sgk79yx0yt0wnr8jww2dsjsjc5tqj",
@@ -24120,7 +24163,7 @@
         "spec-adding"
       ],
       "_content_hash": "d25add00b3fe",
-      "initiative_id": "iceberg-init-iceberg-ml-rfyj9vlpkc42vwndxwc0rk5dj8nsbd80"
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh"
     },
     {
       "id": "iceberg-ml-mhyx8g420qtq3rc57m84xgcnqfl0dp15",
@@ -24190,7 +24233,7 @@
       ],
       "_content_hash": "50f9ae630fce",
       "llm_title": "",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-dpcg8qbt57t0b09bdm7xdwstvstk6zyb",
@@ -24232,7 +24275,7 @@
       ],
       "llm_title": "Clarifying Valid Source Types for Identity Transform",
       "_content_hash": "7dffa11726e3",
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3"
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh"
     },
     {
       "id": "iceberg-ml-87cvl9gk0cjk1of7jh3nvm4lzvzxnc8m",
@@ -24514,7 +24557,7 @@
         "adopt"
       ],
       "_content_hash": "f0793274f05a",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-kz09b2rj7c00j6z2vlqg8v5myh94bgl5",
@@ -24554,7 +24597,7 @@
       ],
       "_content_hash": "d1d76b2686a4",
       "llm_title": "FileRef Type Proposal for Unstructured Data",
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-yk7o9v6f44tym72rmr5qpz9dzxbwh870",
@@ -24617,7 +24660,7 @@
         "rust-version"
       ],
       "_content_hash": "ca6b7f02156b",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-964630c6q0jovs579x1jzb1t0o19jgjg",
@@ -24807,7 +24850,7 @@
       ],
       "llm_title": "Fixing Replace Table Commit Bug",
       "_content_hash": "57cbe25dd242",
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb"
     },
     {
       "id": "iceberg-ml-tw2ohlojdrk80k60f4ykj8jxbm7g81m1",
@@ -24836,7 +24879,7 @@
       ],
       "llm_title": "Iceberg-Rust Production Usage Inquiry",
       "_content_hash": "3bd4b3ce7f8c",
-      "initiative_id": "iceberg-init-iceberg-ml-tw2ohlojdrk80k60f4ykj8jxbm7g81m1"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
@@ -24882,7 +24925,7 @@
       ],
       "llm_title": "Switching to New Switch Expressions",
       "_content_hash": "cb2e376574ef",
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm"
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
     },
     {
       "id": "iceberg-ml-s6w8zdhtxqgdpbx2z4osnhwtosgnoydf",
@@ -25292,7 +25335,7 @@
       ],
       "llm_title": "Add UDF Specific Name Proposal",
       "_content_hash": "53890c32ca09",
-      "initiative_id": "iceberg-init-iceberg-ml-rfyj9vlpkc42vwndxwc0rk5dj8nsbd80"
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh"
     },
     {
       "id": "iceberg-ml-vsxpk5glhf38nnm7yx8llh5p1wn5yc20",
@@ -25321,7 +25364,7 @@
       ],
       "llm_title": "Planning for Iceberg Summit 2027",
       "_content_hash": "216dd789d730",
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb"
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw"
     },
     {
       "id": "iceberg-ml-7n2rk76tmz9c9596l7pv0cr91c1kojwm",
@@ -25898,7 +25941,7 @@
       ],
       "llm_title": "Concerns Over X-Iceberg-Client-Capabilities Header",
       "_content_hash": "a7146586f03e",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-59bn4jty8jmtbks8td8zfqodkcpro1hw",
@@ -26283,7 +26326,7 @@
         "function-endpoints"
       ],
       "_content_hash": "55daec2f183c",
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274"
+      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
     },
     {
       "id": "iceberg-ml-781cyhoq5x7rc1k9074pdcf873bjofog",
@@ -26402,7 +26445,7 @@
       ],
       "llm_title": "Relative Paths and Multi-Region Replication",
       "_content_hash": "f9a4162c9cbc",
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274"
+      "initiative_id": "iceberg-init-iceberg-ml-29n4t7xfzx4g2pcgt3yzzwn1oqcot0nn"
     },
     {
       "id": "iceberg-ml-vn4gglocg2g40p69mfrrh86qzkn1rr4b",
@@ -26520,7 +26563,7 @@
       ],
       "llm_title": "Flink Version Support Discussion",
       "_content_hash": "ece9e9f69e7f",
-      "initiative_id": "iceberg-init-iceberg-ml-kd183vz2v2y69v4kwbz5wbjfxvx3gf1f"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-y5bvps8cmjv00kntbq0bwd2xrttjo6nt",
@@ -26554,7 +26597,7 @@
       ],
       "llm_title": "Tracking issue for iceberg-rust v0.10.0",
       "_content_hash": "44a41900ba2f",
-      "initiative_id": "iceberg-init-iceberg-ml-y5bvps8cmjv00kntbq0bwd2xrttjo6nt"
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6"
     },
     {
       "id": "iceberg-ml-hb12b05y2rxv98641dwdvdjh58po0h8r",
@@ -26696,7 +26739,7 @@
         "release"
       ],
       "_content_hash": "4be3a60acb3c",
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3"
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
     },
     {
       "id": "iceberg-ml-k0mb314hbsqyws6n1kgqk2zhybbpc5z4",
@@ -26734,7 +26777,7 @@
       ],
       "llm_title": "Reviving Catalog Cache Policy Proposal",
       "_content_hash": "b8b77f19a3aa",
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-rl6y8gwfjpckypjd4flbt2rsnlhhqdpn",
@@ -26810,7 +26853,7 @@
       ],
       "llm_title": "Flink SQL Procedures Support for Iceberg",
       "_content_hash": "8cac986dd535",
-      "initiative_id": "iceberg-init-iceberg-ml-m91m8vkw0g5fhsszmf2ton4djbwb3lr1"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-81hjtpqgz8512grogr2cdrrwlo74szos",
@@ -26989,7 +27032,7 @@
         "rest"
       ],
       "_content_hash": "4a3144fce0c2",
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-30voqgmho92o0bnv79qcz1rzlkwh5z39",
@@ -27025,7 +27068,7 @@
         "votes"
       ],
       "_content_hash": "8e4fb95949aa",
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-rvp2wh1m91h5lvz5zvxqp96f7pdxrzqr",
@@ -27279,7 +27322,7 @@
       ],
       "_content_hash": "63f2a9b86f6e",
       "llm_title": "First-class Tag concept in Iceberg REST Catalog",
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb"
+      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg"
     },
     {
       "id": "iceberg-ml-kr9x53nknh0wc9r0wvbcgs6fk915noxy",
@@ -27592,7 +27635,7 @@
       ],
       "llm_title": "Adding unregister table endpoint to REST spec",
       "_content_hash": "37fead9e154f",
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274"
+      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
     },
     {
       "id": "iceberg-ml-lzc0ls4zbtj8bhv5r1s8n3qk0v7qhfsr",
@@ -27734,7 +27777,7 @@
       ],
       "_content_hash": "d9275f45bec9",
       "llm_title": "Efficient Column Updates in Iceberg",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-v3bq8snhtdwmj20v4s6kv5byg18cv84t",
@@ -28719,7 +28762,7 @@
       ],
       "llm_title": "",
       "_content_hash": "8288da01c0f2",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6"
     },
     {
       "id": "iceberg-ml-qhtxrbrttp4zc7sn1qj05yq70z9vzzqb",
@@ -29083,7 +29126,7 @@
       ],
       "llm_title": "Populating total_record_count in partition statistics",
       "_content_hash": "e7c0ac6c5158",
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-d5v1gtzwhs29rfzs3dlr3n01pw5rvg3b"
     },
     {
       "id": "iceberg-ml-9lsmhmssvmcxkm6dgx3bmrwhmzjvztzz",
@@ -29203,7 +29246,7 @@
       ],
       "_content_hash": "5491ef07208b",
       "llm_title": "Add HashiCorp Vault KMS Support to Iceberg",
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-q63xxsyj6zy138t5s7lfp8pzd3o9blxt",
@@ -29512,7 +29555,7 @@
         "rust-version"
       ],
       "_content_hash": "eb56f71f9405",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-xbrlxofcfrv87wqxmr6lqxnx2zg0oddh",
@@ -29635,7 +29678,7 @@
         "vote"
       ],
       "_content_hash": "dba9cfe02f42",
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-mv0gjm1o9v6wzx6dxkdw6yp5b9119w2d",
@@ -29678,7 +29721,7 @@
       ],
       "_content_hash": "b6d67cf29451",
       "llm_title": "Adding Constraint Support to Iceberg",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-mwf397s2nlkt8tokz6rk2sxvhws1jjh7",
@@ -29720,7 +29763,7 @@
         "rust-version"
       ],
       "_content_hash": "1f9776764c5d",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-5442q5bddyoss9mw27r0zbnobysfpn0t",
@@ -29824,7 +29867,7 @@
       ],
       "llm_title": "Atlanta Meetup Scheduled for May 2026",
       "_content_hash": "d51c5d5879a6",
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb"
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw"
     },
     {
       "id": "iceberg-ml-h985r9zs6p80wdgdzfkms3z9vykn9837",
@@ -29980,7 +30023,7 @@
       ],
       "_content_hash": "8a1ad37cef22",
       "llm_title": "Discussion on Adding Tags Field to Iceberg V4",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-bcc62zxhc1rqjmwxxll81rpn8yfnr9fy",
@@ -30067,7 +30110,7 @@
         "add"
       ],
       "_content_hash": "f62196452d8a",
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274"
+      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
     },
     {
       "id": "iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh",
@@ -30102,7 +30145,7 @@
       ],
       "llm_title": "Java REST Client URL Encoding Issue",
       "_content_hash": "5767a0871d32",
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-r5rlsdvx0z3r041ymmlg19zmkw0y2z93",
@@ -30243,7 +30286,7 @@
       ],
       "_content_hash": "a29d7684b27a",
       "llm_title": "OAuth2 Improvements for Iceberg REST Clients",
-      "initiative_id": "iceberg-init-iceberg-ml-d5v1gtzwhs29rfzs3dlr3n01pw5rvg3b"
+      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg"
     },
     {
       "id": "iceberg-ml-30shrt4qxr4fgv9cqnndfq879xz738ck",
@@ -30437,7 +30480,7 @@
       ],
       "llm_title": "Add 404 response for /v1/config endpoint",
       "_content_hash": "6d01d38710b8",
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274"
+      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
     },
     {
       "id": "iceberg-ml-vymjlxyfnz2nv05c1dwxzdn3pn3vq21b",
@@ -30548,7 +30591,7 @@
       ],
       "_content_hash": "93f248f375f6",
       "llm_title": "Discussion on V4 File Commits",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-cqwg7fmnhyhnh4rnnpfjqsvllp2lxvvk",
@@ -30606,7 +30649,7 @@
       ],
       "llm_title": "Test logging improvements discussion",
       "_content_hash": "72dffb2b882a",
-      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg"
+      "initiative_id": "iceberg-init-iceberg-ml-ylzln6lr4vgbv209h68yxdwttbppw252"
     },
     {
       "id": "iceberg-ml-n715h56k15pk6j62v4jdn70k8stbr6ld",
@@ -30644,7 +30687,7 @@
       ],
       "llm_title": "Signer endpoint: extra information in request body",
       "_content_hash": "53e36010d7f3",
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-p7jvxfjty0bb932jy9rvrywcxsslktmn",
@@ -30732,7 +30775,7 @@
         "remote-signing"
       ],
       "_content_hash": "ebbe5b2e32e6",
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl"
     },
     {
       "id": "iceberg-ml-z0xs3lgs18s8ybxpzlf4yslom4khsdfv",
@@ -31076,7 +31119,7 @@
       ],
       "llm_title": "Clarify Identifier Uniqueness in REST Spec",
       "_content_hash": "d2df9c3aa40c",
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274"
+      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
     },
     {
       "id": "iceberg-ml-gbyf9fs92vvj6osb8odtjrzfyxl9rcvg",
@@ -31417,7 +31460,7 @@
       ],
       "comment_count": 25,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-d5v1gtzwhs29rfzs3dlr3n01pw5rvg3b",
+      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg",
       "llm_summary": "Alex investigated the available SDKs for Auth Manager v2 and found that the Google library only supports RFC 6749, missing the token exchange (RFC 8693) and device code (RFC 8628) grants that are essential for the project. Nimbus, on the other hand, provides all required grants and shows recent activity, though it has a limited number of committers. The conclusion is that Nimbus is the most viable option, but the discussion remains open for other alternatives.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -31503,7 +31546,7 @@
       ],
       "llm_title": "",
       "_content_hash": "cdc068f2e413",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-k6xz5pzn50p8s2xqs6xt8dqcdmglkh0q",
@@ -31539,7 +31582,7 @@
         "release-apache"
       ],
       "_content_hash": "d521464d12f0",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-fm3ly9q3xlwwtqgcfqxhrblot665rf6c",
@@ -31678,7 +31721,7 @@
         "rust-version"
       ],
       "_content_hash": "e8d703b25a8e",
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc"
     },
     {
       "id": "iceberg-ml-441bhlb37xo5hn2pl5mhfq3f288s4nwp",
@@ -31789,7 +31832,7 @@
       ],
       "llm_title": "Spark 4.1 support and compatibility strategy",
       "_content_hash": "ba5e02755f80",
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm"
+      "initiative_id": "iceberg-init-iceberg-ml-hstl6z6qp55hxgdlljpc5xg8wc3kq800"
     },
     {
       "id": "iceberg-ml-mt4y8vw80glnqqwsr8czfmwvhqf09h46",
@@ -31872,7 +31915,7 @@
         "planning-api"
       ],
       "_content_hash": "759d278cf42f",
-      "initiative_id": "iceberg-init-iceberg-ml-d5v1gtzwhs29rfzs3dlr3n01pw5rvg3b"
+      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s"
     },
     {
       "id": "iceberg-ml-25k9cy51bl57wwqwx656yk7ly41bz4jt",
@@ -31942,7 +31985,7 @@
       ],
       "llm_title": "March board report for Apache Iceberg",
       "_content_hash": "a32e4def0388",
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9"
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh"
     },
     {
       "id": "iceberg-ml-1rsyt4mlybbo7j5ylnjcwot6klbdynt8",
@@ -32120,7 +32163,7 @@
       ],
       "_content_hash": "d39f88d609dc",
       "llm_title": "Extending Iceberg Expressions for New Use Cases",
-      "initiative_id": "iceberg-init-iceberg-gh-p13879"
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv"
     },
     {
       "id": "iceberg-ml-gr7xdvo29mcw7fn7lxh0whh3kn8ykv9j",
@@ -32353,7 +32396,7 @@
       ],
       "comment_count": 16,
       "participant_count": 1,
-      "initiative_id": "iceberg-init-iceberg-gh-p13879",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "The discussion seeks community consensus on the list of predefined data masks and how to represent them in the spec. It compares an Action-based syntactic sugar approach to a full Transform model, asking whether the Action model is sufficient or if explicit transforms are required. Participants are also asked to propose a minimal set of masks to include, drawing from existing systems like Ranger, BigQuery, PostgreSQL, and MS SQL.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -32628,7 +32671,7 @@
       ],
       "llm_title": "Adopting Java 17 language features in Iceberg",
       "_content_hash": "cb7fa136be02",
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm"
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w"
     },
     {
       "id": "iceberg-ml-47222k6v9p6pzyr0hxsb1dg1qzywhvyg",
@@ -32645,7 +32688,7 @@
       "linked_resources": [],
       "comment_count": 6,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-47222k6v9p6pzyr0hxsb1dg1qzywhvyg",
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh",
       "llm_summary": "Proposal to add a local, thread-pool-backed implementation of Iceberg Actions for lightweight maintenance tasks that don't require distributed computing. This would enable use cases like CLI tooling, CI/CD pipelines, REST catalog backends, and small tables where Spark/Flink aren't available or necessary.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -32789,7 +32832,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl",
       "llm_summary": "Vote in progress: 0 binding +1, 2 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -33109,7 +33152,7 @@
       ],
       "comment_count": 103,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-fn2ow3mp8qdwmh1h6fozjd97p9j38dhl",
       "llm_summary": "The FileFormat API proposal has addressed all review comments and achieved a unified interface for FileWriterBuilder implementations. The team plans to split the work into smaller, incrementally mergeable PRs to unblock the Comet team and expedite integration.",
       "llm_status": "implementation",
       "llm_key_points": [
@@ -33370,7 +33413,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9",
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -33662,7 +33705,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Vote in progress: 0 binding +1, 7 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -33778,7 +33821,7 @@
       ],
       "comment_count": 8,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9",
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh",
       "llm_summary": "Discussion on whether to pass the entire view reference chain or only the immediate parent view in loadTable calls for authorization decisions. The proposal weighs flexibility versus implementation complexity, with reference to how other systems like Postgres handle nested view permissions.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -33851,7 +33894,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-rfyj9vlpkc42vwndxwc0rk5dj8nsbd80",
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh",
       "llm_summary": "Vote PASSED with 5 binding +1 votes and 2 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -33922,7 +33965,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Vote PASSED with 7 binding +1 votes",
       "llm_status": "released",
       "llm_key_points": [
@@ -33952,7 +33995,7 @@
       "linked_resources": [],
       "comment_count": 0,
       "participant_count": 1,
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb",
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw",
       "llm_summary": "Hi all,\n\nOn behalf of the Iceberg Summit 2026 Selection Committee, I'm excited to\nannounce that we have settled on the keynote speakers for this year's event:\n\n   - Russell Spitzer, \"From Batch to Streaming and AI: Iceberg for Everyone\n   by Everyone\"\n   - Julien Le Dem, \"Column Storage for the AI Era\"\n\nRegister now with code 'LOVE'\n<https://www.icebergsummit.org/?utm_medium=email&utm_source=danica&utm_content=iceberg-channels>\nto get the best pricing at the conference to secure your spot in what's\nsure to be the best Iceberg Summit yet. Looking forward to seeing you all in San Francisco in April! Danica",
       "llm_status": "abandoned",
       "llm_key_points": [],
@@ -33988,7 +34031,7 @@
       ],
       "comment_count": 8,
       "participant_count": 7,
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "The registerTable endpoint in the REST catalog specification lacks support for the data-access header parameter, unlike similar endpoints (loadTable, createTable) that return the same LoadTableResult object. This omission may render returned table objects unusable for credential vending or remote signing operations.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -34336,7 +34379,7 @@
       ],
       "comment_count": 21,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s",
       "llm_summary": "Discussion on handling catalog namespace references when registering views across catalogs. The issue is that registered views retain the original catalog name in their spec, preventing Spark from reading them in the new catalog. The proposal is to keep register view as a simple registration operation without modifying metadata, and provide a separate Spark procedure for updating catalog references.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -34509,7 +34552,7 @@
       ],
       "comment_count": 7,
       "participant_count": 7,
-      "initiative_id": "iceberg-init-iceberg-ml-y5bvps8cmjv00kntbq0bwd2xrttjo6nt",
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6",
       "llm_summary": "Proposal to release Iceberg C++ 0.2.0 by end of January, featuring table scan planning for v2 delete files, table creation and metadata updates, snapshot updates, and REST catalog client support. The release builds on the 0.1.0 release from 4 months prior with significant new functionality.",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -34552,7 +34595,7 @@
       ],
       "comment_count": 0,
       "participant_count": 1,
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "Proposal to add a new assert-last-sequence-number update requirement to the Iceberg REST API spec to handle concurrent commits. This requirement would validate the table's sequence number hasn't advanced past the snapshot being committed, converting non-retryable ValidationException errors into retryable CommitFailedException errors in concurrent scenarios.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -34625,7 +34668,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s",
       "llm_summary": "Vote in progress: 0 binding +1, 7 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -34704,7 +34747,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc",
       "llm_summary": "Vote PASSED with 4 binding +1 votes and 3 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -34842,7 +34885,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Vote in progress: 0 binding +1, 6 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -34919,7 +34962,7 @@
       "linked_resources": [],
       "comment_count": 15,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw",
       "llm_summary": "Jean-Baptiste Onofr\u00e9 announced the formation of an 11-member Selection Committee for Apache Iceberg Summit 2026, with Russell Spitzer as the main PMC contact. The committee will coordinate the agenda, define tracks, and select sessions for the summit, with volunteers being accepted until October 24th for the PMC to choose the final members.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -35015,7 +35058,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc",
       "llm_summary": "Vote PASSED with 3 binding +1 votes and 2 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -35408,7 +35451,7 @@
       "linked_resources": [],
       "comment_count": 0,
       "participant_count": 1,
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb",
+      "initiative_id": "iceberg-init-iceberg-ml-883h6g1291cx53rspfy9p782vt2omc86",
       "llm_summary": "Hi all,\n\nI'm excited to announce that we're hosting an Iceberg meetup on Wednesday,\nJanuary 21, in the Bay Area (Menlo Park). More details can be found on Luma <https://luma.com/abggijbh>. Looking forward to bringing folks together in this space and for kicking\noff the first Iceberg event of 2026 with many of you.",
       "llm_status": "abandoned",
       "llm_key_points": [],
@@ -35574,7 +35617,7 @@
       ],
       "comment_count": 17,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw",
       "llm_summary": "Danica proposes hosting an Iceberg meetup in Atlanta on July 24th at the Snowflake office and offers to document meetup guidelines for the community website. The discussion centers on balancing PMC oversight of brand stewardship with reducing micromanagement of individual meetup approvals, with consensus that awareness and due diligence are needed without requiring formal votes for each event.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -35656,7 +35699,7 @@
       ],
       "comment_count": 0,
       "participant_count": 1,
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Discussion on adding an AccessDelegation header to planAPI calls to allow clients to request vended credentials from the server, similar to existing LoadTable and CreateTable endpoints. The proposal aims to improve consistency across endpoints and give clients explicit control over credential vending, while allowing servers to optionally decline based on storage capabilities.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -36084,7 +36127,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl",
       "llm_summary": "Vote VETOED \u2014 9 veto(es) recorded",
       "llm_status": "abandoned",
       "llm_key_points": [
@@ -36203,7 +36246,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-gh-rel-apache-iceberg-1-9-2",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -36317,7 +36360,7 @@
       ],
       "comment_count": 5,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "Proposal to add metadata integrity protection requirements to the REST catalog specification for implementations supporting encrypted tables. The discussion addresses security vulnerabilities where malicious modifications to metadata.json in untrusted storage could compromise data confidentiality and integrity.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -36501,7 +36544,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Vote in progress: 0 binding +1, 5 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -36548,7 +36591,7 @@
       ],
       "comment_count": 8,
       "participant_count": 8,
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Discussion on upgrading Iceberg's minimum Java version to JDK17, driven by Gradle 9.x upgrade requirements. All modules support JDK17 except for a known JMH benchmark issue in Flink 1.20 module due to serialization compatibility, which is acceptable as a known limitation.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -36733,7 +36776,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Vote in progress: 0 binding +1, 7 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -36929,7 +36972,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-ybo8xst7h2p8vt6nctxf4nxfc0jbc6rq",
       "llm_summary": "Vote in progress: 0 binding +1, 8 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -36964,7 +37007,7 @@
       ],
       "comment_count": 3,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Eduard proposes adding storage credentials to the server-side scan planning response from the /plan endpoint. The OpenAPI changes are documented in PR #14563 for community feedback.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -37040,7 +37083,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Vote in progress: 0 binding +1, 8 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -37111,7 +37154,7 @@
       ],
       "comment_count": 2,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Proposal to add an optional min-rows-requested field to the /plan endpoint request, allowing clients to hint to the server about desired row counts. The server is not obligated to honor the hint exactly, as scan results may vary or exceed the requested amount.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -37156,7 +37199,7 @@
       ],
       "comment_count": 5,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-y5bvps8cmjv00kntbq0bwd2xrttjo6nt",
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6",
       "llm_summary": "Hello, everyone\n\nI'm starting this thread to discuss whether it's a good idea to start releasing iceberg-rust 0.8. This release will follow our monthly release plan, delivering new features, bug fixes, and dependency upgrades to users. Xuanwo\n\nhttps://xuanwo.io/",
       "llm_status": "discussion",
       "llm_key_points": [],
@@ -37399,7 +37442,7 @@
       ],
       "comment_count": 25,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-ybo8xst7h2p8vt6nctxf4nxfc0jbc6rq",
       "llm_summary": "Discussion on whether an idempotency-key-timestamp field is necessary for the Iceberg REST Catalog. Participants debate the value of a custom timestamp format versus standard identifiers like UUIDv7, and clarify that server-side key expiration is independent of client timestamps.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -37452,7 +37495,7 @@
       ],
       "comment_count": 9,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9",
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh",
       "llm_summary": "Eduard proposes making the namespace separator configurable in the Iceberg REST API to address issues with V1 API users upgrading their server stack and to unblock work on secure views. The configuration would be optional for REST server implementers, advertised via a /config endpoint, with no behavioral changes for existing installations.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -37541,7 +37584,7 @@
       ],
       "comment_count": 0,
       "participant_count": 1,
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9",
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh",
       "llm_summary": "Discussion about strategies to reduce the need for forks of iceberg-rust and grow the community around the project. The conversation is being coordinated in GitHub issue #1797 where community members are invited to share their thoughts and ideas.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -37598,7 +37641,7 @@
       "linked_resources": [],
       "comment_count": 10,
       "participant_count": 7,
-      "initiative_id": "iceberg-init-iceberg-gh-p13879",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "Apache Iceberg project status report covering community membership, recent releases across multiple language implementations (Java, Python, C++, Rust, Go), and ongoing work on v4 spec, REST catalog, and language-specific features. Project shows active development with 35 committers and 21 PMC members, recent addition of one new committer, and multiple releases in recent months.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -37631,7 +37674,7 @@
       "linked_resources": [],
       "comment_count": 8,
       "participant_count": 9,
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-98ntkfmtrqhfj5w54x27tnxfq14fftqb",
       "llm_summary": "Hey all,\n\nI'm glad to announce for the Iceberg PMC that Gang Wu is now a committer on\nthe Apache Iceberg project. He's been leading the effort on the Iceberg C++\nside and pushing it to the first release. Thanks for all your hard work,\nand I know we are all glad to see what else you will be contributing to the\nproject in the future.",
       "llm_status": "abandoned",
       "llm_key_points": [],
@@ -37694,7 +37737,7 @@
       ],
       "comment_count": 8,
       "participant_count": 8,
-      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Proposal to discontinue Python 3.9 wheel publishing for PyIceberg. Main drivers are reducing CI costs when adding Python 3.13 support and simplifying dependency management, as Python 3.9 reaches end-of-life and represents only ~5% of downloads.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -37725,7 +37768,7 @@
       "linked_resources": [],
       "comment_count": 1,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6",
       "llm_summary": "Hi all,\n\nThe Apache Iceberg Rust community is pleased to announce that Apache\nIceberg Rust 0.7.0 has been released! Iceberg is a data access layer that allows users to easily and efficiently\nretrieve data from various storage services in a unified way. Notable updates in version 0.7.0 include:\n1.",
       "llm_status": "released",
       "llm_key_points": [],
@@ -37802,7 +37845,7 @@
       ],
       "comment_count": 3,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-fn2ow3mp8qdwmh1h6fozjd97p9j38dhl",
       "llm_summary": "Peter proposes deprecating FileAppenderFactory and migrating Flink and Kafka connectors to use FileWriterFactory as part of the File Format API proposal. The discussion seeks community feedback on whether any users rely on FileAppenderFactory, potential blockers to migration, and the preferred deprecation timeline (1.11.0\u21921.12.0 or defer until 2.0).",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -37943,7 +37986,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-jx0k51kt04bkf6c0wdjt873qbdbb8mtp",
       "llm_summary": "Vote VETOED \u2014 1 veto(es) recorded",
       "llm_status": "abandoned",
       "llm_key_points": [
@@ -38108,7 +38151,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-v96xj6kxwclyl52d97dkcvzxytfypyp3",
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh",
       "llm_summary": "Vote PASSED with 6 binding +1 votes and 2 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -38286,7 +38329,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc",
       "llm_summary": "Vote PASSED with 5 binding +1 votes and 1 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -38430,7 +38473,7 @@
       ],
       "comment_count": 9,
       "participant_count": 5,
-      "initiative_id": "iceberg-init-iceberg-ml-v96xj6kxwclyl52d97dkcvzxytfypyp3",
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh",
       "llm_summary": "The discussion addresses a gap in Iceberg's V3 spec regarding geospatial type support: wraparound bounds (for objects crossing the anti-meridian) are only allowed for Geography types, not Geometry types, limiting use cases for Cartesian coordinate systems. Three options are proposed: allowing wraparound for Geometry with CRS awareness, defining a Linear edge for Geography, or adding a boolean flag to indicate wraparound bounds, all potentially requiring a V4 format version bump.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -38462,7 +38505,7 @@
       "linked_resources": [],
       "comment_count": 6,
       "participant_count": 7,
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw",
       "llm_summary": "Multiple community members from various organizations (Microsoft, Google, Ryft, and others) are volunteering to serve on the selection committee for the Apache Iceberg Summit 2026. The volunteers include representatives interested in covering both North America and EMEA regions, with some bringing prior experience from similar conference selection committees.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -38692,7 +38735,7 @@
       ],
       "comment_count": 3,
       "participant_count": 1,
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Discussion on integrating Amazon's Analytics Accelerator Library (AAL) as the default S3 input stream for Iceberg. A PR has been submitted for the first action item, with plans to work on async client implementation next. Meeting notes outline follow-up tasks including epic creation, read vectored implementation review, customer testing expansion, and benchmarking documentation.",
       "llm_status": "implementation",
       "llm_key_points": [
@@ -38819,7 +38862,7 @@
       ],
       "comment_count": 22,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-gh-p13879",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "Community discussion on the Iceberg REST Fine-Grained Access Control (FGAC) OpenAPI proposal, with alignment on using Iceberg Expressions and UDFs as the mechanism for retrieving protection instructions. The approach emphasizes separation of policy definitions from protection instructions, with plans to update the OpenAPI proposal for broader review.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -38883,7 +38926,7 @@
       ],
       "comment_count": 6,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-gh-p13879",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "Laurent raises concerns about the Iceberg REST FGAC proposal not following the established proposal process, which calls for mailing list discussion with Google Docs support before moving to PR review. He questions whether conversations should be consolidated on the mailing list and asks for clarification on why this proposal appears to deviate from standard procedures.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -39070,7 +39113,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-ybo8xst7h2p8vt6nctxf4nxfc0jbc6rq",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -39111,7 +39154,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -39310,7 +39353,7 @@
       ],
       "comment_count": 8,
       "participant_count": 6,
-      "initiative_id": "iceberg-init-iceberg-gh-p13879",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "Discussion on whether Apache Iceberg should maintain curated blogs and talks on the main site, and whether vendor/integration documentation should link externally rather than be maintained in-tree. The proposal suggests removing the blogs site, linking the talks page to YouTube, and requiring new vendor documentation to link to external sources while preserving existing in-tree documentation.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -39433,7 +39476,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-29n4t7xfzx4g2pcgt3yzzwn1oqcot0nn",
       "llm_summary": "Vote PASSED with 6 binding +1 votes and 2 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -39544,7 +39587,7 @@
       "linked_resources": [],
       "comment_count": 0,
       "participant_count": 1,
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb",
+      "initiative_id": "iceberg-init-iceberg-ml-883h6g1291cx53rspfy9p782vt2omc86",
       "llm_summary": "Hi everyone,\n\nThe Bay Area Iceberg Community meetup is happening on *Wednesday, October\n1st*. Register here: https://luma.com/hbt7ahud\n\nThis will be a half-day event! And we have an exciting lineup of talks that\nwill be announced soon.",
       "llm_status": "abandoned",
       "llm_key_points": [],
@@ -39681,7 +39724,7 @@
       ],
       "comment_count": 4,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-29n4t7xfzx4g2pcgt3yzzwn1oqcot0nn",
       "llm_summary": "Discussion about restoring the `added-rows` field to the Iceberg snapshot specification after it was removed in 1.10.0 RC5. The field is needed by REST catalog servers to compute row-id increments without reading manifest files, and keeping it maintains consistency between the spec and Java implementation. The field will be retained with its current name for compatibility despite being semantically more accurate as `assigned-rows`.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -39905,7 +39948,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "Vote in progress: 2 binding +1, 6 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -40224,7 +40267,7 @@
       ],
       "comment_count": 1,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Discussion about the maintenance challenges of PyIceberg's optional third-party integrations (to_daft(), to_polars(), to_pandas(), etc.), including version conflicts and dependency complexity. The proposer suggests external libraries should implement their own PyIceberg support rather than PyIceberg maintaining these integrations.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -40534,7 +40577,7 @@
       ],
       "comment_count": 4,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Release build for 1.10.0 has conflicting Java version requirements: deploy.gradle requires Java 11 but Spark 4.0 dependency requires JDK 17 or 21. The maintainer is seeking guidance on resolving this incompatibility, potentially by upgrading the minimum Java version to 17.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -40564,7 +40607,7 @@
       "linked_resources": [],
       "comment_count": 8,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Discussion about making Analytics Accelerator Library (AAL) the default S3 input stream for Iceberg. Participants raised concerns about FileIO maintainability and future architecture, with proposals to improve the FileIO API to pass file type information and enable format-aware optimizations.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -40759,7 +40802,7 @@
       ],
       "comment_count": 5,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9",
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh",
       "llm_summary": "Proposal to add an optional loaded-via field to the loadTable REST catalog request to support secure DEFINER views. This field contains the fully qualified view name, allowing the catalog to perform security checks against the view's owner rather than the query invoker, ensuring views function as secure data gateways.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -41083,7 +41126,7 @@
       ],
       "comment_count": 1,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Discussion about changing REPLACE TABLE behavior to detect and handle metadata conflicts instead of silently ignoring them. Current behavior can cause dangerous issues like reviving expired snapshots and overriding table properties, schema, and sorting changes.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -41185,7 +41228,7 @@
       ],
       "comment_count": 2,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-qdsplzk42bf4qvvvtjl2gpzn521qqtpy",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Redpanda discusses using snapshot references and summaries to preserve custom table-level metadata for exactly-once delivery semantics in their log storage engine. They identify a risk where snapshot expiry could remove critical metadata, potentially violating exactly-once guarantees when multiple systems write to the same table.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -41250,7 +41293,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-nw89lfz0rcqo01jbmldlhspxgmt5vrxr",
+      "initiative_id": "iceberg-init-iceberg-ml-qk86lyqylgfg52qn99hlz7h711mbl0on",
       "llm_summary": "Vote in progress: 0 binding +1, 5 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -41280,7 +41323,7 @@
       "linked_resources": [],
       "comment_count": 2,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6",
       "llm_summary": "Hi all,\n\nThe Apache Iceberg Rust community is pleased to announce\nthat Apache Iceberg Rust v0.6.0 has been released! The notable changes since v0.6.0 include:\n1. Enhanced Transaction Support: Added TransactionAction for various operations (update_location, update_properties, upgrade_format, replace_sort_order, fast_append, update_statistics) with improved ownership model where Transaction now owns base_table instead of borrowing\n2.",
       "llm_status": "released",
       "llm_key_points": [],
@@ -41350,7 +41393,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -41379,7 +41422,7 @@
       "linked_resources": [],
       "comment_count": 5,
       "participant_count": 5,
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw",
       "llm_summary": "Community members express strong support for hosting Iceberg Summit 2026 in both North America and Europe to accommodate the growing international user base. Multiple contributors from Microsoft, Aiven, and other organizations confirm attendance and offer organizational assistance.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -41415,7 +41458,7 @@
       ],
       "comment_count": 4,
       "participant_count": 5,
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "Query engines struggle to distinguish whether 'total-position-deletes' metric indicates legacy V2 position delete files or V3 deletion vectors, leading to conservative and potentially suboptimal scan planning. The lack of a 'total-dvs' metric in the Iceberg specification creates ambiguity that persists even after full V3 migration if legacy delete files remain.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -41447,7 +41490,7 @@
       "linked_resources": [],
       "comment_count": 8,
       "participant_count": 9,
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw",
       "llm_summary": "Proposal to organize Iceberg Summit 2026 as hybrid events in both North America and Europe, following the successful 2025 summit format. The goal is to gather regional communities and facilitate discussions about Apache Iceberg's future in both regions.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -41509,7 +41552,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc",
       "llm_summary": "Vote PASSED with 4 binding +1 votes and 2 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -41563,7 +41606,7 @@
       ],
       "comment_count": 5,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Discussion about maintaining feature parity across three different Spark versions (3.4, 3.5, 4.0) in the Iceberg project. Features are sometimes implemented for only one version, and the proposal is to establish a process to verify and ensure consistency across all three versions.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -41648,7 +41691,7 @@
       ],
       "comment_count": 11,
       "participant_count": 5,
-      "initiative_id": "iceberg-init-iceberg-gh-p13879",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "Proposal to add row-level and column-level access control (masking) to the Iceberg REST catalog with focus on interoperability between catalogs and query engines. Authors seek feedback on the high-level concept before proceeding with detailed REST specification and technical implementation details.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -41680,7 +41723,7 @@
       "linked_resources": [],
       "comment_count": 8,
       "participant_count": 9,
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-98ntkfmtrqhfj5w54x27tnxfq14fftqb",
       "llm_summary": "Hey y'all,\n\nI'm glad to announce for the Iceberg PMC that Prashant Singh is now a\ncommitter on the Apache Iceberg project. Thanks for all your hard work and\nI know we are all glad to see what else you will be contributing to the\nproject\nin the future. On behalf of the Iceberg PMC,\nRuss",
       "llm_status": "abandoned",
       "llm_key_points": [],
@@ -42230,7 +42273,7 @@
       "linked_resources": [],
       "comment_count": 19,
       "participant_count": 7,
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9",
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh",
       "llm_summary": "Draft board report for Apache Iceberg covering project status, community membership, and recent activity including multiple releases across Java, Python, Rust, and Go implementations. Key highlights include adoption of Table spec v3, new catalog connectors, and ongoing work on v4 planning with focus on faster commits and columnar metadata.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -42263,7 +42306,7 @@
       "linked_resources": [],
       "comment_count": 1,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6",
       "llm_summary": "Hi all,\n\nThe Apache Iceberg Rust community is pleased to announce that Apache\nIceberg Rust 0.5.1 has been released! This also includes the release of\npyiceberg-core 0.5.1, which is the rust bindings for python. Apache Iceberg is an open table format for huge analytic datasets.",
       "llm_status": "released",
       "llm_key_points": [],
@@ -42449,7 +42492,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-fn2ow3mp8qdwmh1h6fozjd97p9j38dhl",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -42862,7 +42905,7 @@
       "linked_resources": [],
       "comment_count": 1,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb",
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw",
       "llm_summary": "Hey everyone,\n\nThe next Iceberg Meetup Europe is coming to Berlin on July 3rd! Please register at: https://lu.ma/pposobem\nThe Call for Speakers is open until June 15th. The submission link can be\nfound on the luma page.",
       "llm_status": "abandoned",
       "llm_key_points": [],
@@ -43005,7 +43048,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc",
       "llm_summary": "Vote PASSED with 3 binding +1 votes and 4 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -43083,7 +43126,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -43187,7 +43230,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc",
       "llm_summary": "Vote in progress: 2 binding +1, 3 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -43785,7 +43828,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl",
       "llm_summary": "Vote PASSED with 5 binding +1 votes",
       "llm_status": "released",
       "llm_key_points": [
@@ -43827,7 +43870,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -43959,7 +44002,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-v96xj6kxwclyl52d97dkcvzxytfypyp3",
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh",
       "llm_summary": "Vote PASSED with 6 binding +1 votes and 1 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -44151,7 +44194,7 @@
       "linked_resources": [],
       "comment_count": 1,
       "participant_count": 1,
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb",
+      "initiative_id": "iceberg-init-iceberg-ml-883h6g1291cx53rspfy9p782vt2omc86",
       "llm_summary": "Hey folks,\n\nWe have another Iceberg community meetup coming up on *May 6* in *Seattle*\nat the Databricks Bellevue office! Please register at https://lu.ma/njczsmlu. The Call for Proposals is open\nuntil 4/30.",
       "llm_status": "abandoned",
       "llm_key_points": [],
@@ -44434,7 +44477,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-gh-rel-apache-iceberg-1-9-2",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -44739,7 +44782,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-o0xczsrjm8xqbmy7rs0tpg0lwx9z4vqh",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -46051,7 +46094,7 @@
       ],
       "comment_count": 8,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-nw89lfz0rcqo01jbmldlhspxgmt5vrxr",
+      "initiative_id": "iceberg-init-iceberg-ml-qk86lyqylgfg52qn99hlz7h711mbl0on",
       "llm_summary": "Discussion about orphaned Puffin statistics files remaining in storage after dropTableData() calls. The issue occurs because updateStatistics() creates new metadata versions without deleting old stat files, and dropTableData() only removes files referenced in the latest metadata. The author proposes three alternative solutions with different trade-offs in performance and complexity.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -46201,7 +46244,7 @@
       ],
       "comment_count": 5,
       "participant_count": 6,
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb",
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw",
       "llm_summary": "Hi Everyone,\n\nJoin us for a Pre-Summit Community Meetup ahead of the very first\nin-person Apache Iceberg Summit! This event will be hosted by\nBloomberg\u2019s Engineering Department in San Francisco, on Monday, April\n7 2025, between 5:30 - 8:00 PM PDT. There will be light refreshments and lightning talks.",
       "llm_status": "abandoned",
       "llm_key_points": [],
@@ -46330,7 +46373,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -46460,7 +46503,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-6fnrp73wokfqlt5vormpjyjmtvl29ll1",
       "llm_summary": "Vote in progress: 2 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -46499,7 +46542,7 @@
       ],
       "comment_count": 8,
       "participant_count": 1,
-      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "The community reached consensus on Rust MSRV (Minimum Supported Rust Version) upgrade policy: maintain at least three months gap from latest Rust release, and update MSRV when releasing iceberg-rust. Additionally, the project will test against the latest Rust version in CI via Cargo.lock updates and maintain wider version support range by not updating Cargo.toml too frequently.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -46559,7 +46602,7 @@
       "linked_resources": [],
       "comment_count": 0,
       "participant_count": 1,
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb",
+      "initiative_id": "iceberg-init-iceberg-ml-4l0kmc25o6f0t0qwh8pjo894rpkzl8x2",
       "llm_summary": "Hi Everyone,\n\nPlease Join Cloudera and Snowflake for an Apache Iceberg\u2122 Meetup In\nAustin TX! We\u2019ll showcase the latest innovations around Apache Iceberg\u2122 v3, REST\nCatalog, highlight a data practitioner\u2019s implementation journey, and share\nhow industry leaders are accelerating real time AI/ML with Apache Iceberg\u2122. You can join us in person or remotely via zoom.",
       "llm_status": "abandoned",
       "llm_key_points": [],
@@ -46728,7 +46771,7 @@
       "linked_resources": [],
       "comment_count": 1,
       "participant_count": 1,
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb",
+      "initiative_id": "iceberg-init-iceberg-ml-883h6g1291cx53rspfy9p782vt2omc86",
       "llm_summary": "Hey folks,\n\nWe have more Iceberg community meetups coming up on *February 27* in both *San\nFrancisco* and *Seattle*! Here are the registration links:\n* San Francisco: https://lu.ma/77zbx044\n* Seattle: https://lu.ma/44yd7yo5\n\nFor the Seattle event, we're also looking for speakers! If you're\ninterested, you can submit a proposal through the Call for Proposals (CFP)\nlink on the Luma page.",
       "llm_status": "abandoned",
       "llm_key_points": [],
@@ -47179,7 +47222,7 @@
       ],
       "comment_count": 8,
       "participant_count": 8,
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-hstl6z6qp55hxgdlljpc5xg8wc3kq800",
       "llm_summary": "Discussion about deprecating Spark 3.3 support in Iceberg 1.8 and removing it in 1.9, given that Spark 3.3.0 reached end-of-maintenance in December 2023 and there is minimal active development for that version.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -47246,7 +47289,7 @@
       ],
       "comment_count": 2,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-gh-rel-apache-iceberg-1-12-0",
+      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg",
       "llm_summary": "A proposal to add C FFI bindings to Iceberg Rust, enabling C/C++ integration and support for other languages like Lua, Swift, Zig, and PHP. The author acknowledges potential duplication with iceberg-cpp but emphasizes collaboration opportunities, particularly for shared components like file I/O and catalog management.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -47358,7 +47401,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl",
       "llm_summary": "Vote in progress: 0 binding +1, 8 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -47560,7 +47603,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl",
       "llm_summary": "Vote in progress: 0 binding +1, 8 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -47834,7 +47877,7 @@
       ],
       "comment_count": 3,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb",
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw",
       "llm_summary": "Hey everyone,\n\nIceberg Meetups are coming to Europe! We are planning to regularly organize meetups across Europe, the first\nMeetup will be on the 2nd of April in Amsterdam starting at 17:00. Please check our luma page for signup and call for speakers:\nhttps://lu.ma/79xk5w5t\n\nBest,\nChristian",
       "llm_status": "abandoned",
       "llm_key_points": [],
@@ -48061,7 +48104,7 @@
       ],
       "comment_count": 4,
       "participant_count": 5,
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-ml-8f2jwc0wtnzgtkzdct583bdzhzyqhswx",
       "llm_summary": "Discussion on formalizing naming conventions for language-specific configuration parameters across Iceberg implementations. Proposes using language prefixes (e.g., `py-` for Python) to distinguish language-specific configurations from shared ones, ensuring consistency and cross-language compatibility.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -48214,7 +48257,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-6fnrp73wokfqlt5vormpjyjmtvl29ll1",
       "llm_summary": "Vote VETOED \u2014 1 veto(es) recorded",
       "llm_status": "abandoned",
       "llm_key_points": [
@@ -48289,7 +48332,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl",
       "llm_summary": "Vote PASSED with 6 binding +1 votes and 2 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -48319,7 +48362,7 @@
       "linked_resources": [],
       "comment_count": 8,
       "participant_count": 6,
-      "initiative_id": "iceberg-init-iceberg-gh-i13959",
+      "initiative_id": "iceberg-init-iceberg-ml-mzy8n0yv2fo55gmwqxn5jj8k84cwk333",
       "llm_summary": "Proposal to configure GitHub to use PR title and description as the default commit message when squash-merging PRs in iceberg-rust, instead of using individual commit messages which are often cluttered. GitHub already supports this feature natively.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -48394,7 +48437,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "Vote PASSED with 5 binding +1 votes and 3 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -48429,7 +48472,7 @@
       ],
       "comment_count": 8,
       "participant_count": 7,
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-ml-3dk7vnc4sndbxzj5jt9bcg75xlhfshrj",
       "llm_summary": "Proposal to add a `history.expire.max-snapshots-to-keep` configuration option to limit snapshot retention by count rather than just age, addressing the challenge of setting appropriate expiration times for different workload patterns. The feature would remove snapshots based on whichever limit is reached first (age or count), requiring updates to SnapshotRef specification and multiple parsers.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -48591,7 +48634,7 @@
       ],
       "comment_count": 5,
       "participant_count": 5,
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-6fnrp73wokfqlt5vormpjyjmtvl29ll1",
       "llm_summary": "Discussion about removing the redundant snapshot-id field from IRC SetStatisticsUpdate, which is duplicated in the nested StatisticsFile object. The field is only used in Java for an assertion check, and the proposer suggests deprecating the outer snapshot-id to reduce redundancy across libraries.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -48664,7 +48707,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-0jqfryvx0m19698h9xph9co0wh72hpv3",
       "llm_summary": "Vote in progress: 0 binding +1, 7 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -48815,7 +48858,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Vote in progress: 0 binding +1, 4 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -48850,7 +48893,7 @@
       ],
       "comment_count": 24,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Discussion about managing Hive version dependencies between Iceberg and Spark. The core challenge is that Iceberg must support multiple Hive versions used by different Spark deployments while maintaining independence from Spark's bundled Hive libraries. The team explores separating concerns by reducing runtime module dependencies and allowing users to override versions in their environments.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -48942,7 +48985,7 @@
       ],
       "comment_count": 5,
       "participant_count": 5,
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-6fnrp73wokfqlt5vormpjyjmtvl29ll1",
       "llm_summary": "Proposal to add HTTP 200 as a valid response status code for HEAD requests (namespaceExists, tableExists, viewExists) in the Catalog REST API, currently returning 204. PyIceberg has already implemented support for 200 responses, and standardizing this behavior would improve consistency across implementations and user experience.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -49106,7 +49149,7 @@
       ],
       "comment_count": 5,
       "participant_count": 6,
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc",
       "llm_summary": "Hi all,\n\nThe Apache Iceberg Rust community is pleased to announce that Apache\nIceberg Rust v0.4.0 has been released! The notable changes since v0.3.0 include:\n- Caching parsed Manifests and ManifestLists for performance\n- Support projection pushdown in Datafusion Iceberg\n- Utilize row group and row selection filtering when reading parquet\nfile backed tables\n- Support for GCP OAuth\n- Introduce list, load, rename, drop, create table operations in SQLCatalog\n- TableMetadataBuilder that enables building modifications to TableMetadata\n- Datafusion Iceberg table provider for reading a table at a given snapshot\n- New Puffin crate and compression codec\n- Support for reading tables with schema evolution\n- Support for reading Decimal type columns\n- Support for StatisticsFile and PartitionsStatisticsFile in TableMetadata\n- Enable conversion of Datafusion expression filters to Iceberg predicates\n- Publish Transforms as Python bindings in pyiceberg_core\n\nPlease refer to the change log for the complete list of changes:\nhttps://github.com/apache/iceberg-rust/releases/tag/v0.4.0\n\nApache Iceberg Rust website: https://rust.iceberg.apache.org/\n\nDownload Links: https://rust.iceberg.apache.org/download\n\nIceberg Resources:\n- Issue: https://github.com/apache/iceberg-rust/issues\n- Mailing list: dev@iceberg.apache.org\n\nThank you\nOn behalf of Apache Iceberg Community",
       "llm_status": "released",
       "llm_key_points": [],
@@ -49149,7 +49192,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc",
       "llm_summary": "Vote in progress: 2 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -49249,7 +49292,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc",
       "llm_summary": "Vote in progress: 2 binding +1, 2 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -49372,7 +49415,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -49447,7 +49490,7 @@
       ],
       "comment_count": 3,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-0r8b7yt84xgmosbzzk9p8c4b3gq93gdb",
+      "initiative_id": "iceberg-init-iceberg-ml-883h6g1291cx53rspfy9p782vt2omc86",
       "llm_summary": "Hey everyone,\n\nThe Iceberg community meetup has expanded to Singapore! The next Singapore\nmeetup will be on Wednesday, December 18 from 5:00 PM to 8:00 PM at 16\nCollyer Quay, level 12\nSingapore. Here's the luma page to sign up for the event, https://lu.ma/79xk5w5t\n\nThere will be 3 presentations from community members.",
       "llm_status": "abandoned",
       "llm_key_points": [],
@@ -49587,7 +49630,7 @@
       "linked_resources": [],
       "comment_count": 13,
       "participant_count": 6,
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw",
       "llm_summary": "Community members are volunteering to join the selection committee for Apache Iceberg Summit 2025, which will be responsible for choosing talks and guiding the event process. The PMC will select the final committee from volunteers by December 10th, 2024.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -49789,7 +49832,7 @@
       ],
       "comment_count": 18,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9",
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh",
       "llm_summary": "Discussion on whether Iceberg should adopt Substrait as an intermediate representation (IR) for view interoperability across SQL engines. Vladimir argues that while perfect cross-engine compatibility is impossible due to SQL dialect differences, adopting Substrait would create market pressure for vendors to resolve gaps and enable reusable computations like views and materialized views.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -50354,7 +50397,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-6fnrp73wokfqlt5vormpjyjmtvl29ll1",
       "llm_summary": "Vote in progress: 0 binding +1, 6 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -50424,7 +50467,7 @@
       ],
       "comment_count": 3,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl",
       "llm_summary": "Proposal to deprecate and remove the last-column-id field from the public API and REST spec, as it serves only internal purposes for determining the next field-id when adding schema fields. The field was added to align the REST spec with the reference implementation, but the author argues it should be removed to clean up APIs since there are no valid use cases for manipulating it externally.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -50552,7 +50595,7 @@
       ],
       "comment_count": 3,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-29n4t7xfzx4g2pcgt3yzzwn1oqcot0nn",
       "llm_summary": "Proposal to standardize a file system-based method for identifying Iceberg tables' current snapshot by replicating the version-hint metadata file name from the catalog to the file system. This enhances interoperability and reduces catalog dependency for read-only scenarios, particularly useful for Microsoft Fabric's OneLake integration with Iceberg tables.",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -50968,7 +51011,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-ch50oob1w10prgd276rmjxwsjzv3hbkn",
       "llm_summary": "Vote in progress: 1 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -51332,7 +51375,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "Vote in progress: 1 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -51362,7 +51405,7 @@
       "linked_resources": [],
       "comment_count": 3,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "Proposal to support different file formats for streaming ingestion versus compaction in Iceberg, inspired by BigQuery's approach of using row-oriented formats for fast writes and converting to Parquet for efficient reads. Suggests adding new table properties to configure format selection based on write operation type.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -51399,7 +51442,7 @@
       ],
       "comment_count": 5,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Proposal to replace Guava Lists.newArrayList() and Maps.newHashMap() with standard JDK constructors to leverage diamond syntax and modern Java practices. The change involves loosening spotless enforcement rules and refactoring Iceberg codebase accordingly.",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -51442,7 +51485,7 @@
       ],
       "comment_count": 3,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-nw89lfz0rcqo01jbmldlhspxgmt5vrxr",
+      "initiative_id": "iceberg-init-iceberg-ml-qk86lyqylgfg52qn99hlz7h711mbl0on",
       "llm_summary": "Proposal to add manifest-level statistics to improve the efficiency of Cost-Based Optimizer (CBO) statistics derivation. The proposal includes a detailed design document and references an earlier discussion thread for community feedback.",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -51660,7 +51703,7 @@
       "linked_resources": [],
       "comment_count": 8,
       "participant_count": 7,
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw",
       "llm_summary": "Discussion about organizing Iceberg Summit 2025 as a potential hybrid event, building on the successful virtual summit held in May 2024. The proposal seeks community input on event format, talk tracks, and structure, with plans for PMC approval and committee formation if there is consensus.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -51767,7 +51810,7 @@
       ],
       "comment_count": 8,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg",
       "llm_summary": "A discrepancy exists between the Iceberg specification and Java implementation regarding the 'operation' key in Snapshot summary fields. The spec and Python implementation treat it as required, but the Java implementation treats it as optional, causing interoperability issues where metadata.json files generated by Java cannot be read by PyIceberg.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -51875,7 +51918,7 @@
       ],
       "comment_count": 9,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-ml-m91m8vkw0g5fhsszmf2ton4djbwb3lr1",
       "llm_summary": "Discussion on formalizing and standardizing File IO properties across Iceberg implementations. Contributors propose creating a dedicated section documenting property names with consistent naming conventions (e.g., s3. prefix, hyphen-separated words), and potentially extending standardization to catalog properties. PyIceberg's recent development separating S3 and Glue configurations is cited as an example of the need for unified property naming.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -52501,7 +52544,7 @@
       ],
       "comment_count": 5,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-nw89lfz0rcqo01jbmldlhspxgmt5vrxr",
+      "initiative_id": "iceberg-init-iceberg-ml-qk86lyqylgfg52qn99hlz7h711mbl0on",
       "llm_summary": "Proposal to add manifest file-level statistics (record count, null count, NDV, min/max, column sizes) to improve cost-based optimizer performance. Current partition-level stats approach is incomplete and expensive; manifest-level stats would allow engines to read only a single manifest list file instead of processing all manifest files, with writers updating stats during data ingestion.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -52916,7 +52959,7 @@
       ],
       "comment_count": 9,
       "participant_count": 8,
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9",
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh",
       "llm_summary": "Apache Iceberg project board report covering community growth with 9 new committers and PMC members added in Q3, recent releases across Java, Rust, and Python implementations, and ongoing work on table format v3 including timestamp_ns, row-level deletes, metadata tracking, and new type support.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -52958,7 +53001,7 @@
       ],
       "comment_count": 13,
       "participant_count": 6,
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Discussion on deprecating Hive 2 support in Iceberg 1.7 and removing it in 1.8, as Hive 2 reached end-of-life and removal is needed for Hadoop 3 migration. The proposed timeline allows users on older engines to continue using Iceberg 1.6 or earlier.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -53064,7 +53107,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-snzvh6yvvyt37j2wcsgblxpplo582vrf",
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl",
       "llm_summary": "Vote in progress: 2 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -53131,7 +53174,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-bbl4wb2vfpxrr5mrnmjmcwnx4h0fvw14",
+      "initiative_id": "iceberg-init-iceberg-ml-ybo8xst7h2p8vt6nctxf4nxfc0jbc6rq",
       "llm_summary": "Vote PASSED with 5 binding +1 votes and 1 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -53173,7 +53216,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-ybo8xst7h2p8vt6nctxf4nxfc0jbc6rq",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -53279,7 +53322,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-snzvh6yvvyt37j2wcsgblxpplo582vrf",
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl",
       "llm_summary": "Vote in progress: 2 binding +1, 6 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -53600,7 +53643,7 @@
       "linked_resources": [],
       "comment_count": 4,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6",
       "llm_summary": "Hi all,\n\nThe Apache Iceberg Rust community is pleased to announce\nthat Apache Iceberg Rust v0.3.0 has been released! Iceberg is an open table format for analytic datasets, and \nIceberg Rust is the native Rust implementation of Iceberg. The notable changes since v0.3.0 include:\n\n- Added Sync + Send to Catalog trait.",
       "llm_status": "released",
       "llm_key_points": [],
@@ -53668,7 +53711,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s",
       "llm_summary": "Vote in progress: 0 binding +1, 7 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -53875,7 +53918,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
+      "initiative_id": "iceberg-init-iceberg-ml-rfc6bc7lq1xllv2hd4sy80qy39d1vlcc",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -54249,7 +54292,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-snzvh6yvvyt37j2wcsgblxpplo582vrf",
+      "initiative_id": "iceberg-init-iceberg-yt-vB63kyYm4ks",
       "llm_summary": "Vote in progress: 0 binding +1, 7 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -54338,7 +54381,7 @@
       ],
       "comment_count": 8,
       "participant_count": 5,
-      "initiative_id": "iceberg-init-iceberg-ml-fgpwnsbslwkm4qxh10y6xn52pprbk274",
+      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s",
       "llm_summary": "Proposal to add an endpoints field to CatalogConfig in the v1/config REST endpoint, enabling clients to discover which endpoints are supported by a REST server and make better decisions about unsupported features. Requires Iceberg Spec changes.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -54423,7 +54466,7 @@
       "linked_resources": [],
       "comment_count": 8,
       "participant_count": 8,
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-gh-rel-apache-iceberg-1-12-0",
       "llm_summary": "Discussion on moving Variant and Shredding specifications from Spark into Iceberg repository. The proposal argues for copying specs into Iceberg to avoid hard Spark dependency, maintain engine-neutral governance, and accommodate type divergences (Iceberg's Time type vs Spark's Interval types) while keeping specifications versioned with the rest of the Iceberg spec.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -54491,7 +54534,7 @@
       ],
       "comment_count": 2,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-y5bvps8cmjv00kntbq0bwd2xrttjo6nt",
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6",
       "llm_summary": "Discussion to begin the iceberg-rust 0.3.0 release process, which was previously blocked by Avro Rust dependencies. Most milestone issues are resolved and a tracking issue has been created to manage the release workflow.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -54529,7 +54572,7 @@
       ],
       "comment_count": 17,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-ml-0kvq4nc2085zp7r74cs3kykw9v2hczdg",
+      "initiative_id": "iceberg-init-iceberg-ml-m91m8vkw0g5fhsszmf2ton4djbwb3lr1",
       "llm_summary": "Walaa proposes simplifying REST server capability description by having servers declare which endpoints are implemented rather than categorizing capabilities by feature groups. This approach would eliminate the need for capability versioning and reduce complexity in compatibility management across Iceberg's multiple versioning systems.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -54848,7 +54891,7 @@
       ],
       "comment_count": 16,
       "participant_count": 5,
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-ml-ybo8xst7h2p8vt6nctxf4nxfc0jbc6rq",
       "llm_summary": "Micah proposes moving forward with a vote to merge PR guidelines for committing, noting community support and preference for votes on spec changes to reduce reviewer judgment calls. Discussion centers on balancing written guidelines with committer judgment and clarifying when votes are needed for non-functional changes.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -55042,7 +55085,7 @@
       ],
       "comment_count": 8,
       "participant_count": 7,
-      "initiative_id": "iceberg-init-iceberg-ml-nw89lfz0rcqo01jbmldlhspxgmt5vrxr",
+      "initiative_id": "iceberg-init-iceberg-ml-qk86lyqylgfg52qn99hlz7h711mbl0on",
       "llm_summary": "Proposal to implement a table-level statistics file for storing column statistics (min, max, null counts) to support Spark's cost-based optimization. The discussion addresses the need for a dedicated storage location for these statistics, as the existing StatisticsFile is tightly coupled with Puffin files and unsuitable for this purpose.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -55167,7 +55210,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-yt-vB63kyYm4ks",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -55303,7 +55346,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -55344,7 +55387,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-gh-rel-apache-iceberg-1-9-2",
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -55491,7 +55534,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-gh-rel-apache-iceberg-1-9-2",
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh",
       "llm_summary": "Vote PASSED with 6 binding +1 votes and 2 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -55741,7 +55784,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl",
       "llm_summary": "Vote in progress: 1 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -55848,7 +55891,7 @@
       ],
       "comment_count": 8,
       "participant_count": 5,
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-ml-nmblzq7fwjordzzm6wnmrzhfwt05tt13",
       "llm_summary": "Discussion on finalizing project bylaws using single transferable vote (STV) to resolve key governance questions. Proposes decisions on PMC chair term limits, minimum voting periods, roles documentation, conflict of interest guidelines, sensitive information disclosure policies, and branch committer roles.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -55908,7 +55951,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-5blqm0r5wc8d9mnqcs0y3m5xs2dtbxx8",
       "llm_summary": "Vote in progress: 1 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -55979,7 +56022,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-5blqm0r5wc8d9mnqcs0y3m5xs2dtbxx8",
+      "initiative_id": "iceberg-init-iceberg-gh-rel-apache-iceberg-1-12-0",
       "llm_summary": "Vote in progress: 2 binding +1, 3 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -56348,7 +56391,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-orwny91fqyfmzx7w7p6wj7cgmndvd8r3",
+      "initiative_id": "iceberg-init-iceberg-ml-7tkqczcz25m91nptmvdpv6govrty7owh",
       "llm_summary": "Vote in progress: 0 binding +1, 8 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -56423,7 +56466,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9",
+      "initiative_id": "iceberg-init-iceberg-ml-d5v1gtzwhs29rfzs3dlr3n01pw5rvg3b",
       "llm_summary": "Vote PASSED with 3 binding +1 votes and 5 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -56543,7 +56586,7 @@
       ],
       "comment_count": 8,
       "participant_count": 6,
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9",
+      "initiative_id": "iceberg-init-iceberg-ml-dly4g6wp5c83czvxyl6fhhncb7kc85dk",
       "llm_summary": "Hey everyone,\n\nI've opened #10662 <https://github.com/apache/iceberg/pull/10662> to fix\nproperty names for statistics / partition statistics in the REST spec. I\ncan start a separate VOTE thread if there is agreement around the proposed\nSpec change. Thanks\nEduard",
       "llm_status": "discussion",
       "llm_key_points": [],
@@ -56577,7 +56620,7 @@
       ],
       "comment_count": 8,
       "participant_count": 8,
-      "initiative_id": "iceberg-init-iceberg-ml-6ob6xkov6p1f1c8smhbxyzf33s4m0jlo",
+      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s",
       "llm_summary": "Proposal to support server-side metadata tables through REST endpoints, enabling engines to query table metadata (snapshots, partitions) directly from the server rather than implementing client-side logic. Benefits include engine independence, new UI use cases, and improved performance through server-side caching.",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -56803,7 +56846,7 @@
       ],
       "comment_count": 8,
       "participant_count": 8,
-      "initiative_id": "iceberg-init-iceberg-ml-47222k6v9p6pzyr0hxsb1dg1qzywhvyg",
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh",
       "llm_summary": "Proposal to enable Flink to execute Iceberg maintenance tasks (rewrite data files, rewrite manifest files, expire snapshots) as part of streaming jobs, with secondary support for batch job execution with external scheduling. The proposal uses a two separate objects model and seeks community feedback.",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -56938,7 +56981,7 @@
       ],
       "comment_count": 1,
       "participant_count": 1,
-      "initiative_id": "iceberg-init-iceberg-gh-rel-apache-iceberg-1-12-0",
+      "initiative_id": "iceberg-init-iceberg-ml-9tsro1nf886jhg0zk9d0q3l3hvj4d0ff",
       "llm_summary": "A proposal to release Apache Iceberg 1.5.2 to fix incorrect Scala version compilation in 1.5.1 artifacts. Some Spark artifacts were compiled with wrong Scala versions (e.g., Spark 3.3 Scala 2.12 compiled with 2.13). The new release would use the same source code as 1.5.1 with corrected artifacts.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -57300,7 +57343,7 @@
       ],
       "comment_count": 5,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Discussion about removing an incorrectly added file scan task JSON serialization section from the Iceberg table specification. The community has reached consensus that this section should not have been included and is seeking clarification on the process for removing it.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -57585,7 +57628,7 @@
       ],
       "comment_count": 11,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-y5bvps8cmjv00kntbq0bwd2xrttjo6nt",
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6",
       "llm_summary": "Discussion initiating community-driven planning for Iceberg 2.0.0 release, proposing major topics for consideration including Spec v3, catalog consolidation and deprecation, REST Catalog enhancements, engine support decisions, data/table format updates, and data injection capabilities.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -57620,7 +57663,7 @@
       "linked_resources": [],
       "comment_count": 3,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s",
+      "initiative_id": "iceberg-init-iceberg-ml-x8j6pg436kbnj3cg9skp7cvspr6gskxv",
       "llm_summary": "Apache Iceberg project status report covering community membership, recent releases across Java/Python/Rust implementations, and major feature additions including Views support, encryption capabilities, and REST catalog enhancements. Project shows active development with 27 committers, 16 PMC members, and multiple recent releases across language implementations.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -57934,7 +57977,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9",
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh",
       "llm_summary": "Vote VETOED \u2014 1 veto(es) recorded",
       "llm_status": "abandoned",
       "llm_key_points": [
@@ -58037,7 +58080,7 @@
       ],
       "comment_count": 7,
       "participant_count": 6,
-      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw",
       "llm_summary": "The Iceberg Summit proposal has been updated with the PMC-selected committee and is ready for community review before submission to the ASF for trademark approval. The proposal document is available for feedback, with the understanding that associated websites cannot be launched until Apache Iceberg brand approval is granted.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -58442,7 +58485,7 @@
       ],
       "comment_count": 13,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-y5bvps8cmjv00kntbq0bwd2xrttjo6nt",
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6",
       "llm_summary": "Community has reached consensus to proceed with the first release of iceberg-rust version 0.2.0. The project has implemented basic features for reading tables and the team believes releasing now will help attract more users and developers while streamlining the release process.",
       "llm_status": "implementation",
       "llm_key_points": [
@@ -58501,7 +58544,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-d7x5oncmngtmw9l53w5hqmlrff9ykl9v",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Vote VETOED \u2014 1 veto(es) recorded",
       "llm_status": "abandoned",
       "llm_key_points": [
@@ -58875,7 +58918,7 @@
       "linked_resources": [],
       "comment_count": 8,
       "participant_count": 9,
-      "initiative_id": "iceberg-init-iceberg-ml-x2bjdl943y725k680kv6cx7tmj8bg4o3",
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw",
       "llm_summary": "The community is organizing an Iceberg conference/summit for the year and seeking volunteers for a selection committee to choose talks and guide the process. The PMC will select the final committee from volunteers, with a one-week window for people to express interest.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -59130,7 +59173,7 @@
       ],
       "comment_count": 13,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-y5bvps8cmjv00kntbq0bwd2xrttjo6nt",
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6",
       "llm_summary": "The team discusses planning for Apache Iceberg 1.4.3 patch release. After investigating an Avro CVE, they determined it has no impact on Iceberg, so there is no urgency. The release will proceed when additional fixes are ready, with a vote planned for the following week.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -59884,7 +59927,7 @@
       ],
       "comment_count": 4,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-y5bvps8cmjv00kntbq0bwd2xrttjo6nt",
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6",
       "llm_summary": "Discussion to plan a 1.4.1 patch release addressing a critical issue with split offsets in manifests that can corrupt metadata. The release will include fixes for manifest corruption and other identified bugs, with a GitHub milestone created to track additional fixes.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -60248,7 +60291,7 @@
       ],
       "comment_count": 19,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-zfoo7mzlygr2zxmcc4ft7vv9zbc99ttx",
+      "initiative_id": "iceberg-init-iceberg-ml-gntv74ycjsfnk05hf43f36hyqm29nwpw",
       "llm_summary": "Jean-Baptiste Onofr\u00e9 has prepared a formal proposal document for organizing the first Apache Iceberg Summit, a virtual event featuring developer talks on architecture and features alongside user talks on use cases and best practices. The document is open for community review and editing, with interest from contributors willing to speak and participate.",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -60309,7 +60352,7 @@
       "linked_resources": [],
       "comment_count": 8,
       "participant_count": 5,
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-hstl6z6qp55hxgdlljpc5xg8wc3kq800",
       "llm_summary": "Shall we consider deprecating our Spark 3.2 support? That Spark version is no longer being maintained by the Spark community and is not under active development in Iceberg. It was released in October, 2021 and passed the 18 month maintenance mark in Spark.",
       "llm_status": "discussion",
       "llm_key_points": [],
@@ -60651,7 +60694,7 @@
       ],
       "comment_count": 6,
       "participant_count": 6,
-      "initiative_id": "iceberg-init-iceberg-ml-yrsp7fmm6o8zh3624r335fdxczo2mg5s",
+      "initiative_id": "iceberg-init-iceberg-ml-5jfzckl0cc9z683kz9vfv41pmhrm1tdb",
       "llm_summary": "Discussion on changing the default table format version from v1 to v2 for new tables. The proposal aims to avoid v1 spec evolution workarounds and enable snapshot ID inheritance, which is critical for manifest rewriting performance. Delete files would only be produced when explicitly configured.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -60889,7 +60932,7 @@
       ],
       "comment_count": 8,
       "participant_count": 5,
-      "initiative_id": "iceberg-init-iceberg-ml-y5bvps8cmjv00kntbq0bwd2xrttjo6nt",
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6",
       "llm_summary": "Discussion initiated about releasing Apache Iceberg 1.3.1 as a patch release following a bug fix discovered by Xiangyang. The initiator is soliciting additional bug fixes to include and seeking a volunteer release manager.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -61462,7 +61505,7 @@
       ],
       "comment_count": 8,
       "participant_count": 8,
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-hstl6z6qp55hxgdlljpc5xg8wc3kq800",
       "llm_summary": "Discussion on deprecating Spark 2.4 support due to incompatibility with Hadoop 3.x migration. Spark 2.4.8 was the last release in May 2021 and the branch is no longer maintained, making continued support unnecessary.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -61641,7 +61684,7 @@
       ],
       "comment_count": 7,
       "participant_count": 4,
-      "initiative_id": "iceberg-init-iceberg-ml-y5bvps8cmjv00kntbq0bwd2xrttjo6nt",
+      "initiative_id": "iceberg-init-iceberg-ml-lm4sskbfojckzmo6l3fkko1wcoz5v8h6",
       "llm_summary": "Discussion initiated for a patch release 1.2.1 to address small issues found in the current 1.2.0 release. A milestone has been created to track related issues, and the community is invited to suggest additional issues for inclusion and volunteer as release manager.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -61671,7 +61714,7 @@
       "linked_resources": [],
       "comment_count": 8,
       "participant_count": 1,
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9",
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh",
       "llm_summary": "Discussion thread where multiple project contributors vote in favor of a proposal to allow users who have committed to the project to run CI workflows with approval required only on their first run, rather than requiring approval for every run. The proposal includes a commitment to actively monitor workflows for abuse per Apache infrastructure policies.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -63344,7 +63387,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-nw89lfz0rcqo01jbmldlhspxgmt5vrxr",
+      "initiative_id": "iceberg-init-iceberg-ml-qk86lyqylgfg52qn99hlz7h711mbl0on",
       "llm_summary": "Vote in progress: 0 binding +1, 8 non-binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -63572,7 +63615,7 @@
       ],
       "comment_count": 6,
       "participant_count": 6,
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-cwhqktpw0f89gg7hx6fol4dgfkb1t6ny",
       "llm_summary": "Discussion on standardizing Iceberg's Spark runtime artifact naming conventions across Spark 2.4, 3.0, 3.1, and 3.2. Currently, Spark 3.1+ use a consistent format (iceberg-spark-runtime-<version>_<scala>-<iceberg-version>.jar) while older versions use legacy names, causing confusion for new users. The proposal is to either maintain backward compatibility with legacy names or rename all artifacts to the consistent format.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -63783,7 +63826,7 @@
       ],
       "comment_count": 3,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-47222k6v9p6pzyr0hxsb1dg1qzywhvyg",
+      "initiative_id": "iceberg-init-iceberg-ml-m388qg6hj0z3xw9923j8qmw3xs28kzpv",
       "llm_summary": "Proposal to enable incremental reading of Iceberg V2 tables via Flink for quasi-real-time data warehouse use cases. The author has drafted a design document covering data stream types for incremental reads and changelog persistence mechanisms.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -64112,7 +64155,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-ybo8xst7h2p8vt6nctxf4nxfc0jbc6rq",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -64190,7 +64233,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-dc7bn8ptko9mjgc46sof313x091gq3sb",
+      "initiative_id": "iceberg-init-iceberg-ml-ybo8xst7h2p8vt6nctxf4nxfc0jbc6rq",
       "llm_summary": "Vote PASSED with 7 binding +1 votes and 1 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -64237,7 +64280,7 @@
       ],
       "comment_count": 10,
       "participant_count": 3,
-      "initiative_id": "iceberg-init-iceberg-ml-moc536sr3m46fsgq2jnn4oo32t85rjxm",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Discussion on Iceberg's Spark version support strategy, with preference for option 3: keeping all code in main repository but building one module at a time by default. This approach enables better testing of common module changes across Spark versions while avoiding CI failures from unrelated changes that would occur with separate repositories.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -64287,7 +64330,7 @@
       ],
       "comment_count": 19,
       "participant_count": 5,
-      "initiative_id": "iceberg-init-iceberg-ml-rx0tcnqkq0nzj1phwo64ng79pp51hzf9",
+      "initiative_id": "iceberg-init-iceberg-ml-c498svln0x18vvm42998b9nm9j6ck5yh",
       "llm_summary": "Discussion on whether Iceberg should support a dedicated UUID type. Ryan Blue argues for keeping UUID support due to cross-engine compatibility and compact representation benefits, while Kyle Bendickson agrees UUID is reasonable but draws the line there, excluding IP address types which are rarely supported natively.",
       "llm_status": "discussion",
       "llm_key_points": [
@@ -64407,7 +64450,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-36ozxq7zgt6h1h1grq5o3hzz88gto8hp",
+      "initiative_id": "iceberg-init-iceberg-ml-ybo8xst7h2p8vt6nctxf4nxfc0jbc6rq",
       "llm_summary": "Vote in progress: 2 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -64515,7 +64558,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-36ozxq7zgt6h1h1grq5o3hzz88gto8hp",
+      "initiative_id": "iceberg-init-iceberg-ml-ybo8xst7h2p8vt6nctxf4nxfc0jbc6rq",
       "llm_summary": "Vote PASSED with 3 binding +1 votes and 3 non-binding +1",
       "llm_status": "released",
       "llm_key_points": [
@@ -64624,7 +64667,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl",
       "llm_summary": "Vote in progress: 2 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -64661,7 +64704,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -64893,7 +64936,7 @@
           }
         ]
       },
-      "initiative_id": "iceberg-init-iceberg-ml-v0nttnsvr17yn2vjwzmlsy9nxcq4dm74",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Vote in progress: 2 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -65826,7 +65869,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -65862,7 +65905,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-4hgzgyp7qmpg3h25f4vfdtfjfjvs6l2v",
+      "initiative_id": "iceberg-init-iceberg-ml-ybo8xst7h2p8vt6nctxf4nxfc0jbc6rq",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -65898,7 +65941,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-ybo8xst7h2p8vt6nctxf4nxfc0jbc6rq",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -66029,7 +66072,7 @@
         "result": "open",
         "voters": []
       },
-      "initiative_id": "iceberg-init-iceberg-ml-g8vsw4wtnvmjtry9n9x8cpp95bkqhbq3",
+      "initiative_id": "iceberg-init-iceberg-ml-cmrjszm4fsq4vgtbsm3b8z9og9qvwgpl",
       "llm_summary": "Vote in progress: 0 binding +1",
       "llm_status": "proposal",
       "llm_key_points": [
@@ -66133,7 +66176,7 @@
       "linked_resources": [],
       "comment_count": 10,
       "participant_count": 2,
-      "initiative_id": "iceberg-init-iceberg-gh-i13959",
+      "initiative_id": "iceberg-init-iceberg-ml-pjt9kp2cczmn9b18p7x09k3por3kgg3w",
       "llm_summary": "Discussion about merging the spark-3 branch into the master branch to enable Spark SQL support in Iceberg. The conversation includes requests for progress updates and related discussions about dependency version management for different modules.",
       "llm_status": "discussion",
       "llm_key_points": [

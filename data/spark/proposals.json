@@ -1,7 +1,7 @@
 {
   "project_id": "spark",
-  "generated_at": "2026-12-16T16:33:07.787703+00:00",
-  "total": 754,
+  "generated_at": "2026-12-17T12:10:09.356724+00:00",
+  "total": 757,
   "proposals": [
     {
       "id": "spark-jira-SPARK-62609",
@@ -12,7 +12,7 @@
       "author": "Costas Zarifis",
       "state": "open",
       "created_at": "2026-12-03T00:35:31+00:00",
-      "updated_at": "2026-12-15T22:30:28+00:00",
+      "updated_at": "2026-12-17T06:22:11+00:00",
       "body": "h2. Q1. What are you trying to do? Articulate your objectives using absolutely no jargon.\r\n\r\nAdd a SQL data type, {{{}UUID{}}}, for 128-bit universally unique identifiers.\r\n\r\nToday users normally store UUIDs as strings. That permits malformed values and treats different spellings of the same value as different strings:\r\n\r\n{code}\r\n00112233-4455-6677-8899-aabbccddeeff\r\n00112233-4455-6677-8899-AABBCCDDEEFF\r\n00112233445566778899aabbccddeeff\r\n{code}\r\n\r\nWith this proposal:\r\n\r\n{code:sql}\r\nCREATE TABLE events (event_id UUID) USING parquet;\r\n\r\nSELECT * FROM events\r\nWHERE event_id = UUID '00112233-4455-6677-8899-aabbccddeeff';\r\n{code}\r\n\r\nThe three spellings become one value. Spark renders it as lowercase canonical text, compares and hashes it by value, and stores it using Parquet's standard 16-byte UUID type.\r\n\r\nThe proposal also adds:\r\n\r\n{code}\r\nuuidv4([seed]) -> UUID\r\nuuidv7() -> UUID\r\nuuid_extract_version(UUID) -> SMALLINT\r\nuuid_extract_timestamp(UUID) -> TIMESTAMP\r\n{code}\r\n\r\nExisting {{uuid([seed])}} continues to return STRING. UUID is gated by {{{}spark.sql.uuidType.enabled{}}}, default false during incubation.\r\nh2. Q2. What problem is this proposal NOT designed to solve?\r\n * Guaranteeing global uniqueness. Seeded generation is reproducible; unseeded collision resistance is not an absolute guarantee.\r\n * Inferring UUID semantics for existing STRING or BINARY columns. These columns contain no schema metadata proving their values are UUIDs, so Spark will not inspect or sample their contents and automatically change their type. Existing columns remain STRING or BINARY. Users can explicitly convert STRING values to UUID; BINARY-to-UUID conversion is outside the initial proposal.\r\n * Enforcing a UUID version or application meaning. The type preserves every 128-bit value; policies belong in constraints.\r\n * UUID arithmetic, UUID/BINARY casts, or globally monotonic distributed UUIDv7 generation.\r\n * Stateful-streaming checkpoint support. Stateless streaming follows batch behavi",
       "labels": [
         "SPIP",
@@ -22,6 +22,12 @@
       "comment_count": 1,
       "llm_summary": "Spark SQL proposes a native UUID data type that stores 128\u2011bit identifiers in canonical form, enabling efficient comparison, hashing, and Parquet storage. The proposal also introduces functions for generating UUIDv4 and UUIDv7 values and extracting version and timestamp components. It does not enforce uniqueness, type inference, or constraints on existing string or binary columns.",
       "llm_status": "discussion",
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
       "llm_key_points": [
         "Introduce native UUID data type for canonical storage and comparison",
         "Add uuidv4, uuidv7, and extraction functions",
@@ -31,14 +37,8 @@
         "data-types",
         "uuid"
       ],
-      "summary_generation": {
-        "method": "llm",
-        "provider": "groq",
-        "model": "openai/gpt-oss-20b",
-        "prompt_version": 1
-      },
-      "_content_hash": "4f2d3cc7d900",
       "llm_title": "Add UUID data type",
+      "_content_hash": "4f2d3cc7d900",
       "observed_history": [],
       "initiative_id": "spark-init-spark-jira-SPARK-62609"
     },
@@ -696,7 +696,7 @@
       "_content_hash": "c29e0a8ca306",
       "llm_title": "Constraints in DSv2",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-jira-SPARK-25994",
@@ -1393,7 +1393,7 @@
       ],
       "llm_title": "",
       "_content_hash": "c09cf2d9e12f",
-      "initiative_id": "spark-init-spark-jira-SPARK-57487"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-jira-SPARK-58455",
@@ -1468,7 +1468,7 @@
         "unified"
       ],
       "_content_hash": "b6589fc6ab0d",
-      "initiative_id": "spark-init-spark-jira-SPARK-58240"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-jira-SPARK-56599",
@@ -1504,7 +1504,7 @@
         "ingestion-errors"
       ],
       "_content_hash": "02a9e590106b",
-      "initiative_id": "spark-init-spark-jira-SPARK-56599"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-jira-SPARK-54783",
@@ -1785,7 +1785,7 @@
         "spark-dataframes"
       ],
       "_content_hash": "001ad555ca35",
-      "initiative_id": "spark-init-spark-jira-SPARK-58240"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-jira-SPARK-24918",
@@ -1872,7 +1872,7 @@
         "accelerator-aware-task"
       ],
       "_content_hash": "85e275672969",
-      "initiative_id": "spark-init-spark-jira-SPARK-58240"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-jira-SPARK-25501",
@@ -2034,7 +2034,7 @@
         "apache-spark"
       ],
       "_content_hash": "78b1e7ceaf5f",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-jira-SPARK-44167",
@@ -2173,7 +2173,7 @@
         "kubernetes-operator"
       ],
       "_content_hash": "8abb53a49d86",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-jira-SPARK-49834",
@@ -2201,7 +2201,7 @@
         "analyzer"
       ],
       "_content_hash": "017ad709fa51",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
     },
     {
       "id": "spark-jira-SPARK-34849",
@@ -2229,7 +2229,7 @@
         "pandas"
       ],
       "_content_hash": "29883ba4ffc6",
-      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
+      "initiative_id": "spark-init-spark-jira-SPARK-34849"
     },
     {
       "id": "spark-jira-SPARK-23521",
@@ -2399,7 +2399,154 @@
         "spark-sub-project"
       ],
       "_content_hash": "e46e418f4ebe",
-      "initiative_id": "spark-init-spark-jira-SPARK-58240"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
+    },
+    {
+      "id": "spark-ml-ygw4gb2382363ok4vtmlowfv1rnwswxc",
+      "source": "mailing_list",
+      "kind": "thread",
+      "title": "[DISCUSS] Deprecate `spark.sql.orc.impl` and its `hive` ORC impl in Spark 4.5, remove them in Spark 5.0",
+      "url": "https://lists.apache.org/thread/ygw4gb2382363ok4vtmlowfv1rnwswxc",
+      "author": "Cheng Pan <pa...@gmail.com>",
+      "state": "open",
+      "created_at": "2026-12-17T06:54:16+00:00",
+      "updated_at": "2026-12-17T06:54:16+00:00",
+      "body": "Hi all,\n\nI'd like to propose deprecating the SQL config `spark.sql.orc.impl`, and the `hive` ORC implementation that it selects, in Spark 4.5, and removing both in Spark 5.0.\n\nBackground\n\nSpark has 3 ways to read and write ORC:\n\n1. The `native` implementation, the default of `spark.sql.orc.impl` since Spark 2.4 (SPARK-23456). It calls orc-core directly.\n2. The `hive` implementation, a Spark file format built on the ORC classes of hive-exec. `spark.sql.orc.impl=hive` selects it for `USING orc` tables and for Hive ORC tables that `spark.sql.hive.convertMetastoreOrc` (default `true`) converts. The data source names `org.apache.spark.sql.hive.orc`, `org.apache.spark.sql.hive.orc.DefaultSource` and `org.apache.spark.sql.hive.orc.OrcFileFormat` always select it, whatever the config says.\n3. The Hive SerDe, used for Hive ORC tables when `spark.sql.hive.convertMetastoreOrc` is `false`.\n\nThis proposal covers only the second one. The Hive SerDe path stays as it is.\n\nSPARK-23456 planned to drop the Hive-based ORC code eventually. SPARK-44677 [1] proposed the removal in 2023, and the feedback was to deprecate it first.\n\nThe `hive` implementation has no feature that `native` lacks, and falls behind it:\n\n1. It silently returns wrong results when nested struct fields are reordered or dropped, ignores column default values, and always matches columns case-insensitively.\n2. It fails on top-level type widening. It can't write TIMESTAMP_NTZ (SPARK-61132), ANSI intervals or TIME, or columns with names such as `a,b` or `123` (SPARK-40076).\n3. It has no vectorized reader and no nested schema pruning. In `OrcReadBenchmark`, the vectorized `native` reader is 2.5-8x faster on primitive and string column scans.\n4. The documented reason to choose it, writing files for Hive 2.1.1 and older, hasn't held since Spark 3.0. The ORC classes of hive-exec 2.3 extend orc-core, so both implementations write the same file and writer versions (SPARK-32558).\n5. The CHAR/VARCHAR difference noted in SPARK-44",
+      "labels": [],
+      "linked_resources": [
+        {
+          "url": "https://github.com/apache/spark/pull/61571",
+          "kind": "github_pr"
+        }
+      ],
+      "llm_summary": "The proposal recommends deprecating the SQL config spark.sql.orc.impl and the hive-based ORC implementation in Spark 4.5, with removal in Spark 5.0. It explains that the hive implementation offers no feature advantages over the native ORC, suffers from bugs and performance drawbacks, and is no longer needed for Hive compatibility. The Hive SerDe path will remain unchanged.",
+      "llm_status": "discussion",
+      "comment_count": 0,
+      "participant_count": 1,
+      "llm_key_points": [
+        "Hive ORC implementation lacks feature advantages over native",
+        "It has bugs and performance issues compared to native",
+        "It is no longer required for Hive compatibility",
+        "Plan to deprecate in Spark 4.5 and remove in 5.0",
+        "Hive SerDe remains available"
+      ],
+      "llm_topics": [
+        "performance",
+        "deprecation"
+      ],
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
+      "_content_hash": "e8b570f3cb7c",
+      "llm_title": "Deprecate spark.sql.orc.impl and hive ORC impl",
+      "observed_history": [],
+      "initiative_id": "spark-init-spark-jira-SPARK-57703"
+    },
+    {
+      "id": "spark-ml-f25kjvskjfr8z2yjopv3wns7ktq9byvx",
+      "source": "mailing_list",
+      "kind": "thread",
+      "title": "[DISCUSS] SPIP: Materialized Views in DSv2 Catalogs",
+      "url": "https://lists.apache.org/thread/f25kjvskjfr8z2yjopv3wns7ktq9byvx",
+      "author": "huaxin gao <hu...@gmail.com>",
+      "state": "open",
+      "created_at": "2026-12-17T05:44:54+00:00",
+      "updated_at": "2026-12-17T06:24:12+00:00",
+      "body": "Hi all,\n\nI'd like to start a discussion on a SPIP that adds materialized views to\nDSv2 catalogs:\n\nSPIP: Materialized Views in DSv2 Catalogs\n<https://docs.google.com/document/d/1HI7q93_LaUV64bk9ZUtdY99NaiDZ6C8u2fMQmjOcq5w/edit?tab=t.0>\n\nToday, DSv2 catalogs have no support for materialized views. Spark accepts\nCREATE MATERIALIZED VIEW only inside a Declarative Pipeline, where the\nresult is stored as a plain table.\n\nThe proposal adds:\n\n1. A DSv2 API for materialized views: a view definition, a storage table\nthat holds the data, and a refresh record of the source table versions the\ndata was computed from.\n2. SQL commands outside pipelines: CREATE, REFRESH, DROP, ALTER, SHOW, and\nDESCRIBE MATERIALIZED VIEW.\n3. Correct reads by default: Spark reads the stored data only when no\nsource has changed since the last refresh, and otherwise runs the view\nquery. Users can allow stale reads per view.\n\nThe model matches the Iceberg materialized view spec (apache/iceberg#11041\n<https://github.com/apache/iceberg/pull/11041>), which is being voted on.\nIf the vote changes the spec, I'll update the API before calling a vote on\nthis SPIP.\n\nTwo follow-up SPIPs build on this one, and I will propose and work on both:\nhaving Declarative Pipelines create and refresh catalog materialized views,\nand query rewrite using materialized views. They are split out so each can\nbe reviewed on its own.\n\nThe doc is open for comments. I'd especially appreciate feedback on the\ncatalog API, the read behavior for stale views, and how this should fit\nwith Declarative Pipelines.\n\nThanks,\nHuaxin\n",
+      "labels": [],
+      "linked_resources": [
+        {
+          "url": "https://docs.google.com/document/d/1HI7q93_LaUV64bk9ZUtdY99NaiDZ6C8u2fMQmjOcq5w/edit?tab=t.0",
+          "kind": "google_doc",
+          "fetched": true,
+          "title": "\ufeffSPIP: Materialized Views in DSv2 Catalogs"
+        },
+        {
+          "url": "https://github.com/apache/iceberg/pull/11041",
+          "kind": "github_pr"
+        },
+        {
+          "url": "https://github.com/apache/iceberg/pull/9830",
+          "kind": "github_pr"
+        }
+      ],
+      "llm_summary": "The discussion proposes adding materialized view support to Spark DSv2 catalogs, including a catalog API, SQL commands, and default correct reads that avoid stale data. It aligns with the Iceberg materialized view spec and seeks feedback on API design and stale read handling. The Iceberg project has implemented most commands and aims for compatibility with Spark.",
+      "llm_status": "discussion",
+      "comment_count": 2,
+      "participant_count": 2,
+      "llm_key_points": [
+        "Catalog API for view definition, data, and refresh metadata",
+        "SQL commands for managing views outside pipelines",
+        "Default correct reads with optional stale read handling"
+      ],
+      "llm_topics": [
+        "materialized-views",
+        "catalog-api",
+        "sql-commands"
+      ],
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
+      "_content_hash": "903fbd9a8878",
+      "llm_title": "Materialized Views in DSv2 Catalogs",
+      "observed_history": [],
+      "initiative_id": "spark-init-spark-jira-SPARK-21190"
+    },
+    {
+      "id": "spark-ml-gcvg2m6fm0wqnxvl7bkr23m977650g2y",
+      "source": "mailing_list",
+      "kind": "thread",
+      "title": "[DISCUSS] SPIP: Query Rewrites Based on Table Constraints (Unique Keys and Foreign Keys)",
+      "url": "https://lists.apache.org/thread/gcvg2m6fm0wqnxvl7bkr23m977650g2y",
+      "author": "huaxin gao <hu...@gmail.com>",
+      "state": "open",
+      "created_at": "2026-12-17T05:46:44+00:00",
+      "updated_at": "2026-12-17T05:46:44+00:00",
+      "body": "Hi all,\n\nI'd like to start a discussion on two related SPIPs that let the Spark\noptimizer use primary key, unique, and foreign key constraints.\n\nSince SPARK-51207 <https://issues.apache.org/jira/browse/SPARK-51207>,\nSpark can declare constraints on DSv2 tables and enforces CHECK constraints\non writes. No optimizer rule reads primary key, unique, or foreign key\nconstraints yet; SPARK-59861\n<https://issues.apache.org/jira/browse/SPARK-59861>, still in review, is\nthe first change to do so. These two proposals build on that work.\n\n1. SPIP: Query Rewrites Based on Unique Keys from Table Constraints\n<https://docs.google.com/document/d/12F-JCKXhdYdAMHAcfDuF_8s8bfDSeK8yc32h-TLXW0g/edit?tab=t.0#heading=h.vrmz1oseg3br>\n   Uses primary keys and unique constraints for three rewrites: removing a\njoin of a table with itself on its key (common after view expansion),\naggregating before a join when the other side is unique on the join key,\nand skipping unneeded work on single-row lookups.\n\n2. SPIP: Foreign Key Constraints in the Spark Optimizer\n<https://docs.google.com/document/d/1600Gj6au5_nT7BOa_LbM48nKYRuTJkSiaNefnkHn52E/edit?tab=t.0#heading=h.8dporbnerwg2>\n   Uses foreign keys to skip a join whose only effect is to look up a row\nknown to exist (common in queries over views), and to recognize star\nschemas from constraints instead of guessing from statistics.\n\nBoth proposals use the same rule for when a constraint can be trusted: it\nis VALID, or UNVALIDATED with RELY, as described in the Constraint.rely()\nJavadoc. Users who want only validated constraints can set\nspark.sql.optimizer.constraints.requireValid. Each rewrite also has its own\nconf, so it can be turned off on its own.\n\nThe docs are open for comments. I'd appreciate feedback on the design,\nespecially the trust policy and which rewrites should be on by default.\n\nThanks,\nHuaxin\n",
+      "labels": [],
+      "linked_resources": [
+        {
+          "url": "https://docs.google.com/document/d/12F-JCKXhdYdAMHAcfDuF_8s8bfDSeK8yc32h-TLXW0g/edit?tab=t.0#heading=h.vrmz1oseg3br",
+          "kind": "google_doc",
+          "fetched": true,
+          "title": "\ufeffSPIP: Query Rewrites Based on Unique Keys from Table Constraints"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1600Gj6au5_nT7BOa_LbM48nKYRuTJkSiaNefnkHn52E/edit?tab=t.0#heading=h.8dporbnerwg2",
+          "kind": "google_doc",
+          "fetched": true,
+          "title": "\ufeffSPIP: Foreign Key Constraints in the Spark Optimizer"
+        }
+      ],
+      "llm_summary": "Two SPIPs propose optimizer rewrites that leverage primary key, unique, and foreign key constraints to eliminate unnecessary joins, push aggregates before joins, and skip work on single-row lookups. They build on existing constraint support (SPARK-51207) and the optimizer rule that reads constraints (SPARK-59861), offering configurable trust policies and per-rewrite toggles.",
+      "llm_status": "discussion",
+      "comment_count": 0,
+      "participant_count": 1,
+      "llm_key_points": [
+        "Use primary key/unique constraints for join elimination and aggregate pushdown",
+        "Use foreign key constraints to skip joins and recognize star schemas",
+        "Configurable trust policy allows validated or rely constraints"
+      ],
+      "llm_topics": [
+        "constraint-based-rewrites",
+        "performance"
+      ],
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
+      "_content_hash": "b188a4b6c492",
+      "llm_title": "SPIP: Query Rewrites Using Table Constraints",
+      "observed_history": [],
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-dg0p53w8fsydlbd01c5wp9rcbt76bxhm",
@@ -2410,7 +2557,7 @@
       "author": "Holden Karau <ho...@gmail.com>",
       "state": "open",
       "created_at": "2026-12-10T20:01:05+00:00",
-      "updated_at": "2026-12-16T02:05:52+00:00",
+      "updated_at": "2026-12-16T23:42:42+00:00",
       "body": "Hi Y'all,\n\nIt seems like discussion on the \"what\" part of AI functions for Spark has\nlargely settled. While we'll continue discussions on implementation details\nin the new year, I think we're past the initial design sketch phase\nsufficient for an SPIP.\n\nAs such I would like to call a vote on the feature.\n\nThe discussion has been mostly in the document it's self (\nhttps://docs.google.com/document/d/16WwnJjON3mT0ls1aF20nlHMS72-wU1LQfR9BTH5x_vM/edit?usp=sharing\n) but also these threads on the mailing list.\n\nDocument is:\nhttps://docs.google.com/document/d/16WwnJjON3mT0ls1aF20nlHMS72-wU1LQfR9BTH5x_vM/edit?usp=sharing\nJIRA is: https://issues.apache.org/jira/browse/SPARK-61672\nMailing list threads are:\nhttps://lists.apache.org/thread.html/s2xxn1x50gvf7n2mo6615q6txhfkg7ns\nhttps://lists.apache.org/thread/y3nrtt4zcjcsqzgov5s7f833032zt6qh\n\nThe vote will be open for at least 72 hours (I'll probably hold it open a\nbit longer because it's December and I'm going to try and do a motorcycle\nride this weekend)\n\n[ ] +1: Accept the proposal as an official SPIP\n[ ] +0\n[ ] -1: I don't think this is a good idea because ...\n\nCheers,\n\nHolden :)\n\n-- \nTwitter: https://twitter.com/holdenkarau\nFight Health Insurance: https://www.fighthealthinsurance.com/\n<https://www.fighthealthinsurance.com/?q=hk_email>\nBooks (Learning Spark, High Performance Spark, etc.):\nhttps://amzn.to/2MaRAG9  <https://amzn.to/2MaRAG9>\nYouTube Live Streams: https://www.youtube.com/user/holdenkarau\nPronouns: she/her\n",
       "labels": [],
       "linked_resources": [
@@ -2423,7 +2570,7 @@
       ],
       "llm_summary": "Vote VETOED \u2014 1 veto(es) recorded",
       "llm_status": "abandoned",
-      "comment_count": 17,
+      "comment_count": 19,
       "participant_count": 13,
       "vote_data": {
         "binding_plus1": 0,
@@ -2488,7 +2635,7 @@
         "method": "local",
         "prompt_version": 1
       },
-      "_content_hash": "b991c0bead3b",
+      "_content_hash": "f4132c1a48b4",
       "observed_history": [
         {
           "field": "vote_result",
@@ -2498,6 +2645,57 @@
           "source_updated_at": "2026-12-14T21:07:12+00:00"
         }
       ],
+      "initiative_id": "spark-init-spark-jira-SPARK-21190"
+    },
+    {
+      "id": "spark-ml-ct04nwryqro7g9b79yrlqr4yfpbqrl5s",
+      "source": "mailing_list",
+      "kind": "thread",
+      "title": "[DISCUSS] AI functions signature and error handling semantics",
+      "url": "https://lists.apache.org/thread/ct04nwryqro7g9b79yrlqr4yfpbqrl5s",
+      "author": "Prashant Singh <pr...@gmail.com>",
+      "state": "open",
+      "created_at": "2026-12-15T17:59:06+00:00",
+      "updated_at": "2026-12-16T23:11:59+00:00",
+      "body": "Hey All,\n\nThank you all for the solid feedback on the SPIP, as a course of that I\ncame up with signatures and error handling and would like to get some\nfeedback on this (please check here\n<https://docs.google.com/document/d/16WwnJjON3mT0ls1aF20nlHMS72-wU1LQfR9BTH5x_vM/edit?tab=t.eoekdqj6sayv>\n).\nI also did a thorough analysis of functions across other engines (please\ncheck here\n<https://docs.google.com/document/d/16WwnJjON3mT0ls1aF20nlHMS72-wU1LQfR9BTH5x_vM/edit?tab=t.rb6er3a0tdf9#heading=h.t1ypomkzasxp>),\nplease take a look into that as well if you are interested.\n\nI added a section in the original tab stating the execution semantics are\nexperimental and subject to change and deferred creds discussion for phase\n0 signatures in these sections. for clarity\n\nI would also like to propose a sync to go through this in a dedicated call,\nand other questions related to SPIP, i understand that considering the\nholiday season that would be a bit tricky.  please let me know what time\nworks for you all, couple of options to throw :\n- early next week 21st Dec 2026\n- next year first week 5th Jan 2027\n- next year second week jan : 11 Jan 2027\n\nBest,\nPrashant Singh\n",
+      "labels": [],
+      "linked_resources": [
+        {
+          "url": "https://docs.google.com/document/d/16WwnJjON3mT0ls1aF20nlHMS72-wU1LQfR9BTH5x_vM/edit?tab=t.eoekdqj6sayv",
+          "kind": "google_doc",
+          "fetched": true,
+          "title": "\ufeffAI Functions & Highly Variable UDFS: SPIP"
+        },
+        {
+          "url": "https://docs.google.com/document/d/16WwnJjON3mT0ls1aF20nlHMS72-wU1LQfR9BTH5x_vM/edit?tab=t.rb6er3a0tdf9#heading=h.t1ypomkzasxp",
+          "kind": "google_doc",
+          "fetched": true,
+          "title": "\ufeffAI Functions & Highly Variable UDFS: SPIP"
+        }
+      ],
+      "llm_summary": "The thread discusses proposed signatures and error handling semantics for AI functions in Spark, referencing a detailed Google doc and analysis of other engines. The author invites feedback and suggests a dedicated call to review the experimental execution semantics. Participants note availability and scheduling options.",
+      "llm_status": "discussion",
+      "comment_count": 1,
+      "participant_count": 2,
+      "llm_key_points": [
+        "Proposed signatures and error handling for AI functions",
+        "Experimental execution semantics subject to change",
+        "Scheduling a dedicated call for review"
+      ],
+      "llm_topics": [
+        "ai-functions",
+        "error-handling",
+        "experimental"
+      ],
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
+      "_content_hash": "ff2d26541af1",
+      "llm_title": "AI functions signature and error handling",
+      "observed_history": [],
       "initiative_id": "spark-init-spark-jira-SPARK-21190"
     },
     {
@@ -2581,20 +2779,12 @@
           "kind": "github_pr"
         }
       ],
-      "llm_summary": "The discussion proposes adding an Expression.rowOrderIndependent flag to distinguish expressions whose output depends only on the current row from those that depend on row order or partition context. This would enable Catalyst to push down filters, dynamic partition pruning, and other optimizations for such expressions while preserving safety guarantees for deterministic expressions. The proposal also considers separating per-query determinism and external action into a public volatility enum to simplify the API and prevent invalid states.",
+      "llm_summary": "The discussion proposes adding an Expression.rowOrderIndependent flag to Catalyst",
       "llm_status": "discussion",
       "comment_count": 1,
       "participant_count": 1,
-      "llm_key_points": [
-        "Introduce Expression.rowOrderIndependent to allow safe pushdowns for row-order-independent expressions",
-        "Differentiate per-query determinism and external action from row-order dependence",
-        "Use a public volatility enum to expose higher-level optimization controls and avoid invalid API states"
-      ],
-      "llm_topics": [
-        "catalyst-optimizations",
-        "nondeterministic-expressions",
-        "performance"
-      ],
+      "llm_key_points": [],
+      "llm_topics": [],
       "summary_generation": {
         "method": "llm",
         "provider": "groq",
@@ -2602,58 +2792,8 @@
         "prompt_version": 1
       },
       "_content_hash": "0aa13a418b96",
-      "llm_title": "Row-order-independent nondeterministic expressions in Catalyst",
       "observed_history": [],
       "initiative_id": "spark-init-spark-jira-SPARK-42256"
-    },
-    {
-      "id": "spark-ml-ct04nwryqro7g9b79yrlqr4yfpbqrl5s",
-      "source": "mailing_list",
-      "kind": "thread",
-      "title": "[DISCUSS] AI functions signature and error handling semantics",
-      "url": "https://lists.apache.org/thread/ct04nwryqro7g9b79yrlqr4yfpbqrl5s",
-      "author": "Prashant Singh <pr...@gmail.com>",
-      "state": "open",
-      "created_at": "2026-12-15T17:59:06+00:00",
-      "updated_at": "2026-12-15T17:59:06+00:00",
-      "body": "Hey All,\n\nThank you all for the solid feedback on the SPIP, as a course of that I\ncame up with signatures and error handling and would like to get some\nfeedback on this (please check here\n<https://docs.google.com/document/d/16WwnJjON3mT0ls1aF20nlHMS72-wU1LQfR9BTH5x_vM/edit?tab=t.eoekdqj6sayv>\n).\nI also did a thorough analysis of functions across other engines (please\ncheck here\n<https://docs.google.com/document/d/16WwnJjON3mT0ls1aF20nlHMS72-wU1LQfR9BTH5x_vM/edit?tab=t.rb6er3a0tdf9#heading=h.t1ypomkzasxp>),\nplease take a look into that as well if you are interested.\n\nI added a section in the original tab stating the execution semantics are\nexperimental and subject to change and deferred creds discussion for phase\n0 signatures in these sections. for clarity\n\nI would also like to propose a sync to go through this in a dedicated call,\nand other questions related to SPIP, i understand that considering the\nholiday season that would be a bit tricky.  please let me know what time\nworks for you all, couple of options to throw :\n- early next week 21st Dec 2026\n- next year first week 5th Jan 2027\n- next year second week jan : 11 Jan 2027\n\nBest,\nPrashant Singh\n",
-      "labels": [],
-      "linked_resources": [
-        {
-          "url": "https://docs.google.com/document/d/16WwnJjON3mT0ls1aF20nlHMS72-wU1LQfR9BTH5x_vM/edit?tab=t.eoekdqj6sayv",
-          "kind": "google_doc",
-          "fetched": true,
-          "title": "\ufeffAI Functions & Highly Variable UDFS: SPIP"
-        },
-        {
-          "url": "https://docs.google.com/document/d/16WwnJjON3mT0ls1aF20nlHMS72-wU1LQfR9BTH5x_vM/edit?tab=t.rb6er3a0tdf9#heading=h.t1ypomkzasxp",
-          "kind": "google_doc",
-          "fetched": true,
-          "title": "\ufeffAI Functions & Highly Variable UDFS: SPIP"
-        }
-      ],
-      "llm_summary": "The thread proposes new signatures and error handling semantics for AI functions in Spark, building on the SPIP initiative. The author invites community feedback and suggests a dedicated call to discuss the experimental execution semantics and related questions. The discussion focuses on improving inference-time AI workloads within Spark.",
-      "llm_status": "discussion",
-      "comment_count": 0,
-      "participant_count": 1,
-      "llm_key_points": [
-        "Proposes new signatures and error handling for AI functions in Spark",
-        "Seeks community feedback and a dedicated call to discuss experimental semantics"
-      ],
-      "llm_topics": [
-        "ai-inference",
-        "error-handling"
-      ],
-      "summary_generation": {
-        "method": "llm",
-        "provider": "groq",
-        "model": "openai/gpt-oss-20b",
-        "prompt_version": 1
-      },
-      "_content_hash": "f70fb4e4c6e1",
-      "llm_title": "AI functions signature and error handling",
-      "observed_history": [],
-      "initiative_id": "spark-init-spark-jira-SPARK-21190"
     },
     {
       "id": "spark-ml-fofps5xwobvjcy9jhyzd6dfpohghmrkv",
@@ -3076,18 +3216,18 @@
           "kind": "github_issue"
         }
       ],
-      "llm_summary": "The proposal suggests using Iceberg\u2019s V4 constraints\u2014functional and order dependencies\u2014to inform Spark\u2019s query planner and avoid unnecessary shuffles by trusting user\u2011defined constraints. It builds on existing constraint support (PRIMARY KEY, UNIQUE, CHECK) and introduces opt\u2011in configuration to reduce data processing costs. The goal is to let Spark\u2019s EnsureRequirements and ValidateRequirements skip shuffles when constraints guarantee required distribution or ordering.",
+      "llm_summary": "The discussion proposes leveraging Iceberg V4 constraints\u2014functional and order dependencies\u2014to inform Spark\u2019s query planner and avoid unnecessary shuffles. By allowing users to declare these constraints and opt\u2011in to trust them, Spark\u2019s EnsureRequirements can skip shuffles that would otherwise be added to satisfy partitioning or ordering requirements. The proposal builds on existing constraint support and focuses on reducing data processing costs without validating the constraints.",
       "llm_status": "discussion",
       "comment_count": 0,
       "participant_count": 1,
       "llm_key_points": [
-        "Leverage Iceberg V4 constraints to inform Spark\u2019s planner",
-        "Avoid unnecessary shuffles by trusting user\u2011defined constraints",
-        "Extends existing constraint support (PRIMARY KEY, UNIQUE, CHECK)"
+        "Use Iceberg V4 constraints to inform Spark\u2019s planner and avoid shuffles",
+        "Allow users to opt\u2011in to trust constraints without validation"
       ],
       "llm_topics": [
         "dependency-constraints",
-        "performance"
+        "performance",
+        "query-planning"
       ],
       "summary_generation": {
         "method": "llm",
@@ -3098,7 +3238,7 @@
       "_content_hash": "4c18cc70adff",
       "llm_title": "Dependency-Constraints Aware Query Planning",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-ml-9wworjnn2zcs15m83dlfphq0bb8jkqt5"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-vdkxx3xfgy8fyn04ny2c0pozkf5440ot",
@@ -3557,19 +3697,19 @@
           "title": "\ufeffSpark Reading From Spark Connect (for FGAC)"
         }
       ],
-      "llm_summary": "The discussion proposes using Spark Connect as a bridge between untrusted and trusted Spark clusters to enforce fine\u2011grained access controls (FGAC) and read restrictions. It suggests adding support for parallel reads to avoid bottlenecks and to keep data secure without materializing files. The proposal is tracked under JIRA SPARK-60738 and is currently in the discussion phase.",
+      "llm_summary": "The discussion proposes using Spark Connect as a bridge between untrusted and trusted Spark clusters to enforce fine\u2011grained access controls (FGAC) and read restrictions. It suggests adding small extensions to Spark Connect to support parallel reads and prevent secure drivers from becoming bottlenecks, while also limiting the operations the trusted engine accepts to safe ones.",
       "llm_status": "discussion",
       "comment_count": 0,
       "participant_count": 1,
       "llm_key_points": [
-        "Use Spark Connect to separate untrusted compute from trusted read enforcement",
-        "Add parallel read support to avoid driver bottlenecks",
-        "Enable row/column masking and secure compute for FGAC"
+        "Use Spark Connect to separate trusted/untrusted code for read restrictions",
+        "Add support for parallel reads to avoid bottlenecks",
+        "Limit trusted engine operations to safe, verified actions"
       ],
       "llm_topics": [
         "fine-grained-access",
         "spark-connect",
-        "performance"
+        "security"
       ],
       "summary_generation": {
         "method": "llm",
@@ -3578,7 +3718,7 @@
         "prompt_version": 1
       },
       "_content_hash": "ec7bdb05487f",
-      "llm_title": "Spark Connect for Fine-Grained Access Control",
+      "llm_title": "Spark Connect for Spark FGAC",
       "observed_history": [],
       "initiative_id": "spark-init-spark-jira-SPARK-57703"
     },
@@ -3647,14 +3787,14 @@
           "title": "\ufeffSpark Reading From Spark Connect (for FGAC)"
         }
       ],
-      "llm_summary": "The discussion proposes using Spark Connect as a bridge between untrusted and trusted Spark clusters to enforce fine\u2011grained read restrictions and separate user code from secure data access. It outlines adding support for parallel reads and limiting the trusted engine to safe operations, with an alternative of materializing results to storage if the Connect improvements are not accepted.",
+      "llm_summary": "The discussion proposes using Spark Connect as a bridge between untrusted compute and a trusted Spark cluster to enforce fine\u2011grained read restrictions, separating user code from secure data access. It explores adding support for parallel reads and avoiding driver bottlenecks, with a fallback to writing intermediate results to storage if the Connect improvements are not accepted. The goal is to provide a security boundary for read restrictions while allowing partial workload acceleration and multi\u2011source data bridging.",
       "llm_status": "discussion",
       "comment_count": 3,
       "participant_count": 2,
       "llm_key_points": [
-        "Use Spark Connect as a security boundary between untrusted and trusted clusters",
-        "Add parallel read support to avoid driver bottlenecks",
-        "Limit trusted engine to safe operations beyond just SQL"
+        "Use Spark Connect as a bridge between untrusted and trusted clusters for read restrictions",
+        "Need support for parallel reads to avoid driver bottleneck",
+        "Fallback to writing intermediate results to storage if Connect improvements are not accepted"
       ],
       "llm_topics": [
         "fine-grained-access",
@@ -3896,18 +4036,20 @@
           "title": "\ufeffAI Functions & Highly Variable UDFS: SPIP"
         }
       ],
-      "llm_summary": "The discussion focuses on developing a native AI inference framework within Apache Spark, outlining API signatures, backend extensibility, concurrency controls, and execution semantics. It aims to simplify AI function usage, improve performance, and handle high variability and failure rates inherent to RPC-based workloads. The proposal is currently in the discussion phase, targeting Spark 4.x or 5.x.",
+      "llm_summary": "The discussion focuses on adding native AI inference support to Apache Spark, outlining plans to finalize API signatures, build OpenAI-compatible backends, implement concurrency controls, and define execution semantics that handle retries and avoid double billing. The team is working on a proof\u2011of\u2011concept and seeks community feedback on the design and implementation details.",
       "llm_status": "discussion",
       "comment_count": 0,
       "participant_count": 1,
       "llm_key_points": [
-        "Defining API signatures for AI inference UDFs",
-        "Implementing OpenAI-compatible backend with pluggable architecture",
-        "Adding concurrency controls and retry logic for rate limiting and failures"
+        "Finalize API signatures and typed output",
+        "Build pluggable OpenAI-compatible backends",
+        "Implement bounded concurrency and retry logic",
+        "Emit results as they complete and avoid double billing"
       ],
       "llm_topics": [
         "ai-functions",
-        "performance"
+        "performance",
+        "concurrency"
       ],
       "summary_generation": {
         "method": "llm",
@@ -3983,19 +4125,18 @@
           "title": "\ufeffSPIP: Catalog-backed Code-Literal Functions (SQL and Python) with Catalog SPI and CRUD"
         }
       ],
-      "llm_summary": "The discussion revisits the SPIP proposal for catalog-backed SQL functions, aligning it with the Iceberg UDF spec and limiting it to SQL bodies. It proposes using the existing FunctionCatalog for loading functions and adding create, replace, and drop operations, while Python support will be addressed in a separate SPIP. The authors plan to vote on the proposal after reviewing the updated documentation.",
+      "llm_summary": "The proposal revives SPIP to enable SQL functions stored in an external catalog using Catalog SPI, aligning with the Iceberg UDF spec. It focuses on SQL-only functions for now, deferring Python support to a separate SPIP due to runtime and security concerns. Functions can be created, replaced, and dropped through standard DDL, with metadata supporting multiple signatures per function name.",
       "llm_status": "discussion",
       "comment_count": 0,
       "participant_count": 1,
       "llm_key_points": [
-        "Aligns SQL function storage with Iceberg UDF spec",
-        "Uses existing FunctionCatalog for loadFunction and adds CRUD operations",
-        "Python support deferred to separate proposal due to runtime and security concerns"
+        "Revives SPIP to allow catalog-backed SQL functions via Catalog SPI",
+        "SQL-only for now; Python functions will be handled separately",
+        "Functions support create, replace, drop via DDL and map to Iceberg UDF spec"
       ],
       "llm_topics": [
         "function-catalog",
-        "sql-udf",
-        "catalog-spi"
+        "sql-functions"
       ],
       "summary_generation": {
         "method": "llm",
@@ -4004,7 +4145,7 @@
         "prompt_version": 1
       },
       "_content_hash": "2c187046ba9c",
-      "llm_title": "Catalog-backed SQL Functions with Catalog SPI and CRUD",
+      "llm_title": "Catalog-backed SQL Functions via SPI",
       "observed_history": [],
       "initiative_id": "spark-init-spark-jira-SPARK-21190"
     },
@@ -4054,7 +4195,7 @@
       ],
       "llm_summary": "The discussion proposes setting up the first Spark community sync on Nov 30, 2026, with a suggested agenda covering recent changes, SPIPs, release status, and an open floor. Participants support the idea and suggest adjusting the time for Asia participants or rotating times in future meetings. The plan includes sharing a Google Doc agenda and posting a summary after the sync.",
       "llm_status": "discussion",
-      "comment_count": 278527,
+      "comment_count": 557055,
       "participant_count": 10,
       "llm_key_points": [
         "Scheduling first community sync on Nov 30, 2026",
@@ -4096,18 +4237,17 @@
           "title": "\ufeffParallel Reads For Spark Connect"
         }
       ],
-      "llm_summary": "The discussion proposes using Arrow Database Connectivity (ADBC) to enable per-partition parallel reads in Spark Connect, eliminating the driver bottleneck that currently occurs during data collection. By standardizing this approach in the protocol, performance can be improved for both single-machine and multi-reader scenarios without affecting backward compatibility or adding new security barriers.",
+      "llm_summary": "The proposal introduces ADBC-based per-partition reads to eliminate the driver bottleneck in Spark Connect, enabling parallel data retrieval and improving performance for multi-reader scenarios. It standardizes this capability in the protocol while explicitly excluding streaming, small workloads, and other unrelated features.",
       "llm_status": "discussion",
       "comment_count": 0,
       "participant_count": 1,
       "llm_key_points": [
-        "Use ADBC to enable per-partition reads",
-        "Avoid driver bottleneck for parallel reads",
-        "Not intended for streaming or read restrictions"
+        "Enable per-partition reads via ADBC to avoid driver bottleneck",
+        "Standardize parallel reading in Spark Connect protocol for better performance"
       ],
       "llm_topics": [
         "parallel-read",
-        "performance"
+        "adbc"
       ],
       "summary_generation": {
         "method": "llm",
@@ -4116,7 +4256,7 @@
         "prompt_version": 1
       },
       "_content_hash": "a208722bd158",
-      "llm_title": "Spark Connect Parallel Read Improvements",
+      "llm_title": "Spark Connect Parallel Read via ADBC",
       "observed_history": [],
       "initiative_id": "spark-init-spark-ml-xfnzkg5fbz5jwvdp7jn355wxd8fr9qwt"
     },
@@ -4417,7 +4557,7 @@
       "llm_title": "",
       "_content_hash": "83d22dc1d69a",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-sj3kydnv9s4cf1mc9467k4wtl9p13cjg",
@@ -5516,7 +5656,7 @@
       "llm_title": "",
       "_content_hash": "70587f8f0ae0",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-jira-SPARK-58240"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-7w1ntvlwp85v0c6c955z5vlxflvpzl86",
@@ -5838,7 +5978,7 @@
       "llm_title": "",
       "_content_hash": "027ea0dadf99",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-vp8oyflk401dfvlrwl87w8nbr8v7ysvn",
@@ -6002,7 +6142,7 @@
       "llm_title": "",
       "_content_hash": "4ab5eb9bb687",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-j5sm6do6pvgohohot6bb4rvbvlkzvf4c",
@@ -6035,7 +6175,7 @@
       "llm_title": "",
       "_content_hash": "1ca658189193",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-rv8l97x6398rc8rljrpolrvnk7cv29mf",
@@ -6068,7 +6208,7 @@
       "llm_title": "",
       "_content_hash": "60de73621d6b",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-om9p5coq4z6z9rlmtthflo71ddlr2bg7",
@@ -7260,7 +7400,7 @@
       "llm_title": "",
       "_content_hash": "2ce073277481",
       "observed_history": [],
-      "initiative_id": "spark-init-spark-ml-r3jyf1on98lgnxw6pdhjj0qrh09mnxvz"
+      "initiative_id": "spark-init-spark-jira-SPARK-21190"
     },
     {
       "id": "spark-ml-gg4tjscpoqbp110t96rz4svhykwr3spb",
@@ -8346,7 +8486,7 @@
       ],
       "_content_hash": "45c295998dc1",
       "llm_title": "",
-      "initiative_id": "spark-init-spark-jira-SPARK-57487"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-72dhvf0qmw4l8gzgogfth7v0cn5gcb6d",
@@ -8450,7 +8590,7 @@
       ],
       "llm_title": "",
       "_content_hash": "743c6531b219",
-      "initiative_id": "spark-init-spark-jira-SPARK-57703"
+      "initiative_id": "spark-init-spark-ml-wlgwcn119msxgoq9r19chhrzo6whkr86"
     },
     {
       "id": "spark-ml-wp82v45rc51ztx191fzmoh1vb4tttzc8",
@@ -8478,7 +8618,7 @@
       ],
       "llm_title": "",
       "_content_hash": "7fdb1a55fcf3",
-      "initiative_id": "spark-init-spark-jira-SPARK-57703"
+      "initiative_id": "spark-init-spark-ml-wlgwcn119msxgoq9r19chhrzo6whkr86"
     },
     {
       "id": "spark-ml-02525gm3m2wkc23kvp96l4ztvnpgo9ys",
@@ -8841,7 +8981,7 @@
         "dongjoon-hyun"
       ],
       "_content_hash": "56e5487627dc",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-57703"
     },
     {
       "id": "spark-ml-0vdnpt0j9c4ptlhvl117b3w5moqxw8bc",
@@ -8877,7 +9017,7 @@
         "peter-toth"
       ],
       "_content_hash": "37899491df81",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-k8p8gtqcvmnwbl2vp0xshnfc91jo2l9s"
     },
     {
       "id": "spark-ml-4qozg1rdvv2vvltp858sygj31jrpskx5",
@@ -8914,7 +9054,7 @@
       ],
       "llm_title": "",
       "_content_hash": "0f69235d488e",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-rwhj82w65y3rj7bypmbtynwl5pgwrbjw",
@@ -9339,7 +9479,7 @@
         "peter-toth"
       ],
       "_content_hash": "2943026d2e40",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-k8p8gtqcvmnwbl2vp0xshnfc91jo2l9s"
     },
     {
       "id": "spark-ml-sgq3c866w29mgw1ox1vbzmocm16fqskt",
@@ -9409,7 +9549,7 @@
         "update"
       ],
       "_content_hash": "ce1ba8ddf27c",
-      "initiative_id": "spark-init-spark-jira-SPARK-56599"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-qll2rg9q7y97q1yjtgcybwoodsh2g7to",
@@ -9541,7 +9681,7 @@
         "data-connector"
       ],
       "_content_hash": "23e5573d775b",
-      "initiative_id": "spark-init-spark-jira-SPARK-56599",
+      "initiative_id": "spark-init-spark-jira-SPARK-51207",
       "summary_generation": {
         "method": "llm",
         "provider": "groq",
@@ -9788,7 +9928,7 @@
         "kubernetes-operator"
       ],
       "_content_hash": "321a70dec377",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-54kpt80xz2bt2wh1zwss8ckp2tmq7pno",
@@ -9967,7 +10107,7 @@
         "announce"
       ],
       "_content_hash": "6d1e0cb11e41",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-5y9k1mhzvl8sty42s3lwk3mof1kclpjg",
@@ -10443,7 +10583,7 @@
         "management-committee"
       ],
       "_content_hash": "c84b72dcd5f6",
-      "initiative_id": "spark-init-spark-ml-w4by4kj1nzdyxdmx7q2m1h75r8zp2v2v"
+      "initiative_id": "spark-init-spark-ml-vtkh3dkjf01q6fm4p4sh5b86oqtp7mxw"
     },
     {
       "id": "spark-ml-2cotc3tk7z3otdxqbp8bv6or7z1lgf4x",
@@ -10538,7 +10678,7 @@
         "announce"
       ],
       "_content_hash": "90e3583d3164",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-40s5tn9228h8o3p8vdvt49l6dcbxlmoc",
@@ -11016,7 +11156,7 @@
         "peter-toth"
       ],
       "_content_hash": "b38e7b779ac6",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-k8p8gtqcvmnwbl2vp0xshnfc91jo2l9s"
     },
     {
       "id": "spark-ml-xvv4qt9dpnb1kszxdqlxyv9b46749ypo",
@@ -11133,7 +11273,7 @@
         "datafusion-comet"
       ],
       "_content_hash": "5f4dae60fa77",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-xq88d310v6nzwtppqsk69x9r9r2qgtmh",
@@ -11302,7 +11442,7 @@
         "spark-community"
       ],
       "_content_hash": "a33aeaa3db50",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-4gk7hqfwsz1s05hj47zyg8dqnqhcsmmr",
@@ -11344,7 +11484,7 @@
         "spip"
       ],
       "_content_hash": "10946fbe99e5",
-      "initiative_id": "spark-init-spark-jira-SPARK-57487"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-31rx0xmwbhloljsowc9ksl6kk5vbb3r4",
@@ -11469,7 +11609,7 @@
         "ranking-join"
       ],
       "_content_hash": "5519545493ff",
-      "initiative_id": "spark-init-spark-jira-SPARK-57487"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-4c43vymcx0g7o22dwtm0ow7kvjdroxnp",
@@ -11498,7 +11638,7 @@
         "spark-community"
       ],
       "_content_hash": "6895e1ddb24b",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-v9qmqs2n15g5dp1gzv9jpc3qh6bg3w7c",
@@ -12257,7 +12397,7 @@
         "spark"
       ],
       "_content_hash": "34e97449307d",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-czlg2bbh3hc22810qdcptg04hzrtv424",
@@ -12620,7 +12760,7 @@
         "dongjoon-hyun"
       ],
       "_content_hash": "c3cf5385686c",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-8x7w4k9yqs385fqqctvdnrtrfhkcr766",
@@ -12737,7 +12877,7 @@
         "apache"
       ],
       "_content_hash": "89d4d89686b1",
-      "initiative_id": "spark-init-spark-ml-k6k50ck0b7djlmnt8t45720jx2qov678"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-wh7jh98xjw9bk8jzw2gr8rk0zn3o5jm9",
@@ -13287,7 +13427,7 @@
         "vote-passes"
       ],
       "_content_hash": "fd32bebf9a67",
-      "initiative_id": "spark-init-spark-jira-SPARK-57487"
+      "initiative_id": "spark-init-spark-ml-3h7nddnom2s6c0lqxptobjso1kyr0ynt"
     },
     {
       "id": "spark-ml-3h7nddnom2s6c0lqxptobjso1kyr0ynt",
@@ -13421,7 +13561,7 @@
         "partition-stats"
       ],
       "_content_hash": "daf27161289e",
-      "initiative_id": "spark-init-spark-jira-SPARK-57487"
+      "initiative_id": "spark-init-spark-ml-3h7nddnom2s6c0lqxptobjso1kyr0ynt"
     },
     {
       "id": "spark-ml-90fnr43zpvl3r2n3c7px1vypj40ht6gv",
@@ -13490,7 +13630,7 @@
         "docker-official"
       ],
       "_content_hash": "f1487e6acb2b",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-hjfsbtgthpnwk285wdb500fnz3bd1mjx",
@@ -13557,7 +13697,7 @@
         "sources"
       ],
       "_content_hash": "b60b751a671f",
-      "initiative_id": "spark-init-spark-jira-SPARK-57487"
+      "initiative_id": "spark-init-spark-ml-3h7nddnom2s6c0lqxptobjso1kyr0ynt"
     },
     {
       "id": "spark-ml-5c18gn3q3fkn9ol8o7zknwyrh8vqktoc",
@@ -13733,7 +13873,7 @@
         "apache-spark"
       ],
       "_content_hash": "ac030e3bd291",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-vtkh3dkjf01q6fm4p4sh5b86oqtp7mxw"
     },
     {
       "id": "spark-ml-x4pn230qw1rtcpv36o9530f3hkzllrck",
@@ -13760,7 +13900,7 @@
         "apache"
       ],
       "_content_hash": "c6025214cd89",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-ft6t2qtkn7sosf18t02pjlv86p631t5x",
@@ -14048,7 +14188,7 @@
         "apache"
       ],
       "_content_hash": "3e3df829f2cf",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-7t82jvvdy1c57vzm5drztygfb39mk1bz"
     },
     {
       "id": "spark-ml-s1szvkkw7krshx8kht1bnzbq8h3cmyft",
@@ -14088,7 +14228,7 @@
         "release"
       ],
       "_content_hash": "4b0729a96783",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-s1szvkkw7krshx8kht1bnzbq8h3cmyft"
     },
     {
       "id": "spark-ml-4r6q8187b30p0ppclw0pyfjp8h8xs3rq",
@@ -14313,7 +14453,7 @@
         "spark"
       ],
       "_content_hash": "ea685f8cf1cb",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-jml8gjom8pyxs04jm3xx6ttds0z0376g",
@@ -14655,7 +14795,7 @@
         "release"
       ],
       "_content_hash": "e2fe6a545972",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-7t82jvvdy1c57vzm5drztygfb39mk1bz",
@@ -14686,7 +14826,7 @@
         "dongjoon-hyun"
       ],
       "_content_hash": "6a5711920c44",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-7t82jvvdy1c57vzm5drztygfb39mk1bz"
     },
     {
       "id": "spark-ml-tyopctz8r5r2omww9l0z5hrr1oysmwf3",
@@ -14961,7 +15101,7 @@
         "dec"
       ],
       "_content_hash": "8470d11166f3",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-yg009gdq35m1z6tvv1s22wv3ovg7mohl",
@@ -15121,7 +15261,7 @@
         "spark"
       ],
       "_content_hash": "e091dadd9056",
-      "initiative_id": "spark-init-spark-ml-vtkh3dkjf01q6fm4p4sh5b86oqtp7mxw"
+      "initiative_id": "spark-init-spark-ml-cqn5nq4tdtp3hkh8w5thhlv6fyk9fomw"
     },
     {
       "id": "spark-ml-9k9dpt7xbyyfl7pkd4z0crloq2jdyy31",
@@ -15653,7 +15793,7 @@
         "apache"
       ],
       "_content_hash": "2862de796730",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-5fppyngm9gbw1dx9w67cht7hhrcbw08x",
@@ -16016,7 +16156,7 @@
         "apache"
       ],
       "_content_hash": "7f438d9bc5b2",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-hc37pwjvcsvdoydzb2d7ksvg951tq21v",
@@ -16300,7 +16440,7 @@
         "apache"
       ],
       "_content_hash": "6da8d9650cc2",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-wok5jwmzgm5jtg9dzdhq4von5mtg1897",
@@ -16538,7 +16678,7 @@
         "dongjoon"
       ],
       "_content_hash": "e5f3a2a7742d",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-6z3167c04l5s46j6vs07d90gjxxcts6t",
@@ -16569,7 +16709,7 @@
         "release"
       ],
       "_content_hash": "a07f3d993e3f",
-      "initiative_id": "spark-init-spark-ml-oc90o3g2mk9np760k9m9hjgh9jzsktsy"
+      "initiative_id": "spark-init-spark-ml-k8p8gtqcvmnwbl2vp0xshnfc91jo2l9s"
     },
     {
       "id": "spark-ml-p0y46b1986pm4hmg5fy9zbf3g1k8ngrx",
@@ -16833,7 +16973,7 @@
         "announce"
       ],
       "_content_hash": "c911229e0f39",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-9w2cgqy2xsr91p9jb9802l5monlw36bz",
@@ -17281,7 +17421,7 @@
         "release"
       ],
       "_content_hash": "05d6213c6e90",
-      "initiative_id": "spark-init-spark-ml-tydpbkpx6wopy38kxqz7q889gf0qo5wm"
+      "initiative_id": "spark-init-spark-ml-k8p8gtqcvmnwbl2vp0xshnfc91jo2l9s"
     },
     {
       "id": "spark-ml-4t4l9dfq9ozmo5b11govl2j9obt6vjb4",
@@ -17346,7 +17486,7 @@
         "discuss"
       ],
       "_content_hash": "c73481e96ce1",
-      "initiative_id": "spark-init-spark-ml-tydpbkpx6wopy38kxqz7q889gf0qo5wm"
+      "initiative_id": "spark-init-spark-ml-k8p8gtqcvmnwbl2vp0xshnfc91jo2l9s"
     },
     {
       "id": "spark-ml-zxdn5hj7tb0zb21b4xxzfxz717sx31fj",
@@ -17454,7 +17594,7 @@
         "release"
       ],
       "_content_hash": "f52fa49848aa",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-9tm9ggr64b5ykv9yp52vxd18dpknrrtg",
@@ -17481,7 +17621,7 @@
         "dongjoon-hyun"
       ],
       "_content_hash": "0311dbb42d72",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-zzlr1g6g11qlpr8xrr3tpszoh52tf2m9",
@@ -17870,7 +18010,7 @@
         "operator"
       ],
       "_content_hash": "57a2b5de51f4",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-khl9oglldblfnop56fowvgsy0m06pngf",
@@ -18353,7 +18493,7 @@
         "sedona"
       ],
       "_content_hash": "7402c800001a",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-tvf0msobcg1s3v9x14xtbpb7dgvk3zzj",
@@ -18422,7 +18562,7 @@
         "spark"
       ],
       "_content_hash": "667a8bdd654d",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-xzjcog2hfczlxxp12cfy3x6zdycr1ogc",
@@ -18999,7 +19139,7 @@
         "docker-hub"
       ],
       "_content_hash": "33a900be7810",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-l5ko8ggmlnz29s9m71dkv1pqq8rphqc3",
@@ -19028,7 +19168,7 @@
         "download-spark"
       ],
       "_content_hash": "0159eb8af124",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-r8nqo8pmdt01m9rdfmh8dlkbl3t51yyf",
@@ -19337,7 +19477,7 @@
         "apache-spark"
       ],
       "_content_hash": "99853a2065e3",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-0blhqx9yhxdhxsmy9fq11ppgg9k0v83j",
@@ -19961,7 +20101,7 @@
         "apache"
       ],
       "_content_hash": "ace6d952b2c1",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-yrbo7wz4y56ytxf448lsogh6rcp20lz8",
@@ -20721,7 +20861,7 @@
         "formal-vote"
       ],
       "_content_hash": "60b92656906a",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-jqj2z8ff3lk6wp3603jdhcnshr8p3s96",
@@ -20763,7 +20903,7 @@
         "vote-passes"
       ],
       "_content_hash": "092061241efb",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-lsv8f829ps0bog41fjoqc45xk7m574ly",
@@ -20801,7 +20941,7 @@
         "jie-yang"
       ],
       "_content_hash": "a43d56afabb0",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-4r25lhtrg9cog956m2fldodt64dgt45j",
@@ -21026,7 +21166,7 @@
         "constraints"
       ],
       "_content_hash": "bf4b4c5cce20",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-35ocdboq413nwxshfr9o8g0v5lk4y86n",
@@ -21148,7 +21288,7 @@
         "discussion-thread"
       ],
       "_content_hash": "0df18136e59f",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-jj1rky72x2zbfv7pyjyor9fyr76bsy1x",
@@ -21262,7 +21402,7 @@
         "vote"
       ],
       "_content_hash": "8889f8660299",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-xsq58800smtc5xo15kfzyj5kfw5yh7wj"
     },
     {
       "id": "spark-ml-fz2tdzc0100m146mtrk76zv1wg1bdzfk",
@@ -21413,7 +21553,7 @@
         "result"
       ],
       "_content_hash": "168b07affc06",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
     },
     {
       "id": "spark-ml-rt924d38oq37rvgd13g4p0n4nnzpv8h6",
@@ -21440,7 +21580,7 @@
         "released-apache"
       ],
       "_content_hash": "ba0a3406bf6d",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-0558xk1dqp5fyox4rw0kdsgj7v2700c3",
@@ -21642,7 +21782,7 @@
         "anton-okolnychyi"
       ],
       "_content_hash": "5c41f78296fd",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-xzk9729lsmo397crdtk14f74g8cyv4sr",
@@ -21802,7 +21942,7 @@
         "announce"
       ],
       "_content_hash": "e930d40dece4",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-blb0sq2tnztw4pwfn9cxf5n67rcyvsqo",
@@ -23295,7 +23435,7 @@
         "sedona"
       ],
       "_content_hash": "1be94736a18c",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-qrvo6xrt8zvp5ss73z5spt9q89r0htwo",
@@ -23411,7 +23551,7 @@
         "data-engineer"
       ],
       "_content_hash": "07a746e9ee0e",
-      "initiative_id": "spark-init-spark-ml-tydpbkpx6wopy38kxqz7q889gf0qo5wm"
+      "initiative_id": "spark-init-spark-ml-hfpgp3mz0lq6w9ysqv92zkygwn8bmcpk"
     },
     {
       "id": "spark-ml-917g6cpb12fdg0cqn3212mb0y3s091w2",
@@ -23758,7 +23898,7 @@
         "catalyst-project"
       ],
       "_content_hash": "ea2cbf9c9ea5",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
     },
     {
       "id": "spark-ml-408wkyyow602ty14llqlxdzxojcrqgkg",
@@ -23843,7 +23983,7 @@
         "announce"
       ],
       "_content_hash": "b950bf1685a7",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-gfmow613gnlbo475czv2qgxwsv6s13z1",
@@ -24011,7 +24151,7 @@
         "single-pass"
       ],
       "_content_hash": "21ebec960c9b",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
     },
     {
       "id": "spark-ml-4ctj2mlgs4q2yb4hdw2jy4z34p5yw2b1",
@@ -24273,7 +24413,7 @@
         "github-pages"
       ],
       "_content_hash": "b7bf60c0fb7e",
-      "initiative_id": "spark-init-spark-ml-vtkh3dkjf01q6fm4p4sh5b86oqtp7mxw"
+      "initiative_id": "spark-init-spark-ml-xsq58800smtc5xo15kfzyj5kfw5yh7wj"
     },
     {
       "id": "spark-ml-hxc97ws571wsfyf53wno90w0m371m4qp",
@@ -24490,7 +24630,7 @@
         "felix-cheung"
       ],
       "_content_hash": "731c5e3d5fe9",
-      "initiative_id": "spark-init-spark-ml-pkybo148j6qyn2wsjnmyrhqs3crn9b89"
+      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
     },
     {
       "id": "spark-ml-gqy02x1r5dj73woj4l8r0xxkrztd5qos",
@@ -24597,7 +24737,7 @@
         "parquet"
       ],
       "_content_hash": "0e2b200ea6e4",
-      "initiative_id": "spark-init-spark-ml-pkybo148j6qyn2wsjnmyrhqs3crn9b89"
+      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
     },
     {
       "id": "spark-ml-bpdmnxt2p8vwkhss7kw2zo6bxwc6n8yd",
@@ -24685,7 +24825,7 @@
         "single-pass-resolution"
       ],
       "_content_hash": "20bec6c2182f",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
     },
     {
       "id": "spark-ml-xojcdlw77pht9bs4mt4087ynq6k9sbqq",
@@ -24723,7 +24863,7 @@
         "pages"
       ],
       "_content_hash": "9772b733e093",
-      "initiative_id": "spark-init-spark-ml-xojcdlw77pht9bs4mt4087ynq6k9sbqq"
+      "initiative_id": "spark-init-spark-ml-xsq58800smtc5xo15kfzyj5kfw5yh7wj"
     },
     {
       "id": "spark-ml-rv0tv1j7cvfolrgh6rlcxpfl41dkkyhp",
@@ -24923,7 +25063,7 @@
         "variant-spec"
       ],
       "_content_hash": "62705c345c81",
-      "initiative_id": "spark-init-spark-ml-pkybo148j6qyn2wsjnmyrhqs3crn9b89"
+      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
     },
     {
       "id": "spark-ml-40l9zsqb8dvxfk46d6dxb106ly98tmcl",
@@ -24952,7 +25092,7 @@
         "good-idea"
       ],
       "_content_hash": "cf0f25e0c0a9",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
     },
     {
       "id": "spark-ml-y2k6jjvqy7y1rq3l220okj7qqrtywycs",
@@ -25279,7 +25419,7 @@
         "release"
       ],
       "_content_hash": "b0c1dccdf643",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-z01s19z7qf1jm5xoxsmgp6734tbhcqxb",
@@ -26435,7 +26575,7 @@
         "spark"
       ],
       "_content_hash": "bb2e07d0a0dc",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-w3v4fjk9lvxvp3lr5tngg0hvhfrkl5b0",
@@ -26467,7 +26607,7 @@
         "semi-structured-data"
       ],
       "_content_hash": "b3b30d3ffc8d",
-      "initiative_id": "spark-init-spark-ml-pkybo148j6qyn2wsjnmyrhqs3crn9b89"
+      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
     },
     {
       "id": "spark-ml-3sb7xwy5t4gy7rrnjllo85m47hrqmqhv",
@@ -27192,7 +27332,7 @@
         "announce"
       ],
       "_content_hash": "e2b9cd3f1267",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-3y4p28s1qf4tgkgs45j4ho2z3xrqkqfm",
@@ -27589,7 +27729,7 @@
         "spark-jira"
       ],
       "_content_hash": "fcfe96f9a833",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-ztlwoz1v1sn81ssks12tb19x37zozxlz",
@@ -28086,7 +28226,7 @@
         "xinrong-meng"
       ],
       "_content_hash": "5c4d2d893ca1",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-f28h0brncmkoyv5mtsqtxx38hx309c2j",
@@ -28441,7 +28581,7 @@
         "announce"
       ],
       "_content_hash": "beda6a0798ba",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-pfp3mbso57m2ks7r928vjlgnljfd1n45",
@@ -28636,7 +28776,7 @@
         "release"
       ],
       "_content_hash": "9c29a985fa52",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-nlk9n25cznksqqf0j9wxdxg62x8vtj87",
@@ -28947,7 +29087,7 @@
         "result"
       ],
       "_content_hash": "f47e09858f4a",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-kvcf74n603nspg4j7whhst06zdmk66th",
@@ -29065,7 +29205,7 @@
         "java-based-kubernetes"
       ],
       "_content_hash": "9726f0a6bbee",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-9f5z5lw2tg0yfvhwxvqspyyh45bppkf1",
@@ -29107,7 +29247,7 @@
         "result"
       ],
       "_content_hash": "5d7cd7c98203",
-      "initiative_id": "spark-init-spark-ml-9f5z5lw2tg0yfvhwxvqspyyh45bppkf1"
+      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
     },
     {
       "id": "spark-ml-7ohctj1gmqbhds56bntf4s2zst5qpll1",
@@ -29291,7 +29431,7 @@
         "apache"
       ],
       "_content_hash": "5749a8bad614",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-2x8nvb5sbzyld4l4c0r8jfftp5ygkh1c",
@@ -29374,7 +29514,7 @@
         "correct-documentation"
       ],
       "_content_hash": "79b78b3086f6",
-      "initiative_id": "spark-init-spark-ml-2x8nvb5sbzyld4l4c0r8jfftp5ygkh1c"
+      "initiative_id": "spark-init-spark-ml-xsq58800smtc5xo15kfzyj5kfw5yh7wj"
     },
     {
       "id": "spark-ml-ljronxf6bymvqjmlwpzy84gzgvnqrmoh",
@@ -29879,7 +30019,7 @@
         "announce"
       ],
       "_content_hash": "411f3bc51134",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-d6yqo61nk9c7c0mcz14m4c1c1wml5jhc",
@@ -30542,7 +30682,7 @@
         "dongjoon"
       ],
       "_content_hash": "db37b4685b24",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-pyby097xs0m8t9t755pwrpr9zydm7bop",
@@ -31017,7 +31157,7 @@
         "apache"
       ],
       "_content_hash": "8c5b7b788790",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-o1o9n1t036rmfp45q1jrjs0zzzx0j156",
@@ -31048,7 +31188,7 @@
         "xinrong"
       ],
       "_content_hash": "49d9c3a18bc5",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-lr1h56rs88sdpt503swzp0rx4htfkf61",
@@ -31075,7 +31215,7 @@
         "announce"
       ],
       "_content_hash": "f3c5a8a9a19e",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-0o61jn9cmg6r0f22ljgjg5c31z8fn0zn",
@@ -31737,7 +31877,7 @@
         "download-spark"
       ],
       "_content_hash": "564abd9deefd",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-kylocl9zb6p686qwhypcx4wv2y4hv2h1",
@@ -31779,7 +31919,7 @@
         "performance-improvement"
       ],
       "_content_hash": "8b09357127ec",
-      "initiative_id": "spark-init-spark-ml-kylocl9zb6p686qwhypcx4wv2y4hv2h1"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-tdgf4gd4copzxjdoldkf1n2gn5m0kdkc",
@@ -32317,7 +32457,7 @@
         "maciej-szymkiewicz"
       ],
       "_content_hash": "85b3f677283f",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-gh2oktrndxopqnyxbsvp2p0k6jk1n9fs",
@@ -32587,7 +32727,7 @@
         "yuming-wang"
       ],
       "_content_hash": "a0cd2e254ca8",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-n5zb2hj3rl15g8wnlvl9xn4ghosxgj4p",
@@ -32621,7 +32761,7 @@
         "spark"
       ],
       "_content_hash": "033d720f0836",
-      "initiative_id": "spark-init-spark-jira-SPARK-58240"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-zys6wylgmdq3gm47go306tsr0ovto0g3",
@@ -32898,7 +33038,7 @@
         "result"
       ],
       "_content_hash": "c6e5548b9d17",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-cpz2bvlvmng8h36o7d2wbh211jjqq0f5",
@@ -33043,7 +33183,7 @@
         "docker-images"
       ],
       "_content_hash": "5759fa56ff69",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-l1793y5224n8bqkp3s6ltgkykso4htb3",
@@ -33081,7 +33221,7 @@
         "docker"
       ],
       "_content_hash": "53424d08a946",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-lt20887byz07o15qwpk8mjb6nhjp7hoz",
@@ -33108,7 +33248,7 @@
         "pyspark"
       ],
       "_content_hash": "c62f327caf97",
-      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
+      "initiative_id": "spark-init-spark-jira-SPARK-34849"
     },
     {
       "id": "spark-ml-fyq8h9c7qd9y3jmm6kbo1n8ngdsh6f79",
@@ -33235,7 +33375,7 @@
         "announce"
       ],
       "_content_hash": "0ab406715a3d",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-pbkggpgjpwopjgsn80tcmgh9b87fc9p0",
@@ -33459,7 +33599,7 @@
         "apache"
       ],
       "_content_hash": "c6e02031c5de",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-smpwykpoqr0y5r5xgc9jpt1fjm72fvck",
@@ -33501,7 +33641,7 @@
         "spip"
       ],
       "_content_hash": "f3cf472da1c5",
-      "initiative_id": "spark-init-spark-ml-kylocl9zb6p686qwhypcx4wv2y4hv2h1"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-nbqj698v59skknrh7bp6ol0rrs9zsr6r",
@@ -34200,7 +34340,7 @@
         "api"
       ],
       "_content_hash": "2157e26a7e9e",
-      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
+      "initiative_id": "spark-init-spark-jira-SPARK-34849"
     },
     {
       "id": "spark-ml-yq6f5gv7gtdbk1ynwpd9hnc547bgz03m",
@@ -34262,7 +34402,7 @@
         "docker-images"
       ],
       "_content_hash": "0019b42af4f4",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-sjj6jpzv0l0ysj2nkn7jrnq5jqr2mz8h",
@@ -34508,7 +34648,7 @@
         "download-spark"
       ],
       "_content_hash": "52b312ebbcc6",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-z2qqpghwfznspr3n4ozopnpq9rp19k1d",
@@ -35028,7 +35168,7 @@
         "huaxin-gao"
       ],
       "_content_hash": "367d97ce134d",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-406zk7k9cprwsfgq7gb6q75pqw8hnm3f",
@@ -35218,7 +35358,7 @@
         "storage"
       ],
       "_content_hash": "635ba4346673",
-      "initiative_id": "spark-init-spark-jira-SPARK-57487"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-hdoo023600od62lgn8wx3j8kjy29l67c",
@@ -35254,7 +35394,7 @@
         "partitioned"
       ],
       "_content_hash": "5232f5d2202f",
-      "initiative_id": "spark-init-spark-jira-SPARK-57487"
+      "initiative_id": "spark-init-spark-jira-SPARK-51207"
     },
     {
       "id": "spark-ml-2z3rfzmq8bv01yrmchs87g82grbzfz0m",
@@ -35285,7 +35425,7 @@
         "release"
       ],
       "_content_hash": "87cbc1c552f5",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-jslhkh9sb5czvdsn7nz4t40xoyvznlc7",
@@ -35857,7 +35997,7 @@
         "release"
       ],
       "_content_hash": "4ec947e6e0d8",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-yov8xsggo3g2qr2p1rrr2xtps25wkbvj",
@@ -36007,7 +36147,7 @@
         "release"
       ],
       "_content_hash": "0f9591a09142",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-z0ywwnqocc3vzmbm8y4cfw0fdcofvct4",
@@ -36183,7 +36323,7 @@
         "download-spark"
       ],
       "_content_hash": "c0f02131c02b",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-jmkpt7yohhmh2mzjvdd127hos2snx33k",
@@ -36224,7 +36364,7 @@
         "spark"
       ],
       "_content_hash": "b7018fa0cada",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-21v99v1hdr43bozmplbwwgg09g764k3q",
@@ -36744,7 +36884,7 @@
         "api"
       ],
       "_content_hash": "d05f73f56e42",
-      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
+      "initiative_id": "spark-init-spark-jira-SPARK-34849"
     },
     {
       "id": "spark-ml-c1j9zcycbwyh3hcdck7qlg7ppxpd68wc",
@@ -36866,7 +37006,7 @@
         "api"
       ],
       "_content_hash": "2cb82c94753c",
-      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
+      "initiative_id": "spark-init-spark-jira-SPARK-34849"
     },
     {
       "id": "spark-ml-7jjbhdz2njbk596rgckg1vvcsg07vksz",
@@ -37052,7 +37192,7 @@
         "announce-spark"
       ],
       "_content_hash": "00193636e2bd",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-n936z3211rw8z9t9gz6d0n47opvcfjo9",
@@ -37278,7 +37418,7 @@
         "announce"
       ],
       "_content_hash": "e25a6f6005fb",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-obcw512wvjdjkpf61wxj78tnc9jp71x2",
@@ -37319,7 +37459,7 @@
         "spark"
       ],
       "_content_hash": "534ff7745efc",
-      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
+      "initiative_id": "spark-init-spark-jira-SPARK-34849"
     },
     {
       "id": "spark-ml-9x911pqg44bdmrshqsyrr64t2ockjqpg",
@@ -37389,7 +37529,7 @@
         "release"
       ],
       "_content_hash": "a6ecaa36881f",
-      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
+      "initiative_id": "spark-init-spark-jira-SPARK-34849"
     },
     {
       "id": "spark-ml-pwvytb3kw58tvkpdg897n1yw3hn5w0ph",
@@ -37507,7 +37647,7 @@
         "shuffle"
       ],
       "_content_hash": "3252490c10fc",
-      "initiative_id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10"
+      "initiative_id": "spark-init-spark-jira-SPARK-45923"
     },
     {
       "id": "spark-ml-z2rbq1bwvb6xhl3w9ogbop0boqzg94m8",
@@ -37741,7 +37881,7 @@
         "release"
       ],
       "_content_hash": "89c3c2fb0fa1",
-      "initiative_id": "spark-init-spark-ml-oj4ogzqztb5n0wdhob2s6k4dctdzvpmm"
+      "initiative_id": "spark-init-spark-jira-SPARK-34849"
     },
     {
       "id": "spark-ml-5bww6j9gmqr91xp2pd9w4h1fbkk3kh1n",

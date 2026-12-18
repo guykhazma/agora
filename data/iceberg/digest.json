@@ -1,5 +1,5 @@
 {
-  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. They also cover a change that rejects ExpireSnapshots on v4 tables, several bug fixes to RewriteTablePath logic, and related maintenance actions. The discussion explores eliminating the root manifest file in Iceberg V4/V5 to reduce storage round trips and improve commit performance. The proposal suggests minimal spec changes, mainly making metadata-location optional in load responses and ensuring APIs can materialize metadata when required.",
+  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. The first PR adds these shims and updates table metadata parsers, keeping current behavior while deprecating direct Jackson 2 usage. The discussion proposes replacing the current serde-based manifest readers with a single Arrow decoder, citing significant performance gains and consistency with field-ID resolution. Community members largely support the change but note regressions on small manifests and the need for an RFC to address interim fixes and integration details.",
   "highlights": [
     {
       "text": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the\u2026",
@@ -8,6 +8,16 @@
           "id": "iceberg-doc-19nno1RoPznb",
           "title": "Iceberg Spark Community Sync Notes",
           "url": "https://docs.google.com/document/d/19nno1RoPznbbxKOZZddZNHHafa7XULjbN6RPExdr2n4"
+        }
+      ]
+    },
+    {
+      "text": "The discussion focuses on refactoring Iceberg to support Jackson 3 by introducing shim interfaces that coexist with Jackson 2. The first PR adds these shims and\u2026",
+      "sources": [
+        {
+          "id": "iceberg-ml-4ljws8wczzdrrgprsmvpgjfz4x5c467s",
+          "title": "Re: [DISCUSS] Migrating Iceberg to Jackson 3",
+          "url": "https://lists.apache.org/thread/4ljws8wczzdrrgprsmvpgjfz4x5c467s"
         }
       ]
     },
@@ -22,22 +32,12 @@
       ]
     },
     {
-      "text": "The community discussed posting promotional videos for the upcoming Iceberg Summit on the project's YouTube channel. Most participants expressed support, noting\u2026",
+      "text": "A proposal to add shared fixtures for apache-datasketches-theta-v1 blobs in Puffin files, enabling cross-language interoperability between Iceberg Java and C++ \u2026",
       "sources": [
         {
-          "id": "iceberg-ml-1bo2cbs4wvnrko6fm8xmxc99tqptblv3",
-          "title": "[Discuss] Iceberg Summit Promotional Videos on Youtube Account",
-          "url": "https://lists.apache.org/thread/1bo2cbs4wvnrko6fm8xmxc99tqptblv3"
-        }
-      ]
-    },
-    {
-      "text": "The discussion centers on adding materialized view support to DSv2 catalogs via a new SPIP, outlining an API, SQL commands, and read semantics that align with t\u2026",
-      "sources": [
-        {
-          "id": "iceberg-ml-s5p7vglxgrkh13yfsmczvvrdjbh2tk7c",
-          "title": "Re: [DISCUSS] SPIP: Materialized Views in DSv2 Catalogs",
-          "url": "https://lists.apache.org/thread/s5p7vglxgrkh13yfsmczvvrdjbh2tk7c"
+          "id": "iceberg-ml-nw89lfz0rcqo01jbmldlhspxgmt5vrxr",
+          "title": "[PROPOSAL] Theta sketch interoperability fixtures in iceberg-verification",
+          "url": "https://lists.apache.org/thread/nw89lfz0rcqo01jbmldlhspxgmt5vrxr"
         }
       ]
     }
@@ -47,12 +47,12 @@
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-17T12:14:28.312973+00:00",
+  "generated_at": "2026-12-18T11:52:11.165846+00:00",
   "item_count": 12,
   "period": "last_7_days",
   "coverage": {
     "from": "2026-12-14",
-    "to": "2026-12-17",
+    "to": "2026-12-18",
     "thread_count": 12
   }
 }

@@ -1,8 +1,8 @@
 {
-  "summary": "Spark SQL proposes a native UUID data type that stores 128\u2011bit identifiers in canonical form, enabling efficient comparison, hashing, and Parquet storage. The thread discusses proposed signatures and error handling semantics for AI functions in Spark, referencing a detailed Google doc and analysis of other engines. It supports FLOAT and DOUBLE coordinates, requires the exact dimension at type definition, and uses Spark\u2019s existing array representation without adding new storage or indexing mechanisms. The discussion proposes leveraging Iceberg V4 constraints\u2014functional and order dependencies\u2014to inform Spark\u2019s query planner and avoid unnecessary shuffles.",
+  "summary": "Spark SQL proposes a native UUID data type that stores 128\u2011bit identifiers in canonical form, enabling efficient comparison, hashing, and Parquet storage. The second SPIP uses foreign keys to drop joins that only confirm existence and to recognize star schemas, with a trust policy based on VALID or RELY constraints and configurable defaults. The discussion proposes adding an opt\u2011in Expression.rowOrderIndependent property to mark nondeterministic expressions whose output depends only on the current row, enabling Catalyst to push down filters, dynamic partition pruning, and other optimizations while preserving safety. It supports FLOAT and DOUBLE coordinates, requires the exact dimension at type definition, and uses Spark\u2019s existing array representation without adding new storage or indexing mechanisms.",
   "highlights": [
     {
-      "text": "The proposal recommends deprecating the SQL config spark.sql.orc.impl and the hive-based ORC implementation in Spark 4.5, with removal in Spark 5.0. It explains\u2026",
+      "text": "The discussion proposes deprecating the SQL config `spark.sql.orc.impl` and the hive-based ORC implementation in Spark 4.5, with removal in Spark 5.0. It explai\u2026",
       "sources": [
         {
           "id": "spark-ml-ygw4gb2382363ok4vtmlowfv1rnwswxc",
@@ -12,12 +12,22 @@
       ]
     },
     {
-      "text": "The discussion proposes adding materialized view support to Spark DSv2 catalogs, including a catalog API, SQL commands, and default correct reads that avoid sta\u2026",
+      "text": "The proposal introduces support for materialized views as first\u2011class catalog objects in Spark DSv2, adding a catalog API and SQL commands (CREATE, REFRESH, DRO\u2026",
       "sources": [
         {
           "id": "spark-ml-f25kjvskjfr8z2yjopv3wns7ktq9byvx",
           "title": "[DISCUSS] SPIP: Materialized Views in DSv2 Catalogs",
           "url": "https://lists.apache.org/thread/f25kjvskjfr8z2yjopv3wns7ktq9byvx"
+        }
+      ]
+    },
+    {
+      "text": "The proposal introduces a new REST API and UI graphs to expose memory and disk usage of cached RDDs over time, enabling better insight into caching behavior. It\u2026",
+      "sources": [
+        {
+          "id": "spark-ml-c5k4hrfkombmko3fwctxg8c3thollc99",
+          "title": "[DISCUSS][SPIP] Cached RDDs Observability",
+          "url": "https://lists.apache.org/thread/c5k4hrfkombmko3fwctxg8c3thollc99"
         }
       ]
     },
@@ -30,16 +40,6 @@
           "url": "https://issues.apache.org/jira/browse/SPARK-62609"
         }
       ]
-    },
-    {
-      "text": "Two SPIPs propose optimizer rewrites that leverage primary key, unique, and foreign key constraints to eliminate unnecessary joins, push aggregates before joins\u2026",
-      "sources": [
-        {
-          "id": "spark-ml-gcvg2m6fm0wqnxvl7bkr23m977650g2y",
-          "title": "[DISCUSS] SPIP: Query Rewrites Based on Table Constraints (Unique Keys and Foreign Keys)",
-          "url": "https://lists.apache.org/thread/gcvg2m6fm0wqnxvl7bkr23m977650g2y"
-        }
-      ]
     }
   ],
   "generation": {
@@ -47,12 +47,12 @@
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-17T12:09:08.714780+00:00",
+  "generated_at": "2026-12-18T11:57:05.053956+00:00",
   "item_count": 10,
   "period": "last_7_days",
   "coverage": {
     "from": "2026-12-13",
-    "to": "2026-12-17",
+    "to": "2026-12-18",
     "thread_count": 10
   }
 }

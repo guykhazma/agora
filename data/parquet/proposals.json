@@ -1,7 +1,7 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-18T11:48:15.649514+00:00",
-  "total": 323,
+  "generated_at": "2026-12-19T11:16:08.449393+00:00",
+  "total": 324,
   "proposals": [
     {
       "id": "parquet-repo-apache%2Fparquet-format-gh-i640",
@@ -3114,6 +3114,61 @@
       "initiative_id": "parquet-init-parquet-gh-m5"
     },
     {
+      "id": "parquet-ml-swynxlb0mjq8d3cygt4pbg5t3ynkycwv",
+      "source": "mailing_list",
+      "kind": "thread",
+      "title": "[DISCUSS] FSST/OnPair string encoding recommendations from CWI team",
+      "url": "https://lists.apache.org/thread/swynxlb0mjq8d3cygt4pbg5t3ynkycwv",
+      "author": "Andrew Lamb <an...@gmail.com>",
+      "state": "open",
+      "created_at": "2026-12-18T16:07:40+00:00",
+      "updated_at": "2026-12-18T16:07:40+00:00",
+      "body": "Hello,\n\nKosta, Prateek, Julien, Arnav and I met with Paul Gro\u00df, Francesco Gargiulo,\nand Peter Boncz from CWI to hear their feedback and suggestions for symbol\ntable based string encodings (e.g. FAST and OnPair).\n\nIn summary\n1. Offers similar compression than existing general purpose schemes like\nzstd\n2. decode much faster\n3. support efficient point lookups and evaluation of certain operations\ndirectly on encoded form (e.g. string equality)\n\nSee prior mailing list discussions [5] for more background.\n\nThe meeting slides are here[3], and notes and summary are here[2] and\ncopy/pasted at the end of this email.\n\nFor the next steps I suggest:\n1. Incorporate feedback into existing specification proposal document [4]\n2. Update prototype implementations to match the updates (Prateek has done\nsome of this already [1])\n3. Re-evaluate if the results look good enough to move forward\n\nI spoke with Arnav about updating the spec: He is somewhat busy at the\nmoment, so likely can't help in the near term\n\nIf someone would like to take a shot at updating the spec, that would be\ngreat; Otherwise I can do so over the next week or two.\n\nThank you\nAndrew\n\n\n[1]: https://lists.apache.org/thread.html/77tjdlrhmosvd9s7q1f1gyfbzxc110wp\n[2]:\nhttps://docs.google.com/document/d/1u9XZum3-EgSE2_8qojVOl9e0SQggontksPFfd4QeroQ/edit?tab=t.0\n[3]:\nhttps://github.com/apache/parquet-format/issues/531#issuecomment-7845644349\n[4]:\nhttps://docs.google.com/document/d/1Xg2b8HR19QnI3nhtQUDWZJhCLwJzW6y9tU1ziiLFZrM\n[5]: https://lists.apache.org/thread.html/khtkpgvw02hgfmg33h23sl01qrjvh07t\n\n-----\n\n\nParquet FSST notes 12/14/2026\n\nWe had a meeting with the FSST and OnPair authors. Attendees:\n\nKosta Tarasov\n\nPrateek Gaur\n\nFrancesco Gargiulo\n\nPeter Boncz\n\nPaul Gross\n\nJulien LeDem\n\nArnav Balyan\n\nWe discussed results that may be relevant for the static symbol table\n(FSST/OnPair) based string encodings\n\nBoth FSST/OnPair are in the same family of Static Symbol Table based string\nencodings, and differ primarily in the algorit",
+      "labels": [],
+      "linked_resources": [
+        {
+          "url": "https://docs.google.com/document/d/1u9XZum3-EgSE2_8qojVOl9e0SQggontksPFfd4QeroQ/edit?tab=t.0",
+          "kind": "google_doc",
+          "fetched": true,
+          "title": "\ufeffParquet FSST notes 12/14/2026"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1Xg2b8HR19QnI3nhtQUDWZJhCLwJzW6y9tU1ziiLFZrM",
+          "kind": "google_doc",
+          "fetched": true,
+          "title": "\ufeffParquet: Specification for FSST[a] Encoding"
+        },
+        {
+          "url": "https://github.com/apache/parquet-format/issues/531",
+          "kind": "github_issue"
+        }
+      ],
+      "llm_summary": "The CWI team reviewed FSST/OnPair static symbol table string encodings, noting they match zstd compression while decoding faster and enabling efficient point lookups. They recommend using 12/16\u2011bit symbols, per\u2011column\u2011per\u2011row\u2011group symbol tables, greedy matching, and lexicographically sorted tables. Next steps include updating the spec, prototyping, and re\u2011evaluating results.",
+      "llm_status": "discussion",
+      "comment_count": 0,
+      "participant_count": 1,
+      "llm_key_points": [
+        "Similar compression to zstd with faster decoding",
+        "Recommend 12/16\u2011bit symbols and per\u2011column\u2011per\u2011row\u2011group tables",
+        "Mandate greedy symbol matching for efficient equality and substring operations"
+      ],
+      "llm_topics": [
+        "static-symbol-table",
+        "performance",
+        "string-encoding"
+      ],
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
+      "_content_hash": "751cdc793c15",
+      "llm_title": "FSST/OnPair string encoding recommendations",
+      "observed_history": [],
+      "initiative_id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533"
+    },
+    {
       "id": "parquet-ml-bcpt4vzs1tzny5y7qm4x3szvx7qclyzq",
       "source": "mailing_list",
       "kind": "thread",
@@ -3135,6 +3190,12 @@
       "llm_status": "discussion",
       "comment_count": 5,
       "participant_count": 5,
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
       "llm_key_points": [
         "File type implementation ready",
         "Finite vector PR merged",
@@ -3145,14 +3206,8 @@
         "release",
         "finite-vector"
       ],
-      "summary_generation": {
-        "method": "llm",
-        "provider": "groq",
-        "model": "openai/gpt-oss-20b",
-        "prompt_version": 1
-      },
-      "_content_hash": "e89f2326aba5",
       "llm_title": "New parquet-java release discussion",
+      "_content_hash": "e89f2326aba5",
       "observed_history": [],
       "initiative_id": "parquet-init-parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40"
     },
@@ -3196,13 +3251,14 @@
           "kind": "github_pr"
         }
       ],
-      "llm_summary": "The discussion reports that OnPair now trains only 12\u2011bit and 16\u2011bit dictionaries per column chunk, achieving a median compression ratio of 3.57 on 13 target text columns and decoding speeds up to 4.5\u202fGB/s\u2014about five times faster than zstd. The new approach also reduces write cost compared to training all widths from 8 to 16 bits.",
+      "llm_summary": "The discussion updates OnPair to train only 12\u2011bit and 16\u2011bit dictionaries per column chunk, yielding a higher compression ratio (3.57 vs 2.82) on 13 target text columns and a decode speed of 4.5\u202fGB/s\u2014about five times faster than zstd. The new implementation also improves write performance and shows little benefit on columns with whole\u2011value repeats.",
       "llm_status": "discussion",
       "comment_count": 0,
       "participant_count": 1,
       "llm_key_points": [
-        "OnPair achieves higher compression ratio and faster decode on high\u2011cardinality text",
-        "Training only 12\u2011bit and 16\u2011bit dictionaries reduces write cost"
+        "OnPair achieves a higher compression ratio on high\u2011cardinality text columns",
+        "OnPair decodes at roughly 4.5\u202fGB/s, about five times faster than zstd",
+        "The new training strategy improves write performance and shows limited gains on whole\u2011value repeats"
       ],
       "llm_topics": [
         "string-encoding",
@@ -4818,7 +4874,7 @@
       },
       "_content_hash": "77db5732b161",
       "observed_history": [],
-      "initiative_id": "parquet-init-parquet-ml-s6s714c98cn9gg22mnk5nsn7xymym8xo"
+      "initiative_id": "parquet-init-parquet-ml-8bh6w2147kt0c42k5thdmsc72mj9mk8z"
     },
     {
       "id": "parquet-ml-ovo7vhh2gp31v32xzq6wm5f0grk97bs3",
@@ -10389,7 +10445,7 @@
       ],
       "_content_hash": "30797310e12c",
       "llm_title": "Integration Testing for Parquet Implementations",
-      "initiative_id": "parquet-init-parquet-ml-s6s714c98cn9gg22mnk5nsn7xymym8xo",
+      "initiative_id": "parquet-init-parquet-ml-8bh6w2147kt0c42k5thdmsc72mj9mk8z",
       "observed_history": [],
       "summary_generation": {
         "method": "llm",
@@ -10470,7 +10526,7 @@
         "vote-thread"
       ],
       "_content_hash": "5b089dd0f010",
-      "initiative_id": "parquet-init-parquet-ml-s6s714c98cn9gg22mnk5nsn7xymym8xo"
+      "initiative_id": "parquet-init-parquet-ml-8bh6w2147kt0c42k5thdmsc72mj9mk8z"
     },
     {
       "id": "parquet-ml-s6s714c98cn9gg22mnk5nsn7xymym8xo",
@@ -10554,7 +10610,7 @@
         "geospatial-data"
       ],
       "_content_hash": "e206d626ef2e",
-      "initiative_id": "parquet-init-parquet-ml-s6s714c98cn9gg22mnk5nsn7xymym8xo"
+      "initiative_id": "parquet-init-parquet-ml-8bh6w2147kt0c42k5thdmsc72mj9mk8z"
     },
     {
       "id": "parquet-ml-p6jq3rgdqkqhx0xj8wjt7ldrpyrktw20",
@@ -10745,7 +10801,7 @@
       ],
       "_content_hash": "a936be3b69a6",
       "llm_title": "Add geometry logical type",
-      "initiative_id": "parquet-init-parquet-ml-s6s714c98cn9gg22mnk5nsn7xymym8xo",
+      "initiative_id": "parquet-init-parquet-ml-8bh6w2147kt0c42k5thdmsc72mj9mk8z",
       "summary_generation": {
         "method": "llm",
         "provider": "groq",
@@ -11537,7 +11593,7 @@
       ],
       "_content_hash": "c2295ec268fe",
       "llm_title": "Extension types in Parquet",
-      "initiative_id": "parquet-init-parquet-ml-s6s714c98cn9gg22mnk5nsn7xymym8xo",
+      "initiative_id": "parquet-init-parquet-ml-8bh6w2147kt0c42k5thdmsc72mj9mk8z",
       "summary_generation": {
         "method": "llm",
         "provider": "groq",
@@ -13050,7 +13106,7 @@
       ],
       "_content_hash": "2a08a456c011",
       "llm_title": "Integration Testing for Parquet Implementations",
-      "initiative_id": "parquet-init-parquet-ml-s6s714c98cn9gg22mnk5nsn7xymym8xo"
+      "initiative_id": "parquet-init-parquet-ml-8bh6w2147kt0c42k5thdmsc72mj9mk8z"
     },
     {
       "id": "parquet-ml-w6r0fwj42wvpm5yflwxhtm2ss3z2hrl3",
@@ -14320,7 +14376,7 @@
         "support-finer"
       ],
       "_content_hash": "20a49614491d",
-      "initiative_id": "parquet-init-parquet-ml-s6s714c98cn9gg22mnk5nsn7xymym8xo"
+      "initiative_id": "parquet-init-parquet-ml-8bh6w2147kt0c42k5thdmsc72mj9mk8z"
     },
     {
       "id": "parquet-ml-m6o68jl7fosfxq66p8c85cqr2t2gv611",
@@ -14356,7 +14412,7 @@
         "gidon-gershinsky"
       ],
       "_content_hash": "6cbbd5930920",
-      "initiative_id": "parquet-init-parquet-ml-s6s714c98cn9gg22mnk5nsn7xymym8xo"
+      "initiative_id": "parquet-init-parquet-ml-8bh6w2147kt0c42k5thdmsc72mj9mk8z"
     },
     {
       "id": "parquet-ml-5hnr6r45rg8wpvnq0psq7gb5895nwcb2",
@@ -14692,7 +14748,7 @@
       ],
       "_content_hash": "e40bb1dde355",
       "llm_title": "Add Plain Encoding Size Bytes to Parquet",
-      "initiative_id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533",
+      "initiative_id": "parquet-init-parquet-ml-8bh6w2147kt0c42k5thdmsc72mj9mk8z",
       "observed_history": [],
       "summary_generation": {
         "method": "llm",

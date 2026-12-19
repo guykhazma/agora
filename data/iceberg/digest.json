@@ -1,5 +1,5 @@
 {
-  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. The first PR adds these shims and updates table metadata parsers, keeping current behavior while deprecating direct Jackson 2 usage. The discussion proposes replacing the current serde-based manifest readers with a single Arrow decoder, citing significant performance gains and consistency with field-ID resolution. Community members largely support the change but note regressions on small manifests and the need for an RFC to address interim fixes and integration details.",
+  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. The proposal addresses a gap in user identity propagation across distributed engines by allowing FileIO to carry a SessionContext and adding an optional AuthManager method to create a session from that context. Participants debate whether parsers should remain internal or be exposed as a public API, weighing maintenance overhead against downstream usability. It outlines a fixture\u2011generation and validation architecture that keeps generators within each repo, publishes fixtures to a shared corpus, and uses consumer tests to compare decoded sketches against expected values.",
   "highlights": [
     {
       "text": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the\u2026",
@@ -12,32 +12,32 @@
       ]
     },
     {
-      "text": "The discussion focuses on refactoring Iceberg to support Jackson 3 by introducing shim interfaces that coexist with Jackson 2. The first PR adds these shims and\u2026",
+      "text": "The discussion concerns how dates and timestamps with years outside the 0000-9999 range should be represented in JSON. Java 1.10.0 uses a signed format (e.g., +\u2026",
       "sources": [
         {
-          "id": "iceberg-ml-4ljws8wczzdrrgprsmvpgjfz4x5c467s",
-          "title": "Re: [DISCUSS] Migrating Iceberg to Jackson 3",
-          "url": "https://lists.apache.org/thread/4ljws8wczzdrrgprsmvpgjfz4x5c467s"
+          "id": "iceberg-ml-7gg896llhcvsgyzjc7wf3jjn63qd8dwm",
+          "title": "[DISCUSS] Year format in JSON single-value serialization for dates and timestamps",
+          "url": "https://lists.apache.org/thread/7gg896llhcvsgyzjc7wf3jjn63qd8dwm"
         }
       ]
     },
     {
-      "text": "Iceberg 1.12.1",
+      "text": "The proposal addresses a gap in user identity propagation across distributed engines by allowing FileIO to carry a SessionContext and adding an optional AuthMan\u2026",
       "sources": [
         {
-          "id": "iceberg-gh-m66",
-          "title": "Iceberg 1.12.1",
-          "url": "https://github.com/apache/iceberg/milestone/66"
+          "id": "iceberg-ml-h86k2wt4johg62rosdw5305scyx3kklv",
+          "title": "[DISCUSS] Creating a user's auth session from a SessionContext",
+          "url": "https://lists.apache.org/thread/h86k2wt4johg62rosdw5305scyx3kklv"
         }
       ]
     },
     {
-      "text": "A proposal to add shared fixtures for apache-datasketches-theta-v1 blobs in Puffin files, enabling cross-language interoperability between Iceberg Java and C++ \u2026",
+      "text": "Next Monday\u2019s Index Sync is canceled due to the holiday season, as many people are on vacation. Happy holidays! Huaxin",
       "sources": [
         {
-          "id": "iceberg-ml-nw89lfz0rcqo01jbmldlhspxgmt5vrxr",
-          "title": "[PROPOSAL] Theta sketch interoperability fixtures in iceberg-verification",
-          "url": "https://lists.apache.org/thread/nw89lfz0rcqo01jbmldlhspxgmt5vrxr"
+          "id": "iceberg-ml-2k2dm88ph2ctpo0jhv3mmxkhvl61bbqf",
+          "title": "Index Sync on Monday (12/21) \u2013 Canceled",
+          "url": "https://lists.apache.org/thread/2k2dm88ph2ctpo0jhv3mmxkhvl61bbqf"
         }
       ]
     }
@@ -47,12 +47,12 @@
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-18T11:52:11.165846+00:00",
-  "item_count": 12,
+  "generated_at": "2026-12-19T11:19:53.994082+00:00",
+  "item_count": 13,
   "period": "last_7_days",
   "coverage": {
     "from": "2026-12-14",
-    "to": "2026-12-18",
-    "thread_count": 12
+    "to": "2026-12-19",
+    "thread_count": 13
   }
 }

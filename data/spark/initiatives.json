@@ -1,7 +1,7 @@
 {
   "project_id": "spark",
-  "generated_at": "2026-12-19T11:25:41.769474+00:00",
-  "total": 187,
+  "generated_at": "2026-12-20T11:33:13.142775+00:00",
+  "total": 181,
   "initiatives": [
     {
       "id": "spark-init-spark-jira-SPARK-57703",
@@ -104,14 +104,10 @@
     },
     {
       "id": "spark-init-spark-jira-SPARK-31357",
-      "title": "DataSourceV2 View Catalog",
-      "summary": "The initiative extends DataSourceV2 with a comprehensive catalog API for view metadata, storing original SQL and related information. It introduces materialized views as first\u2011class catalog objects, providing full SQL command support and integration with Iceberg for metadata management and freshness checks.",
-      "status": "proposal",
-      "key_points": [
-        "Adds catalog API for view metadata, persisting SQL text and metadata",
-        "Introduces materialized views as first\u2011class catalog objects with CREATE, REFRESH, DROP, ALTER, SHOW, DESCRIBE commands",
-        "Integrates with Iceberg to record source states and perform freshness checks"
-      ],
+      "title": "Materialized Views in DSv2 Catalogs",
+      "summary": "The initiative proposes a unified catalog API for view metadata in DataSourceV2",
+      "status": "discussion",
+      "key_points": [],
       "proposal_ids": [
         "spark-jira-SPARK-31357",
         "spark-ml-f25kjvskjfr8z2yjopv3wns7ktq9byvx",
@@ -139,13 +135,12 @@
     {
       "id": "spark-init-spark-ml-c5k4hrfkombmko3fwctxg8c3thollc99",
       "title": "Cached RDDs Observability",
-      "summary": "The proposal introduces a REST API and UI graphs to expose memory and disk usage of cached RDDs over time, improving Spark\u2019s storage observability. It adds snapshot data to the AppStatusStore with configurable retention, while noting potential increases in memory usage and event log size.",
+      "summary": "The proposal aims to improve visibility of cached RDDs by adding a REST API and UI graphs that display memory and disk usage over time. It introduces snapshot objects, new configurations, and optional timestamp fields to enable time\u2011based monitoring. The goal is to help users detect caching issues and make informed decisions.",
       "status": "discussion",
       "key_points": [
-        "Add REST API for RDD storage snapshots",
-        "Add UI graphs for memory/disk usage over time",
-        "Configure snapshot retention to limit memory impact",
-        "Identify risks of increased memory usage and event log size"
+        "Expose memory and disk usage of cached RDDs over time",
+        "Add REST API and UI graphs for RDD storage metrics",
+        "Introduce snapshot objects and new configuration options"
       ],
       "proposal_ids": [
         "spark-ml-c5k4hrfkombmko3fwctxg8c3thollc99"
@@ -167,13 +162,13 @@
     },
     {
       "id": "spark-init-spark-jira-SPARK-62609",
-      "title": "UUID Data Type for Spark",
-      "summary": "Spark SQL is proposing a native UUID data type that stores 128\u2011bit identifiers in canonical form, enabling efficient comparison, hashing, and Parquet storage. The proposal introduces typed literals and functions such as uuidv4 and uuidv7 to simplify UUID handling. It aims to reduce parsing overhead and improve performance.",
+      "title": "Add UUID Data Type",
+      "summary": "Spark SQL is proposing a native UUID data type that stores 128\u2011bit identifiers in canonical form, enabling efficient comparison, hashing, and Parquet storage. The proposal also introduces typed literals and functions such as uuidv4 and uuidv7 to simplify UUID generation and manipulation.",
       "status": "discussion",
       "key_points": [
-        "Native 128\u2011bit UUID storage",
-        "Typed literals and UUID functions (uuidv4, uuidv7)",
-        "Improved performance and Parquet compatibility"
+        "Native 128\u2011bit UUID type",
+        "16\u2011byte storage and typed literals",
+        "Functions uuidv4 and uuidv7 for generation"
       ],
       "proposal_ids": [
         "spark-jira-SPARK-62609",
@@ -189,103 +184,45 @@
       "archived": false
     },
     {
-      "id": "spark-init-spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10",
-      "title": "Query Rewrites Using Table Constraints",
-      "summary": "> +1 > > On Mon, 19 Sept 2022 at 09:15, Yikun Jiang <yi...@gmail.com> wrote: > >> Hi, all >> >> I would like to start the discussion for supporting Docker Official Image >> for Spark. > +1 (non-bindin",
-      "status": "released",
+      "id": "spark-init-spark-jira-SPARK-51207",
+      "title": "Query Rewrites Based on Table Constraints",
+      "summary": "",
+      "status": "discussion",
       "key_points": [],
       "proposal_ids": [
         "spark-jira-SPARK-51207",
-        "spark-jira-SPARK-40513",
-        "spark-jira-SPARK-45923",
+        "spark-jira-SPARK-57487",
+        "spark-jira-SPARK-56599",
         "spark-ml-gcvg2m6fm0wqnxvl7bkr23m977650g2y",
-        "spark-ml-ksxxpjsj1z0h0yp6yrg0v4b4q9nrlvrj",
-        "spark-ml-jp456tktqwdns6gs5jv506b08c6n4f1t",
-        "spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10",
-        "spark-ml-j5sm6do6pvgohohot6bb4rvbvlkzvf4c",
-        "spark-ml-rv8l97x6398rc8rljrpolrvnk7cv29mf",
-        "spark-ml-4qozg1rdvv2vvltp858sygj31jrpskx5",
-        "spark-ml-zwdc4tg5o00mmbr3l1xkbhf95s5ol4dn",
-        "spark-ml-j71zm1fx4xfwcz675gr0xt7y25kg62nz",
-        "spark-ml-zxx7m3o0blj605c61rj0lhcf84jsc4fk",
-        "spark-ml-o02o91p25d2ztdoyxh0l3n5dwywk617y",
-        "spark-ml-cz8c347sm85s3wdwd6kzrs62dt8bmqt9",
-        "spark-ml-4c43vymcx0g7o22dwtm0ow7kvjdroxnp",
-        "spark-ml-4jsslt71r5xxppd2494h9gnzlr7pslyb",
-        "spark-ml-jrg0bpjwn278t8mfvlroy5v6pwkdjlcs",
-        "spark-ml-k6k50ck0b7djlmnt8t45720jx2qov678",
-        "spark-ml-64wvb2mko1f193zx9x1fpxnwkxxpq1h3",
-        "spark-ml-x4pn230qw1rtcpv36o9530f3hkzllrck",
-        "spark-ml-5rrbrh3314wqbydfdhlz4508glm7942c",
-        "spark-ml-z8s9149z85898vjy7lxkyyysn25zwpsh",
+        "spark-ml-9wworjnn2zcs15m83dlfphq0bb8jkqt5",
+        "spark-ml-qb71ldsjt9wllvc3jzst4v4zhhsq6tdb",
+        "spark-ml-sgq3c866w29mgw1ox1vbzmocm16fqskt",
+        "spark-ml-jyrkckgj4ppnc1zoy19g70h63znx7c30",
+        "spark-ml-4gk7hqfwsz1s05hj47zyg8dqnqhcsmmr",
+        "spark-ml-x1ffhc6llygfz666hctpt4d8fd3g5cv1",
+        "spark-ml-wvl17yl1tyjzfkn05jvkjkk0b2367k60",
+        "spark-ml-3h7nddnom2s6c0lqxptobjso1kyr0ynt",
+        "spark-ml-p2cwngj9bmtcbmyplds833s9lwts8bwc",
         "spark-ml-v6v94mw24xp81sbvoffzkwpks10wr54g",
-        "spark-ml-w7cxfzboh2vmcf1ypyy0gw7851j60vns",
-        "spark-ml-7jq0x4kr7pjl9zlynv771q1dpobm4jt8",
-        "spark-ml-9y3t9j6ntg30os6os1c30dy5b2prqt8y",
-        "spark-ml-5sr4d969ko15lx2qvqpv7sf2s388xkof",
-        "spark-ml-o1b34l69lm0ytf6y5m6y6tvovzx8sbpo",
-        "spark-ml-vjngbkzvlwjsgxwhp1moqp7t20yggqgp",
-        "spark-ml-9tm9ggr64b5ykv9yp52vxd18dpknrrtg",
-        "spark-ml-zhcv1og8767151zd9rdl1tpp53wz64pf",
-        "spark-ml-5jm5fqbyo0wzyr8bpcyysy41t87kwzo1",
-        "spark-ml-lpxod623zhl9hof68rpcxn93t2jcozno",
-        "spark-ml-1c6hkd0srnqc82fw60vgj158glsq5f3z",
-        "spark-ml-l5ko8ggmlnz29s9m71dkv1pqq8rphqc3",
-        "spark-ml-qmnc7wytbdwdo10pryt7xz5wnfqrklrb",
-        "spark-ml-v38n7lo5xfy1gw52y5qto4soppylz9jz",
         "spark-ml-nl8n7hggt6l69wjlvqztoko6d1sjvzbb",
         "spark-ml-jqj2z8ff3lk6wp3603jdhcnshr8p3s96",
         "spark-ml-lsv8f829ps0bog41fjoqc45xk7m574ly",
         "spark-ml-f9vn5l96ztth6mrb655zgvckfhmvq25b",
         "spark-ml-35ocdboq413nwxshfr9o8g0v5lk4y86n",
-        "spark-ml-rt924d38oq37rvgd13g4p0n4nnzpv8h6",
         "spark-ml-njqjcryq0lot9rkbf10mtvf7d1t602bj",
-        "spark-ml-m1nkcpnnf9256ngh24v4kv1tjvfd9zpp",
-        "spark-ml-gpsw7k5q4v4y4n8d25zoj47ck6pxldq5",
-        "spark-ml-04k62jn7k6dqhtov44yg9c6gkowyy47n",
-        "spark-ml-of245s7z03w99lbj0txyqjvshdsohsk8",
-        "spark-ml-y0fhglwjdrt90qjd0ntgvy0qodzdtzmn",
-        "spark-ml-d90x347og27ooh5svs8nqwfkzo4h9xpx",
-        "spark-ml-s9m1pvjogfwpkhjbythpojdvj05yylz7",
-        "spark-ml-gwrglhvmvfyvm26lqknbz83j03t8b92b",
-        "spark-ml-kbh2cf37sbrn8l05dhlwfbrbl0x2nmjr",
-        "spark-ml-wzbxqlcyyo10cb8jfc8od81zhg18qpj2",
-        "spark-ml-92v6mgyk9kvzcfygf52rdkht6tj2c17p",
-        "spark-ml-kvcf74n603nspg4j7whhst06zdmk66th",
-        "spark-ml-4pxf0r1x6wwryd21b0ljyzplhlxhr152",
-        "spark-ml-h4spt3qvqkjy7jpxodr97nf6yv85gskr",
-        "spark-ml-pwhdyk0qt82w5rl1vvg7xhbg37wdlx71",
-        "spark-ml-5hr90lz2w6xjpk25b41pkl4fxqlcms4x",
-        "spark-ml-o1o9n1t036rmfp45q1jrjs0zzzx0j156",
-        "spark-ml-lr1h56rs88sdpt503swzp0rx4htfkf61",
-        "spark-ml-k8skf16wyn6rg9n0vd0t6l3bhw7c9svq",
+        "spark-ml-f28h0brncmkoyv5mtsqtxx38hx309c2j",
+        "spark-ml-hpkrbdwfrzq3r19z89zn4wd9gt0dhwvo",
+        "spark-ml-9n6k6c3no9chbv11hc6210tkx9oygnj2",
+        "spark-ml-kylocl9zb6p686qwhypcx4wv2y4hv2h1",
         "spark-ml-7boyj2nlrxgwfzm4l78lp5w90lsjdqfl",
         "spark-ml-7x5s8fpg16jvlm4cng5kvfk3njhwd0zh",
-        "spark-ml-zgj1db8wht6o10prx49j5fbh092z934q",
-        "spark-ml-ro6olodm1jzdffwjx4oc7ol7oh6kshbl",
-        "spark-ml-l1793y5224n8bqkp3s6ltgkykso4htb3",
-        "spark-ml-p5z49m50823y98vtb74hshjbqt9gzgg5",
-        "spark-ml-gkdtqsb0zkhzcbb4kh17fpwddl4r5h7z",
-        "spark-ml-b9yy4p08856dgfs894nt4y2khcnckd3t",
-        "spark-ml-l2hhc6y2stfgy6hxddpo4ycgs4lszhcx",
+        "spark-ml-smpwykpoqr0y5r5xgc9jpt1fjm72fvck",
         "spark-ml-w0px7hdzqko5lt4ryv5yvxtny5jmgh9t",
-        "spark-ml-2z3rfzmq8bv01yrmchs87g82grbzfz0m",
-        "spark-ml-h4dw28rb00xjrywoc151jlhw24o3yfb8",
-        "spark-ml-od9whzo97w1lv3dsk039zodk6s14vvsm",
-        "spark-ml-mj3cf661jg2lc3gq5wjp07tbwpol532b",
-        "spark-ml-jmkpt7yohhmh2mzjvdd127hos2snx33k",
-        "spark-ml-3dld1gv718qrbrrl6k4zc6v4w3fwgmtc",
-        "spark-ml-tsq0237k4kx05vk4nms3pxptd1hmqpzs",
-        "spark-ml-08xqf5r05gkfc9t5b2sks3xk391drnp9"
+        "spark-ml-z3sdowgvw5652jg3rv3t40po1q022cto",
+        "spark-ml-hdoo023600od62lgn8wx3j8kjy29l67c"
       ],
-      "proposal_count": 82,
+      "proposal_count": 30,
       "shared_docs": [
-        {
-          "url": "https://docs.google.com/document/d/1nN-pKuvt-amUcrkTvYAQ-bJBgtsWb9nAkNoVNRM2S2o",
-          "kind": "google_doc",
-          "fetched": true,
-          "title": "\ufeffSupport Docker Official Image for Spark"
-        },
         {
           "url": "https://docs.google.com/document/d/1EHjB4W1LjiXxsK_G7067j9pPX0y15LUF1Z5DlUPoPIo",
           "kind": "google_doc",
@@ -293,16 +230,27 @@
           "title": "\ufeffSPIP: Constraints in DSv2"
         },
         {
-          "url": "https://docs.google.com/document/d/1f5mm9VpSKeWC72Y9IiKN2jbBn32rHxjWKUfLRaGEcLE|https://docs.google.com/document/d/1f5mm9VpSKeWC72Y9IiKN2jbBn32rHxjWKUfLRaGEcLE/edit#heading=h.hhham7siu2vi",
+          "url": "https://docs.google.com/document/d/1-Wiw9U54ESpbLakb9Cn_mO4AviM4nrk4TF7rNhI3JZg/edit?usp=sharing",
           "kind": "google_doc",
           "fetched": true,
-          "title": "\ufeffSPIP : Spark Kubernetes[a][b] Operator[c][d][e]"
+          "title": "\ufeffTab 1"
+        },
+        {
+          "url": "https://docs.google.com/document/d/17vcw411PxSRLWoK-BiLI56UiNdokLWtovF8JZUlDTOo/edit?usp=sharing",
+          "kind": "google_doc",
+          "fetched": true,
+          "title": "\ufeffSPIP: DSV2 Enhanced Partition Stats Filtering"
         },
         {
           "url": "https://docs.google.com/document/d/1PsSTngFuRVEOvUGzp_25CQL1yfzFHFr02XdMfQ7jOM4",
           "kind": "google_doc",
           "fetched": true,
           "title": "\ufeffSPIP: Declarative Pipeline Framework for Apache Spark"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1foTkDSM91VxKgkEcBMsuAvEjNybjja-uHk-r3vtXWFE",
+          "kind": "google_doc",
+          "fetched": false
         }
       ],
       "last_activity": "2026-12-17T05:46:44+00:00",
@@ -310,16 +258,16 @@
         "shared_doc",
         "cross_source",
         "vote_thread",
-        "topic:apache-spark",
-        "topic:spark"
+        "topic:result",
+        "topic:vote-passes"
       ],
       "archived": false
     },
     {
       "id": "spark-init-spark-jira-SPARK-21190",
       "title": "[SPIP] AI Functions for Spark",
-      "summary": "",
-      "status": "discussion",
+      "summary": "> +1 > > On Thu, Apr 25, 2024, 5:41\u202fPM Dongjoon Hyun <do...@gmail.com> > wrote: > >> FYI, there is a proposal to drop Python 3.8 because its EOL is October >> 2024. \u53d1\u4ef6\u4eba: Ruifeng Zheng <ru...@apache.or",
+      "status": "released",
       "key_points": [],
       "proposal_ids": [
         "spark-jira-SPARK-58240",
@@ -384,8 +332,8 @@
         "shared_doc",
         "cross_source",
         "vote_thread",
-        "topic:spark",
-        "topic:python"
+        "topic:python",
+        "topic:spark"
       ],
       "archived": false
     },
@@ -699,34 +647,6 @@
       "archived": false
     },
     {
-      "id": "spark-init-spark-ml-9wworjnn2zcs15m83dlfphq0bb8jkqt5",
-      "title": "SPIP Dependency-Constraints Query Planning",
-      "summary": "The proposal suggests leveraging Iceberg V4 constraints\u2014functional and order dependencies\u2014to inform Spark\u2019s query planner and avoid unnecessary shuffles. By trusting user-defined constraints via an opt\u2011in configuration, Spark\u2019s EnsureRequirements can skip shuffles that would otherwise be added to satisfy partitioning or ordering requirements. This builds on existing support for primary key, unique, and check constraints and aims to reduce data processing costs.",
-      "status": "discussion",
-      "key_points": [
-        "Use Iceberg V4 constraints to inform Spark\u2019s query planner",
-        "Trust user-defined constraints to avoid unnecessary shuffles",
-        "Extends existing constraint types like primary key, unique, and check"
-      ],
-      "proposal_ids": [
-        "spark-ml-9wworjnn2zcs15m83dlfphq0bb8jkqt5"
-      ],
-      "proposal_count": 1,
-      "shared_docs": [
-        {
-          "url": "https://docs.google.com/document/d/1Bb7sPM-d5kxWZB5j3Ucj9VUD51F7F7Ga/edit",
-          "kind": "google_doc",
-          "fetched": true,
-          "title": "\ufeffSPIP: Dependency-Constraints-Aware Query Planning"
-        }
-      ],
-      "last_activity": "2026-12-13T09:07:54+00:00",
-      "signals": [
-        "shared_doc"
-      ],
-      "archived": false
-    },
-    {
       "id": "spark-init-spark-ml-vdkxx3xfgy8fyn04ny2c0pozkf5440ot",
       "title": "[VOTE] SPIP: ADBC Data Source",
       "summary": "Vote VETOED \u2014 1 veto(es) recorded",
@@ -747,7 +667,7 @@
     {
       "id": "spark-init-spark-ml-xfnzkg5fbz5jwvdp7jn355wxd8fr9qwt",
       "title": "SPIP: Spark Connect Parallel Read Improvements via ADBC",
-      "summary": "The discussion focuses on removing the driver bottleneck in Spark Connect by leveraging the Arrow Database Connectivity (ADBC) specification for per\u2011partition reads. By standardizing parallel read opt",
+      "summary": "The discussion proposes leveraging Arrow Database Connectivity (ADBC) to enable parallel reads in Spark Connect, thereby eliminating the driver bottleneck when fetching results. By standardizing per-p",
       "status": "proposal",
       "key_points": [],
       "proposal_ids": [
@@ -1165,6 +1085,112 @@
       "last_activity": "2026-11-24T13:47:08+00:00",
       "signals": [
         "shared_doc"
+      ],
+      "archived": false
+    },
+    {
+      "id": "spark-init-spark-jira-SPARK-45923",
+      "title": "Apache Spark 3.5.10 released",
+      "summary": "> +1 > > On Mon, 19 Sept 2022 at 09:15, Yikun Jiang <yi...@gmail.com> wrote: > >> Hi, all >> >> I would like to start the discussion for supporting Docker Official Image >> for Spark. > +1 (non-bindin",
+      "status": "released",
+      "key_points": [],
+      "proposal_ids": [
+        "spark-jira-SPARK-40513",
+        "spark-jira-SPARK-45923",
+        "spark-ml-ksxxpjsj1z0h0yp6yrg0v4b4q9nrlvrj",
+        "spark-ml-jp456tktqwdns6gs5jv506b08c6n4f1t",
+        "spark-ml-thv6y8yhl6yd0n1xj92cd76msxskrd10",
+        "spark-ml-j5sm6do6pvgohohot6bb4rvbvlkzvf4c",
+        "spark-ml-rv8l97x6398rc8rljrpolrvnk7cv29mf",
+        "spark-ml-zh5o1wgnoogmmc6xor7qotgf7n8xqzy8",
+        "spark-ml-wlgwcn119msxgoq9r19chhrzo6whkr86",
+        "spark-ml-wp82v45rc51ztx191fzmoh1vb4tttzc8",
+        "spark-ml-4qozg1rdvv2vvltp858sygj31jrpskx5",
+        "spark-ml-zwdc4tg5o00mmbr3l1xkbhf95s5ol4dn",
+        "spark-ml-j71zm1fx4xfwcz675gr0xt7y25kg62nz",
+        "spark-ml-zxx7m3o0blj605c61rj0lhcf84jsc4fk",
+        "spark-ml-o02o91p25d2ztdoyxh0l3n5dwywk617y",
+        "spark-ml-cz8c347sm85s3wdwd6kzrs62dt8bmqt9",
+        "spark-ml-4c43vymcx0g7o22dwtm0ow7kvjdroxnp",
+        "spark-ml-4jsslt71r5xxppd2494h9gnzlr7pslyb",
+        "spark-ml-jrg0bpjwn278t8mfvlroy5v6pwkdjlcs",
+        "spark-ml-k6k50ck0b7djlmnt8t45720jx2qov678",
+        "spark-ml-64wvb2mko1f193zx9x1fpxnwkxxpq1h3",
+        "spark-ml-x4pn230qw1rtcpv36o9530f3hkzllrck",
+        "spark-ml-5rrbrh3314wqbydfdhlz4508glm7942c",
+        "spark-ml-z8s9149z85898vjy7lxkyyysn25zwpsh",
+        "spark-ml-w7cxfzboh2vmcf1ypyy0gw7851j60vns",
+        "spark-ml-7jq0x4kr7pjl9zlynv771q1dpobm4jt8",
+        "spark-ml-9y3t9j6ntg30os6os1c30dy5b2prqt8y",
+        "spark-ml-5sr4d969ko15lx2qvqpv7sf2s388xkof",
+        "spark-ml-o1b34l69lm0ytf6y5m6y6tvovzx8sbpo",
+        "spark-ml-vjngbkzvlwjsgxwhp1moqp7t20yggqgp",
+        "spark-ml-9tm9ggr64b5ykv9yp52vxd18dpknrrtg",
+        "spark-ml-zhcv1og8767151zd9rdl1tpp53wz64pf",
+        "spark-ml-5jm5fqbyo0wzyr8bpcyysy41t87kwzo1",
+        "spark-ml-lpxod623zhl9hof68rpcxn93t2jcozno",
+        "spark-ml-1c6hkd0srnqc82fw60vgj158glsq5f3z",
+        "spark-ml-l5ko8ggmlnz29s9m71dkv1pqq8rphqc3",
+        "spark-ml-qmnc7wytbdwdo10pryt7xz5wnfqrklrb",
+        "spark-ml-v38n7lo5xfy1gw52y5qto4soppylz9jz",
+        "spark-ml-rt924d38oq37rvgd13g4p0n4nnzpv8h6",
+        "spark-ml-m1nkcpnnf9256ngh24v4kv1tjvfd9zpp",
+        "spark-ml-gpsw7k5q4v4y4n8d25zoj47ck6pxldq5",
+        "spark-ml-04k62jn7k6dqhtov44yg9c6gkowyy47n",
+        "spark-ml-of245s7z03w99lbj0txyqjvshdsohsk8",
+        "spark-ml-y0fhglwjdrt90qjd0ntgvy0qodzdtzmn",
+        "spark-ml-d90x347og27ooh5svs8nqwfkzo4h9xpx",
+        "spark-ml-s9m1pvjogfwpkhjbythpojdvj05yylz7",
+        "spark-ml-gwrglhvmvfyvm26lqknbz83j03t8b92b",
+        "spark-ml-kbh2cf37sbrn8l05dhlwfbrbl0x2nmjr",
+        "spark-ml-wzbxqlcyyo10cb8jfc8od81zhg18qpj2",
+        "spark-ml-92v6mgyk9kvzcfygf52rdkht6tj2c17p",
+        "spark-ml-kvcf74n603nspg4j7whhst06zdmk66th",
+        "spark-ml-4pxf0r1x6wwryd21b0ljyzplhlxhr152",
+        "spark-ml-h4spt3qvqkjy7jpxodr97nf6yv85gskr",
+        "spark-ml-pwhdyk0qt82w5rl1vvg7xhbg37wdlx71",
+        "spark-ml-5hr90lz2w6xjpk25b41pkl4fxqlcms4x",
+        "spark-ml-o1o9n1t036rmfp45q1jrjs0zzzx0j156",
+        "spark-ml-lr1h56rs88sdpt503swzp0rx4htfkf61",
+        "spark-ml-k8skf16wyn6rg9n0vd0t6l3bhw7c9svq",
+        "spark-ml-zgj1db8wht6o10prx49j5fbh092z934q",
+        "spark-ml-ro6olodm1jzdffwjx4oc7ol7oh6kshbl",
+        "spark-ml-l1793y5224n8bqkp3s6ltgkykso4htb3",
+        "spark-ml-p5z49m50823y98vtb74hshjbqt9gzgg5",
+        "spark-ml-gkdtqsb0zkhzcbb4kh17fpwddl4r5h7z",
+        "spark-ml-b9yy4p08856dgfs894nt4y2khcnckd3t",
+        "spark-ml-l2hhc6y2stfgy6hxddpo4ycgs4lszhcx",
+        "spark-ml-2z3rfzmq8bv01yrmchs87g82grbzfz0m",
+        "spark-ml-h4dw28rb00xjrywoc151jlhw24o3yfb8",
+        "spark-ml-od9whzo97w1lv3dsk039zodk6s14vvsm",
+        "spark-ml-mj3cf661jg2lc3gq5wjp07tbwpol532b",
+        "spark-ml-jmkpt7yohhmh2mzjvdd127hos2snx33k",
+        "spark-ml-3dld1gv718qrbrrl6k4zc6v4w3fwgmtc",
+        "spark-ml-tsq0237k4kx05vk4nms3pxptd1hmqpzs",
+        "spark-ml-08xqf5r05gkfc9t5b2sks3xk391drnp9"
+      ],
+      "proposal_count": 73,
+      "shared_docs": [
+        {
+          "url": "https://docs.google.com/document/d/1nN-pKuvt-amUcrkTvYAQ-bJBgtsWb9nAkNoVNRM2S2o",
+          "kind": "google_doc",
+          "fetched": true,
+          "title": "\ufeffSupport Docker Official Image for Spark"
+        },
+        {
+          "url": "https://docs.google.com/document/d/1f5mm9VpSKeWC72Y9IiKN2jbBn32rHxjWKUfLRaGEcLE|https://docs.google.com/document/d/1f5mm9VpSKeWC72Y9IiKN2jbBn32rHxjWKUfLRaGEcLE/edit#heading=h.hhham7siu2vi",
+          "kind": "google_doc",
+          "fetched": true,
+          "title": "\ufeffSPIP : Spark Kubernetes[a][b] Operator[c][d][e]"
+        }
+      ],
+      "last_activity": "2026-11-23T00:59:48+00:00",
+      "signals": [
+        "shared_doc",
+        "cross_source",
+        "vote_thread",
+        "topic:apache-spark",
+        "topic:spark"
       ],
       "archived": false
     },
@@ -1745,47 +1771,6 @@
       "archived": false
     },
     {
-      "id": "spark-init-spark-jira-SPARK-57487",
-      "title": "SPIP: Distributed Map Join for Medium-Sized Build Tables",
-      "summary": "Broadcast hash join is limited by driver memory and executor broadcast threshold \u2014 tables between ~200MB and 2GB often fall back to expensive shuffle joins, causing unnecessary data movement on\u00a0the pr",
-      "status": "proposal",
-      "key_points": [],
-      "proposal_ids": [
-        "spark-jira-SPARK-57487",
-        "spark-ml-qb71ldsjt9wllvc3jzst4v4zhhsq6tdb",
-        "spark-ml-4gk7hqfwsz1s05hj47zyg8dqnqhcsmmr",
-        "spark-ml-x1ffhc6llygfz666hctpt4d8fd3g5cv1",
-        "spark-ml-wvl17yl1tyjzfkn05jvkjkk0b2367k60",
-        "spark-ml-3h7nddnom2s6c0lqxptobjso1kyr0ynt",
-        "spark-ml-p2cwngj9bmtcbmyplds833s9lwts8bwc",
-        "spark-ml-z3sdowgvw5652jg3rv3t40po1q022cto",
-        "spark-ml-hdoo023600od62lgn8wx3j8kjy29l67c"
-      ],
-      "proposal_count": 9,
-      "shared_docs": [
-        {
-          "url": "https://docs.google.com/document/d/17vcw411PxSRLWoK-BiLI56UiNdokLWtovF8JZUlDTOo/edit?usp=sharing",
-          "kind": "google_doc",
-          "fetched": true,
-          "title": "\ufeffSPIP: DSV2 Enhanced Partition Stats Filtering"
-        },
-        {
-          "url": "https://docs.google.com/document/d/1foTkDSM91VxKgkEcBMsuAvEjNybjja-uHk-r3vtXWFE",
-          "kind": "google_doc",
-          "fetched": false
-        }
-      ],
-      "last_activity": "2026-08-24T21:50:32+00:00",
-      "signals": [
-        "shared_doc",
-        "cross_source",
-        "vote_thread",
-        "topic:enhanced-partition",
-        "topic:stats-filtering"
-      ],
-      "archived": false
-    },
-    {
       "id": "spark-init-spark-ml-vgg3omvqqmyo2c8w5rnnhl78k1rzp2qg",
       "title": "[SQL] Partial aggregation over contiguous ordered ranges",
       "summary": "For a grouping key K, suppose rows also have a logical ordering O, for example: (K, timestamp, eventId) The important difference is that the network shuffle contains compact states instead of all original rows. For workloads where a range may contain many rows but produces a small fixed-size state, this can significantly reduce shuffle volume and final-stage work.",
@@ -1831,43 +1816,6 @@
       "archived": false
     },
     {
-      "id": "spark-init-spark-ml-zh5o1wgnoogmmc6xor7qotgf7n8xqzy8",
-      "title": "Apache Spark 4.1.3 released",
-      "summary": "Apache Spark 4.1.3 is a new patch release of the 4.1 line containing security and correctness fixes based on the branch-4.1. Spark 4.1.3 is also available on PyPI (pyspark, pyspark-connect, pyspark-client) and the Maven Central Repository. > > Apache Spark 4.1.3 is a new patch release of the 4.1 line containing > security and correctness fixes based on the branch-4.1.",
-      "status": "released",
-      "key_points": [
-        "Thanks for that news, do you know when spark-core 4.1.3 will be published\nto Maven central?",
-        "I think the maven central website is having some difficulty, if you look at\nthe pom file directly it's there (\nhttps://r"
-      ],
-      "proposal_ids": [
-        "spark-ml-zh5o1wgnoogmmc6xor7qotgf7n8xqzy8"
-      ],
-      "proposal_count": 1,
-      "shared_docs": [],
-      "last_activity": "2026-07-30T22:17:53+00:00",
-      "signals": [],
-      "archived": false
-    },
-    {
-      "id": "spark-init-spark-ml-wlgwcn119msxgoq9r19chhrzo6whkr86",
-      "title": "Apache Spark 4.0.4 released",
-      "summary": "Apache Spark 4.0.4 is a new patch release of the 4.0 line containing security and correctness fixes based on the branch-4.0. Spark 4.0.4 is also available on PyPI (pyspark, pyspark-connect, pyspark-cl",
-      "status": "released",
-      "key_points": [],
-      "proposal_ids": [
-        "spark-ml-wlgwcn119msxgoq9r19chhrzo6whkr86",
-        "spark-ml-wp82v45rc51ztx191fzmoh1vb4tttzc8"
-      ],
-      "proposal_count": 2,
-      "shared_docs": [],
-      "last_activity": "2026-07-28T21:00:53+00:00",
-      "signals": [
-        "topic:apache-spark",
-        "topic:spark"
-      ],
-      "archived": false
-    },
-    {
       "id": "spark-init-spark-ml-02525gm3m2wkc23kvp96l4ztvnpgo9ys",
       "title": "Apache Spark K8s Operator 1.0.0 released",
       "summary": "- SparkApplication: submit and manage individual Spark applications (Java/Scala, PySpark, and SQL) with a rich state machine covering submission, execution, failure handling, retries, and resource cleanup. - Helm-chart based installation, published on Artifact Hub, with namespace-scoped RBAC and multi-namespace watching. - Production-grade operations: metrics, health probes, leader election, and extensive end-to-end test coverage via Chainsaw.",
@@ -1900,36 +1848,6 @@
       "shared_docs": [],
       "last_activity": "2026-07-26T21:02:58+00:00",
       "signals": [],
-      "archived": false
-    },
-    {
-      "id": "spark-init-spark-jira-SPARK-56599",
-      "title": "SPIP: Write schema narrowing for column-level UPDATE and MER",
-      "summary": "Row-level operations like UPDATE and MERGE are essential for modern data workflows, such as fixing ingestion errors or refreshing model scores in machine learning pipelines. For modern AI workloads in",
-      "status": "proposal",
-      "key_points": [],
-      "proposal_ids": [
-        "spark-jira-SPARK-56599",
-        "spark-ml-sgq3c866w29mgw1ox1vbzmocm16fqskt",
-        "spark-ml-jyrkckgj4ppnc1zoy19g70h63znx7c30"
-      ],
-      "proposal_count": 3,
-      "shared_docs": [
-        {
-          "url": "https://docs.google.com/document/d/1-Wiw9U54ESpbLakb9Cn_mO4AviM4nrk4TF7rNhI3JZg/edit?usp=sharing",
-          "kind": "google_doc",
-          "fetched": true,
-          "title": "\ufeffTab 1"
-        }
-      ],
-      "last_activity": "2026-07-14T00:10:46+00:00",
-      "signals": [
-        "shared_doc",
-        "cross_source",
-        "vote_thread",
-        "topic:merge",
-        "topic:schema-narrowing"
-      ],
       "archived": false
     },
     {
@@ -3568,26 +3486,6 @@
       "archived": false
     },
     {
-      "id": "spark-init-spark-ml-f28h0brncmkoyv5mtsqtxx38hx309c2j",
-      "title": "Release Apache Spark 3.5.1 (RC2)",
-      "summary": "> > $ git log --oneline v3.5.0..HEAD | wc -l > 202 > > Also, there are 180 JIRA tickets containing 3.5.1 as fixed version, and 10 resolved issues are either marked as blocker (even correctnes > +1 > >",
-      "status": "proposal",
-      "key_points": [],
-      "proposal_ids": [
-        "spark-ml-f28h0brncmkoyv5mtsqtxx38hx309c2j",
-        "spark-ml-hpkrbdwfrzq3r19z89zn4wd9gt0dhwvo",
-        "spark-ml-9n6k6c3no9chbv11hc6210tkx9oygnj2"
-      ],
-      "proposal_count": 3,
-      "shared_docs": [],
-      "last_activity": "2024-02-24T02:20:52+00:00",
-      "signals": [
-        "vote_thread",
-        "topic:apache-spark"
-      ],
-      "archived": false
-    },
-    {
       "id": "spark-init-spark-ml-5z0t5ctp96zx82mvx75v71gqr4fvxkd3",
       "title": "Release Spark 3.3.4 (RC1)",
       "summary": "Vote in progress: 0 binding +1, 6 non-binding +1",
@@ -3971,22 +3869,6 @@
       "signals": [
         "shared_doc"
       ],
-      "archived": false
-    },
-    {
-      "id": "spark-init-spark-ml-kylocl9zb6p686qwhypcx4wv2y4hv2h1",
-      "title": "[RESULT][SPIP] Lazy Materialization for Parquet Read Perform",
-      "summary": "The vote passes with 17 +1s (10 binding +1s).",
-      "status": "abandoned",
-      "key_points": [],
-      "proposal_ids": [
-        "spark-ml-kylocl9zb6p686qwhypcx4wv2y4hv2h1",
-        "spark-ml-smpwykpoqr0y5r5xgc9jpt1fjm72fvck"
-      ],
-      "proposal_count": 2,
-      "shared_docs": [],
-      "last_activity": "2023-02-17T09:28:25+00:00",
-      "signals": [],
       "archived": false
     },
     {

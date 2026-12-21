@@ -1,12 +1,12 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-20T11:25:23.132577+00:00",
+  "generated_at": "2026-12-21T14:02:06.824803+00:00",
   "total": 83,
   "initiatives": [
     {
       "id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533",
       "title": "FSST/OnPair string encoding recommendations",
-      "summary": "The initiative advances Parquet by introducing new logical types for serialized messages",
+      "summary": "",
       "status": "discussion",
       "key_points": [],
       "proposal_ids": [
@@ -150,8 +150,8 @@
     {
       "id": "parquet-init-parquet-ml-bqn0f3w7v6vw0wkw7vp9zvss1bk8hco7",
       "title": "Release Apache Parquet 1.18.2 RC0",
-      "summary": "",
-      "status": "discussion",
+      "summary": "## What's Changed * Bump actions/stale from 10 to 11 by @dependabot[bot] in https://github.com/apache/parquet-java/pull/3705 * Bump com.github.luben:zstd-jni from 1.5.7-11 to 1.5.7-12 by @dependabot[b",
+      "status": "released",
       "key_points": [],
       "proposal_ids": [
         "parquet-gh-rel-apache-parquet-1-18-2",
@@ -236,12 +236,12 @@
     {
       "id": "parquet-init-parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
       "title": "Parquet Size Recommendations",
-      "summary": "The initiative seeks to revise Parquet documentation by updating the row group size recommendation to a trade\u2011off\u2011based approach and removing the outdated 8KB page size guidance. It emphasizes considerations such as pruning, parallelism, writer memory usage, footer size, and compression effectiveness.",
+      "summary": "The initiative seeks to modernize Parquet documentation by revising the row group size recommendation and eliminating the 8KB page size guideline. It proposes a trade\u2011off based approach that balances pruning, parallelism, writer memory usage, and footer size, while acknowledging that 8KB pages are too small for effective compression.",
       "status": "discussion",
       "key_points": [
-        "Replace the 512MB\u20111GB row group recommendation with a trade\u2011off\u2011based guidance that balances pruning, parallelism, writer memory, and footer size.",
-        "Remove the 8KB page size recommendation and provide guidance on larger page sizes to improve compression.",
-        "Ensure documentation reflects these changes to help users optimize Parquet file performance."
+        "Replace the outdated 512MB\u20111GB row group recommendation with trade\u2011off based guidance",
+        "Remove the 8KB page size recommendation due to poor compression performance",
+        "Provide new recommendations that consider pruning, parallelism, writer memory, and footer size"
       ],
       "proposal_ids": [
         "parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
@@ -257,13 +257,13 @@
     },
     {
       "id": "parquet-init-parquet-ml-m3gs0h5qqd14j45pfktxxjk0q621qshb",
-      "title": "Parquet Metadata Enhancements",
-      "summary": "The initiative focuses on refining Parquet\u2019s metadata to improve reader efficiency and reduce file overhead. Proposals include adding page size information to the OffsetIndex, introducing a lightweight byte\u2011offset index for column metadata, and enhancing statistics granularity while deprecating rarely used fields.",
+      "title": "Parquet Index & Metadata Enhancements",
+      "summary": "The initiative focuses on improving Parquet\u2019s indexing and metadata handling to enhance query performance and resource management. It proposes adding page size information to the OffsetIndex, introducing a lightweight byte\u2011offset index to replace the FlatBuffer footer, and enabling page\u2011level GEO statistics for more efficient pruning.",
       "status": "discussion",
       "key_points": [
-        "Add page size data to OffsetIndex for memory bounding",
-        "Introduce a compact byte\u2011offset index pointing to column metadata",
-        "Add page\u2011level GEO statistics and deprecate unused file_path/file_offset fields"
+        "Add page size info to OffsetIndex for memory bounding",
+        "Introduce lightweight byte\u2011offset index to replace FlatBuffer footer",
+        "Enable page\u2011level GEO statistics for efficient pruning"
       ],
       "proposal_ids": [
         "parquet-ml-m3gs0h5qqd14j45pfktxxjk0q621qshb",

@@ -1,5 +1,5 @@
 {
-  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. Jack ran Specular on Iceberg core The discussion concerns how dates and timestamps with years outside the 0000-9999 range should be represented in JSON. Participants debate whether parsers should remain internal or be exposed as a public API, weighing maintenance overhead against downstream usability. It outlines manual fixture generation, a verification framework, and a plan to compare decoded sketches against expected values rather than raw bytes.",
+  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. Jack ran Specular on Iceberg core Two pull requests aim to cut latency in Spark 4.2\u2019s create_changelog_view by removing unnecessary shuffles. The first PR skips shuffle and sort when grouping is unnecessary, yielding 26\u201360% lower latency, while the second reuses existing scan partitioning on bucketed tables, cutting time by 47\u201350%. The video previews the upcoming Apache Iceberg Summit 2027, announcing the dates, location, and encouraging attendees to submit talks.",
   "highlights": [
     {
       "text": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the\u2026",
@@ -12,32 +12,32 @@
       ]
     },
     {
-      "text": "The discussion proposes allowing a FileIO to carry a SessionContext so that user identity can be propagated across distributed nodes, and adding an optional Aut\u2026",
+      "text": "The discussion explores how Iceberg could reduce or eliminate the need to write a root manifest file for commits, proposing three approaches: a catalog\u2011built ro\u2026",
       "sources": [
         {
-          "id": "iceberg-ml-h86k2wt4johg62rosdw5305scyx3kklv",
-          "title": "[DISCUSS] Creating a user's auth session from a SessionContext",
-          "url": "https://lists.apache.org/thread/h86k2wt4johg62rosdw5305scyx3kklv"
+          "id": "iceberg-ml-gkw7ngd2j1jm6qh0sm1yp9g50sq2fs6o",
+          "title": "[DISCUSS] Zero file commit",
+          "url": "https://lists.apache.org/thread/gkw7ngd2j1jm6qh0sm1yp9g50sq2fs6o"
         }
       ]
     },
     {
-      "text": "Jack ran Specular on Iceberg core",
+      "text": "Xander highlights an ambiguity in the AES GCM Stream spec regarding the starting block number, noting that all current implementations implicitly start at zero.\u2026",
       "sources": [
         {
-          "id": "iceberg-ml-of1q3md3m4how2n7k7zlwxmwyv4hsrpj",
-          "title": "[DISCUSS] Specular findings on iceberg-core (v2/v3 & REST)",
-          "url": "https://lists.apache.org/thread/of1q3md3m4how2n7k7zlwxmwyv4hsrpj"
+          "id": "iceberg-ml-ftr13bg541kfgr0p0b7wm4n4nywd5l1o",
+          "title": "[DISCUSS] Spec: AES GCM Stream block numbers start from 0",
+          "url": "https://lists.apache.org/thread/ftr13bg541kfgr0p0b7wm4n4nywd5l1o"
         }
       ]
     },
     {
-      "text": "The discussion concerns how dates and timestamps with years outside the 0000-9999 range should be represented in JSON. Java 1.10.0 uses a signed format (e.g., +\u2026",
+      "text": "A pull request (PR #17742) addresses a memory leak in the Arrow vectorized reader for dictionary-encoded columns. The PR was approved by two non-binding reviewe\u2026",
       "sources": [
         {
-          "id": "iceberg-ml-7gg896llhcvsgyzjc7wf3jjn63qd8dwm",
-          "title": "[DISCUSS] Year format in JSON single-value serialization for dates and timestamps",
-          "url": "https://lists.apache.org/thread/7gg896llhcvsgyzjc7wf3jjn63qd8dwm"
+          "id": "iceberg-ml-bkft2ckvo2c42vqsvmodwyhowjxsgq2f",
+          "title": "[DISCUSS] Review Request Arrow: Release vectors decoded from dictionary encoded columns (#17742)",
+          "url": "https://lists.apache.org/thread/bkft2ckvo2c42vqsvmodwyhowjxsgq2f"
         }
       ]
     }
@@ -47,12 +47,12 @@
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-20T11:28:23.079714+00:00",
+  "generated_at": "2026-12-21T13:59:44.181453+00:00",
   "item_count": 13,
   "period": "last_7_days",
   "coverage": {
     "from": "2026-12-14",
-    "to": "2026-12-20",
+    "to": "2026-12-21",
     "thread_count": 13
   }
 }

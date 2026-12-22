@@ -1,5 +1,5 @@
 {
-  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. Jack ran Specular on Iceberg core Two pull requests aim to cut latency in Spark 4.2\u2019s create_changelog_view by removing unnecessary shuffles. The first PR skips shuffle and sort when grouping is unnecessary, yielding 26\u201360% lower latency, while the second reuses existing scan partitioning on bucketed tables, cutting time by 47\u201350%. The video previews the upcoming Apache Iceberg Summit 2027, announcing the dates, location, and encouraging attendees to submit talks.",
+  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. PartitionStatsHandler can produce incorrect statistics when writers other than Java record ADDED and DELETED entries inconsistently, leading to negative or inflated counts. The community noted that some findings overlapped with existing work, highlighted the need for human review of AI\u2011generated reports, and discussed reproducing the bugs with JUnit tests. The first PR skips shuffle and sort when grouping is unnecessary, yielding 26\u201360% lower latency, while the second reuses existing scan partitioning on bucketed tables, cutting time by 47\u201350%.",
   "highlights": [
     {
       "text": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the\u2026",
@@ -12,32 +12,32 @@
       ]
     },
     {
-      "text": "The discussion explores how Iceberg could reduce or eliminate the need to write a root manifest file for commits, proposing three approaches: a catalog\u2011built ro\u2026",
+      "text": "PartitionStatsHandler can produce incorrect statistics when writers other than Java record ADDED and DELETED entries inconsistently, leading to negative or infl\u2026",
       "sources": [
         {
-          "id": "iceberg-ml-gkw7ngd2j1jm6qh0sm1yp9g50sq2fs6o",
-          "title": "[DISCUSS] Zero file commit",
-          "url": "https://lists.apache.org/thread/gkw7ngd2j1jm6qh0sm1yp9g50sq2fs6o"
+          "id": "iceberg-ml-st8slj30678bzw7ovofbvlt305rhb9z6",
+          "title": "[DISCUSS] Incremental partition statistics rely on ADDED and DELETED manifest entries",
+          "url": "https://lists.apache.org/thread/st8slj30678bzw7ovofbvlt305rhb9z6"
         }
       ]
     },
     {
-      "text": "Xander highlights an ambiguity in the AES GCM Stream spec regarding the starting block number, noting that all current implementations implicitly start at zero.\u2026",
+      "text": "Specular, an automated formal\u2011verification tool, uncovered 65 bugs in Apache Iceberg core, 56 of which were new, covering issues like duplicate deletion vectors\u2026",
       "sources": [
         {
-          "id": "iceberg-ml-ftr13bg541kfgr0p0b7wm4n4nywd5l1o",
-          "title": "[DISCUSS] Spec: AES GCM Stream block numbers start from 0",
-          "url": "https://lists.apache.org/thread/ftr13bg541kfgr0p0b7wm4n4nywd5l1o"
+          "id": "iceberg-ml-of1q3md3m4how2n7k7zlwxmwyv4hsrpj",
+          "title": "[DISCUSS] Specular findings on iceberg-core (v2/v3 & REST)",
+          "url": "https://lists.apache.org/thread/of1q3md3m4how2n7k7zlwxmwyv4hsrpj"
         }
       ]
     },
     {
-      "text": "A pull request (PR #17742) addresses a memory leak in the Arrow vectorized reader for dictionary-encoded columns. The PR was approved by two non-binding reviewe\u2026",
+      "text": "A proposal to extend Iceberg V4 constraints with functional dependency and order dependency types, allowing users to declare column relationships that can be tr\u2026",
       "sources": [
         {
-          "id": "iceberg-ml-bkft2ckvo2c42vqsvmodwyhowjxsgq2f",
-          "title": "[DISCUSS] Review Request Arrow: Release vectors decoded from dictionary encoded columns (#17742)",
-          "url": "https://lists.apache.org/thread/bkft2ckvo2c42vqsvmodwyhowjxsgq2f"
+          "id": "iceberg-ml-kk27zqmwkzgd914k2s3lxgos6v9pjffk",
+          "title": "[DISCUSS] New V4 Constraint Types: Functional & Order Dependency Constraints",
+          "url": "https://lists.apache.org/thread/kk27zqmwkzgd914k2s3lxgos6v9pjffk"
         }
       ]
     }
@@ -47,12 +47,12 @@
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-21T13:59:44.181453+00:00",
-  "item_count": 13,
+  "generated_at": "2026-12-22T13:17:33.819874+00:00",
+  "item_count": 12,
   "period": "last_7_days",
   "coverage": {
-    "from": "2026-12-14",
-    "to": "2026-12-21",
-    "thread_count": 13
+    "from": "2026-12-16",
+    "to": "2026-12-22",
+    "thread_count": 12
   }
 }

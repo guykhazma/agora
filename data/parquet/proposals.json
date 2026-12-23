@@ -1,6 +1,6 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-22T13:13:56.307639+00:00",
+  "generated_at": "2026-12-23T12:55:03.391120+00:00",
   "total": 326,
   "proposals": [
     {
@@ -3218,14 +3218,19 @@
       "author": "Divjot Arora via dev <de...@parquet.apache.org>",
       "state": "open",
       "created_at": "2026-12-22T11:38:11+00:00",
-      "updated_at": "2026-12-22T12:42:17+00:00",
+      "updated_at": "2026-12-22T21:43:00+00:00",
       "body": "Hi everyone,\n\nI propose the following RC to be released as official Apache Parquet 1.19.0\nrelease.\n\nThe commit id is 9ec35a84f277f446187ecbde36227148e6c3d80d\n* This corresponds to the tag: apache-parquet-1.19.0-rc10\n*\nhttps://github.com/apache/parquet-java/tree/9ec35a84f277f446187ecbde36227148e6c3d80d\n\nThe release tarball, signature, and checksums are here:\n* https://dist.apache.org/repos/dist/dev/parquet/apache-parquet-1.19.0-rc10\n\nYou can find the KEYS file here:\n* https://downloads.apache.org/parquet/KEYS\n\nYou can find the changelog here:\nhttps://github.com/apache/parquet-java/releases/tag/apache-parquet-1.19.0-rc10\n\nBinary artifacts are staged in Nexus here:\n* https://repository.apache.org/content/groups/staging/org/apache/parquet/\n* Staging repository ID: orgapacheparquet-1094\n\nPlease download, verify, and test.\n\nPlease vote in the next 72 hours.\n\n[ ] +1 Release this as Apache Parquet 1.19.0\n[ ] +0\n[ ] -1 Do not release this because...\n\nBest,\nDiv\n",
       "labels": [],
-      "linked_resources": [],
+      "linked_resources": [
+        {
+          "url": "https://github.com/apache/parquet-java/pull/4091",
+          "kind": "github_pr"
+        }
+      ],
       "llm_summary": "Vote in progress: 0 binding +1, 1 non-binding +1",
       "llm_status": "proposal",
-      "comment_count": 1,
-      "participant_count": 2,
+      "comment_count": 6,
+      "participant_count": 3,
       "vote_data": {
         "binding_plus1": 0,
         "nonbinding_plus1": 1,
@@ -3253,7 +3258,7 @@
         "method": "local",
         "prompt_version": 1
       },
-      "_content_hash": "af4c5e5e1933",
+      "_content_hash": "0c9ed08011e7",
       "observed_history": [],
       "initiative_id": "parquet-init-parquet-ml-kr98nossszx9c0hr4lwkx2409b8ofslb"
     },
@@ -3279,6 +3284,12 @@
       "llm_status": "discussion",
       "comment_count": 6,
       "participant_count": 5,
+      "summary_generation": {
+        "method": "llm",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "prompt_version": 1
+      },
       "llm_key_points": [
         "File type implementation ready for release",
         "Finite Vector and encryption fixes merged",
@@ -3289,14 +3300,8 @@
         "parquet-java",
         "file-type"
       ],
-      "summary_generation": {
-        "method": "llm",
-        "provider": "groq",
-        "model": "openai/gpt-oss-20b",
-        "prompt_version": 1
-      },
-      "_content_hash": "7439d257f5b0",
       "llm_title": "Parquet-java release discussion",
+      "_content_hash": "7439d257f5b0",
       "observed_history": [],
       "initiative_id": "parquet-init-parquet-ml-bcpt4vzs1tzny5y7qm4x3szvx7qclyzq"
     },
@@ -3330,19 +3335,18 @@
           "kind": "github_issue"
         }
       ],
-      "llm_summary": "The CWI team reviewed FSST/OnPair static symbol table string encodings, noting they achieve compression comparable to zstd while offering faster decoding and efficient point lookups. They recommend using 12/16\u2011bit symbols, per\u2011column per\u2011row\u2011group symbol tables, greedy matching, and lexicographically sorted tables. The next steps involve updating the specification, revising prototypes, and re\u2011evaluating results.",
+      "llm_summary": "The discussion covered feedback from the CWI team on FSST/OnPair static symbol table string encodings, noting they provide compression comparable to zstd but with faster decoding and efficient point lookups. Key recommendations include using 12/16\u2011bit symbols, per\u2011column per\u2011row\u2011group symbol tables, greedy matching, and lexicographic sorting of symbols. Next steps involve updating the specification, revising prototypes, and re\u2011evaluating results.",
       "llm_status": "discussion",
       "comment_count": 1,
       "participant_count": 2,
       "llm_key_points": [
-        "Compression comparable to zstd with faster decode",
-        "Recommend 12/16\u2011bit symbols and per\u2011column per\u2011row\u2011group tables",
-        "Greedy matching and lexicographic sorting for efficient lookups"
+        "FSST/OnPair offer zstd\u2011like compression with faster decoding and efficient lookups",
+        "Recommendations include 12/16\u2011bit symbols, per\u2011column per\u2011row\u2011group tables, greedy matching, and lexicographic sorting"
       ],
       "llm_topics": [
         "static-symbol-table",
         "performance",
-        "compression"
+        "string-encoding"
       ],
       "summary_generation": {
         "method": "llm",
@@ -3395,13 +3399,14 @@
           "kind": "github_pr"
         }
       ],
-      "llm_summary": "OnPair, a string encoding for Parquet, was updated to train only 12\u2011bit and 16\u2011bit dictionaries per column chunk, selecting the smaller estimated size. Benchmarks show it outperforms FSST, zstd, and lz4 in compression ratio (up to 3.57\u00d7) and decode speed (\u22484.5\u202fGB/s, five times faster than zstd). However, it offers little benefit on columns with whole\u2011value repeats.",
+      "llm_summary": "OnPair is a string encoding for Apache Parquet that uses 12\u2011bit and 16\u2011bit dictionaries per column chunk, selecting the smaller one to maximize compression. The latest update shows it achieves a median compression ratio of 3.57 on 13 target text columns, outperforming FSST, zstd, and lz4, and decodes at about 4.5\u202fGB/s\u2014roughly five times faster than zstd. However, OnPair offers little benefit for columns with whole\u2011value repeats.",
       "llm_status": "discussion",
       "comment_count": 0,
       "participant_count": 1,
       "llm_key_points": [
-        "Uses 12\u2011bit/16\u2011bit dictionary per column chunk",
-        "Outperforms other codecs in ratio and decode speed"
+        "OnPair selects 12\u2011bit or 16\u2011bit dictionaries per column chunk to minimize size",
+        "It outperforms FSST, zstd, and lz4 in compression ratio and decode speed on high\u2011cardinality text",
+        "Its advantage is limited for columns with whole\u2011value repeats"
       ],
       "llm_topics": [
         "string-encoding",

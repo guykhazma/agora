@@ -1,5 +1,5 @@
 {
-  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. PartitionStatsHandler can produce incorrect statistics when writers other than Java record ADDED and DELETED entries inconsistently, leading to negative or inflated counts. The community noted that some findings overlapped with existing work, highlighted the need for human review of AI\u2011generated reports, and discussed reproducing the bugs with JUnit tests. The first PR skips shuffle and sort when grouping is unnecessary, yielding 26\u201360% lower latency, while the second reuses existing scan partitioning on bucketed tables, cutting time by 47\u201350%.",
+  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. The discussion centers on updating the Iceberg table spec to sort all NaN values as equal and place them after Infinity, matching Java\u2019s Double.compare behavior. PartitionStatsHandler can produce incorrect statistics when writers other than Java record ADDED and DELETED entries inconsistently, leading to negative or inflated counts. The discussion proposes adding functional and order dependency constraints to Iceberg\u2019s V4 specification, allowing users to declare column relationships that engines can trust without enforcement to enable query optimizations.",
   "highlights": [
     {
       "text": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the\u2026",
@@ -12,32 +12,32 @@
       ]
     },
     {
-      "text": "PartitionStatsHandler can produce incorrect statistics when writers other than Java record ADDED and DELETED entries inconsistently, leading to negative or infl\u2026",
+      "text": "Jonas raises concerns about using v1::updateTable for V4 tables, noting that the response schema may break backward compatibility. He suggests that requiring v2\u2026",
       "sources": [
         {
-          "id": "iceberg-ml-st8slj30678bzw7ovofbvlt305rhb9z6",
-          "title": "[DISCUSS] Incremental partition statistics rely on ADDED and DELETED manifest entries",
-          "url": "https://lists.apache.org/thread/st8slj30678bzw7ovofbvlt305rhb9z6"
+          "id": "iceberg-ml-vzdl2g98mnp8m4y3tt0q0fy6o2vrsv1g",
+          "title": "Re: [DISCUSS] Initial IRC changes needed for Iceberg V4",
+          "url": "https://lists.apache.org/thread/vzdl2g98mnp8m4y3tt0q0fy6o2vrsv1g"
         }
       ]
     },
     {
-      "text": "Specular, an automated formal\u2011verification tool, uncovered 65 bugs in Apache Iceberg core, 56 of which were new, covering issues like duplicate deletion vectors\u2026",
+      "text": "Xander highlighted an ambiguity in the AES GCM Stream spec regarding whether block sequence numbers start at zero. All current implementations already use zero-\u2026",
       "sources": [
         {
-          "id": "iceberg-ml-of1q3md3m4how2n7k7zlwxmwyv4hsrpj",
-          "title": "[DISCUSS] Specular findings on iceberg-core (v2/v3 & REST)",
-          "url": "https://lists.apache.org/thread/of1q3md3m4how2n7k7zlwxmwyv4hsrpj"
+          "id": "iceberg-ml-ftr13bg541kfgr0p0b7wm4n4nywd5l1o",
+          "title": "[DISCUSS] Spec: AES GCM Stream block numbers start from 0",
+          "url": "https://lists.apache.org/thread/ftr13bg541kfgr0p0b7wm4n4nywd5l1o"
         }
       ]
     },
     {
-      "text": "A proposal to extend Iceberg V4 constraints with functional dependency and order dependency types, allowing users to declare column relationships that can be tr\u2026",
+      "text": "The discussion highlights the lack of a dedicated specification for table properties in Iceberg, which are currently referenced only in various parts of the spe\u2026",
       "sources": [
         {
-          "id": "iceberg-ml-kk27zqmwkzgd914k2s3lxgos6v9pjffk",
-          "title": "[DISCUSS] New V4 Constraint Types: Functional & Order Dependency Constraints",
-          "url": "https://lists.apache.org/thread/kk27zqmwkzgd914k2s3lxgos6v9pjffk"
+          "id": "iceberg-gh-i16734",
+          "title": "[Spec] table properties needs a spec",
+          "url": "https://github.com/apache/iceberg/issues/16734"
         }
       ]
     }
@@ -47,12 +47,12 @@
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-22T13:17:33.819874+00:00",
-  "item_count": 12,
+  "generated_at": "2026-12-23T12:58:44.856189+00:00",
+  "item_count": 13,
   "period": "last_7_days",
   "coverage": {
     "from": "2026-12-16",
-    "to": "2026-12-22",
-    "thread_count": 12
+    "to": "2026-12-23",
+    "thread_count": 13
   }
 }

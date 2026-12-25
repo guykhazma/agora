@@ -1,30 +1,31 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-24T12:59:31.210701+00:00",
+  "generated_at": "2026-12-25T13:01:34.358667+00:00",
   "total": 89,
   "initiatives": [
     {
       "id": "parquet-init-parquet-ml-d6nkgwjn8jl25o275gq21m3flhnxt4cb",
       "title": "Release Apache Parquet Java 1.19.0 RC11",
-      "summary": "Vote in progress: 0 binding +1",
+      "summary": "Vote in progress: 0 binding +1, 2 non-binding +1",
       "status": "proposal",
       "key_points": [
-        "Hi everyone,\n\nI propose the following RC to be released as official Apache Parquet Java\n1.19.0 release."
+        "Hi everyone,\n\nI propose the following RC to be released as official Apache Parquet Java\n1.19.0 release.",
+        "Voters include: Burak Yavuz, Gunnar Morling via dev..."
       ],
       "proposal_ids": [
         "parquet-ml-d6nkgwjn8jl25o275gq21m3flhnxt4cb"
       ],
       "proposal_count": 1,
       "shared_docs": [],
-      "last_activity": "2026-12-23T14:10:53+00:00",
+      "last_activity": "2026-12-25T10:06:12+00:00",
       "signals": [],
       "archived": false
     },
     {
       "id": "parquet-init-parquet-ml-bqn0f3w7v6vw0wkw7vp9zvss1bk8hco7",
       "title": "Release Apache Parquet 1.18.2 RC0",
-      "summary": "The initiative focuses on establishing a robust versioning scheme, automating release processes, and clarifying format change documentation for Apache Parquet. Recent discussions and proposals have moved from conceptual proposals to released decisions, including a SemVer-based approach and GitHub Actions automation. The goal is to streamline releases while ensuring backward compatibility and clear communication of feature status.",
-      "status": "released",
+      "summary": "",
+      "status": "discussion",
       "key_points": [],
       "proposal_ids": [
         "parquet-gh-rel-apache-parquet-1-19-0-rc11",
@@ -146,8 +147,8 @@
     {
       "id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533",
       "title": "FSST/OnPair string encoding recommendations",
-      "summary": "",
-      "status": "discussion",
+      "summary": "Following last week's sync and the discussing in the comments of the PR, we took a step back and looked at the difference in complexity between having two separate types: one narrowly focused on refer",
+      "status": "released",
       "key_points": [],
       "proposal_ids": [
         "parquet-repo-apache%2Fparquet-format-gh-i640",
@@ -193,7 +194,7 @@
           "url": "https://docs.google.com/document/d/1Xg2b8HR19QnI3nhtQUDWZJhCLwJzW6y9tU1ziiLFZrM",
           "kind": "google_doc",
           "fetched": true,
-          "title": "\ufeffParquet: Specification for FSST[a] Encoding"
+          "title": "\ufeffParquet: Specification for FSST[a][b] Encoding"
         },
         {
           "url": "https://docs.google.com/document/d/1ZZOtxmq6K8pNU0npijfSglTJVkspXL5GLDKPSGj9HlA",
@@ -262,12 +263,12 @@
     {
       "id": "parquet-init-parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40",
       "title": "Parquet Page Boundary Rules",
-      "summary": "The initiative seeks to clarify how rows and FINITE_VECTOR values interact with page boundaries in Parquet, ensuring that pages start at row boundaries only when necessary and that FINITE_VECTOR values are not split across pages. It also addresses remaining spec-level questions for the ALP implementation, such as hard\u2011coded vector sizes and unsigned math handling.",
+      "summary": "The initiative seeks to clarify how Parquet pages interact with row boundaries, particularly for FINITE_VECTOR values and ALP implementation details. Discussions focus on whether pages must start at row boundaries when an OffsetIndex is present, preventing splitting of FINITE_VECTOR values, and addressing open spec questions in ALP such as vector sizing and unsigned math handling. The goal is to streamline reading and improve consistency across implementations.",
       "status": "discussion",
       "key_points": [
-        "Page must start at a row boundary only if the enclosing column chunk has an OffsetIndex",
-        "FINITE_VECTOR values should not be split across page boundaries",
-        "Open spec questions include hard\u2011coded vector size and unsigned math handling in ALP"
+        "Clarify row boundary requirement tied to OffsetIndex",
+        "Avoid splitting FINITE_VECTOR values across pages",
+        "Resolve ALP spec issues like vector size and unsigned math"
       ],
       "proposal_ids": [
         "parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40",
@@ -285,15 +286,10 @@
     },
     {
       "id": "parquet-init-parquet-ml-3h0ybjk5bg22msl1czvtjymmppllg59b",
-      "title": "Parquet 2.14.0 Enhancements",
-      "summary": "The initiative focuses on clarifying and expanding the Parquet format with the upcoming 2.14.0 release, addressing ambiguities in the FILE logical type and reader behavior for unsupported format versions. It also promotes new features such as chronological INT96 timestamps, adaptive lossless floating\u2011point, and variant/geo types through documentation and community outreach.",
+      "title": "How should readers behave with unsupported format versions?",
+      "summary": "The initiative focuses on clarifying the behavior of the FILE logical type when both inline data and a URI are provided, defining how readers should handle unsupported format versions, and announcing new features in the upcoming Parquet 2.14.0 release. It also includes plans to promote these updates through blog posts to raise awareness in the community.",
       "status": "discussion",
-      "key_points": [
-        "Clarify FILE logical type behavior when inline data and URI are both set",
-        "Define reader behavior for unsupported format versions",
-        "Introduce new features in Parquet 2.14.0: chronological INT96 timestamps, adaptive lossless floating\u2011point, variant and geo types",
-        "Promote these features via blog posts and ecosystem integration"
-      ],
+      "key_points": [],
       "proposal_ids": [
         "parquet-ml-wrr34ljw13ktx59rsoxzywxq8w24dhls",
         "parquet-ml-7ghf93l0ss74l3k4jo9qc2bdmrmng3hm",
@@ -310,13 +306,13 @@
     },
     {
       "id": "parquet-init-parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
-      "title": "Parquet configuration recommendations",
-      "summary": "The initiative aims to revise Parquet documentation by replacing the outdated 512MB\u20111GB row group recommendation with a set of tradeoffs that consider pruning, parallelism, writer memory, and footer size, while also removing the 8KB page size recommendation in favor of guidance on appropriate page sizes for compression and performance.",
+      "title": "Parquet configuration tuning",
+      "summary": "The initiative seeks to modernize Parquet\u2019s documentation by revising the row group size recommendation and eliminating the outdated 8KB page size guideline. It proposes a trade\u2011off based approach that balances pruning, parallelism, writer memory, footer size, and compression efficiency.",
       "status": "discussion",
       "key_points": [
-        "Update row group size recommendation to balance pruning, parallelism, writer memory, and footer size",
-        "Remove the 8KB page size recommendation and provide guidance on suitable page sizes for compression",
-        "Improve overall Parquet performance and documentation clarity"
+        "Replace the 512MB\u20111GB row group recommendation with trade\u2011off based guidance",
+        "Remove the 8KB page size recommendation in favor of larger, more efficient page sizes",
+        "Consider pruning, parallelism, writer memory, and footer size in all recommendations"
       ],
       "proposal_ids": [
         "parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",

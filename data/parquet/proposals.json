@@ -1,6 +1,6 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-27T12:33:03.592624+00:00",
+  "generated_at": "2026-12-29T14:16:05.612776+00:00",
   "total": 328,
   "proposals": [
     {
@@ -3483,14 +3483,13 @@
           "kind": "github_issue"
         }
       ],
-      "llm_summary": "A meeting with the CWI team reviewed FSST/OnPair static symbol table string encodings, noting they match zstd compression while decoding faster and enabling efficient point lookups. The discussion produced concrete suggestions on symbol size, table placement, greedy matching, and table encoding, and outlined next steps to update the spec and prototype implementations.",
+      "llm_summary": "A discussion with the CWI team reviewed FSST/OnPair static symbol table string encodings, noting they match zstd compression while offering faster decoding and efficient point lookups. The group agreed to incorporate feedback into the specification, update prototypes, and re-evaluate results, with additional recommendations on symbol size, table placement, and greedy matching.",
       "llm_status": "discussion",
       "comment_count": 1,
       "participant_count": 2,
       "llm_key_points": [
-        "Similar compression to zstd with faster decoding",
-        "Recommendations for symbol size, table location, and greedy matching",
-        "Next steps: update spec and prototype implementations"
+        "FSST/OnPair offer zstd-like compression with faster decoding and efficient lookups",
+        "Recommendations include using 12/16-bit symbols, per-column per-row-group symbol tables, and greedy matching"
       ],
       "llm_topics": [
         "static-symbol-table",
@@ -3548,14 +3547,14 @@
           "kind": "github_pr"
         }
       ],
-      "llm_summary": "OnPair, a string encoding for Parquet, now trains only on 12\u2011bit and 16\u2011bit dictionaries per column chunk, selecting the smaller estimated size. It achieves a compression ratio of 3.57 on 13 high\u2011cardinality text columns\u2014about 33% better than the best Parquet page\u2014and decodes at roughly 4.5\u202fGB/s, five times faster than zstd. However, it offers little benefit on whole\u2011value repeats, where zstd remains superior.",
+      "llm_summary": "The discussion evaluates OnPair, a string encoding for Parquet, showing it outperforms FSST, zstd, and lz4 in compression ratio for high\u2011cardinality text and offers significantly faster decode speeds. OnPair uses dynamic code widths and fixed\u2011width tokens to achieve these gains, though it trades write speed for encoding.",
       "llm_status": "discussion",
       "comment_count": 0,
       "participant_count": 1,
       "llm_key_points": [
-        "OnPair achieves a 3.57 compression ratio on 13 text columns, outperforming other Parquet pages",
-        "Decoding speed reaches ~4.5\u202fGB/s, about five times faster than zstd",
-        "OnPair gains little on whole\u2011value repeats; zstd still wins for patterned IDs"
+        "OnPair achieves higher compression ratios on high\u2011cardinality text",
+        "OnPair decodes faster than generic page compression",
+        "Dynamic code width selection improves efficiency"
       ],
       "llm_topics": [
         "string-encoding",
@@ -3569,7 +3568,7 @@
         "prompt_version": 1
       },
       "_content_hash": "03f1289c5a29",
-      "llm_title": "OnPair String Encoding",
+      "llm_title": "Onpair String Encoding",
       "observed_history": [],
       "initiative_id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533"
     },

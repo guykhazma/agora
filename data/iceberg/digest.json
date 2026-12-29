@@ -1,5 +1,5 @@
 {
-  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. A proposal to extend Iceberg V4 constraints with functional and order dependency types, allowing users to declare column relationships that can be trusted by engines without enforcement. The discussion covers implementation details, risk of silent correctness errors, precedents in other databases, and the potential for query planners to skip shuffles. The proposed change would move -NaN to the end, aligning with Spark and other engines, but raises concerns about compatibility with existing Parquet data and the need to clarify spec language to avoid contradictions.",
+  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. The shared index outperformed Flink state in throughput and saved savepoint size, but raised questions about region file design and delta merges. The proposed change would move -NaN to the end, aligning with Spark and other engines, but raises concerns about compatibility with existing Parquet data and the need to clarify spec language to avoid contradictions. The discussion highlights the lack of a dedicated specification for table properties in Iceberg, which are currently referenced only in various parts of the spec and the runtime documentation.",
   "highlights": [
     {
       "text": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the\u2026",
@@ -12,7 +12,17 @@
       ]
     },
     {
-      "text": "A proposal to extend Iceberg V4 constraints with functional and order dependency types, allowing users to declare column relationships that can be trusted by en\u2026",
+      "text": "The discussion addresses a bug where copy\u2011on\u2011write scans ignore residuals, but the REST scan planning request lacks an option to signal this. A PR proposes addi\u2026",
+      "sources": [
+        {
+          "id": "iceberg-ml-tv484t08819bd6crlovn2yg1swxoxs9z",
+          "title": "[DISCUSS] REST scan planning can drop equality deletes needed by copy-on-write",
+          "url": "https://lists.apache.org/thread/tv484t08819bd6crlovn2yg1swxoxs9z"
+        }
+      ]
+    },
+    {
+      "text": "A proposal to extend Iceberg V4 constraints with functional and order dependency types, allowing engines to trust user\u2011declared relationships to avoid shuffles.\u2026",
       "sources": [
         {
           "id": "iceberg-ml-kk27zqmwkzgd914k2s3lxgos6v9pjffk",
@@ -22,22 +32,12 @@
       ]
     },
     {
-      "text": "The proposal extends RewriteTablePath to handle tables whose files reside under multiple root prefixes by mapping each source root to its own target root, prese\u2026",
+      "text": "Vote PASSED with 4 binding +1 votes and 7 non-binding +1",
       "sources": [
         {
-          "id": "iceberg-ml-pnhylmconkoq07ns2ygx7jno2p7n2lrw",
-          "title": "[DISCUSS] RewriteTablePath with several location prefixes",
-          "url": "https://lists.apache.org/thread/pnhylmconkoq07ns2ygx7jno2p7n2lrw"
-        }
-      ]
-    },
-    {
-      "text": "The discussion centers on updating Iceberg\u2019s float sort order to match Java\u2019s behavior, where all NaNs are treated as equal and sorted after Infinity. The propo\u2026",
-      "sources": [
-        {
-          "id": "iceberg-ml-s7n2o6lmbbjcwqjpbgl59mkpz7h70v58",
-          "title": "[DISCUSS] Spec: sort all NaN values as equal and after Infinity",
-          "url": "https://lists.apache.org/thread/s7n2o6lmbbjcwqjpbgl59mkpz7h70v58"
+          "id": "iceberg-ml-m3jkcmxbdylgblh005sg1kc0y9l8w0qh",
+          "title": "`[VOTE] Table spec changes to forbid writing ORC files in V4`",
+          "url": "https://lists.apache.org/thread/m3jkcmxbdylgblh005sg1kc0y9l8w0qh"
         }
       ]
     }
@@ -47,12 +47,12 @@
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-27T12:30:15.711918+00:00",
+  "generated_at": "2026-12-29T14:19:23.143258+00:00",
   "item_count": 11,
   "period": "last_7_days",
   "coverage": {
-    "from": "2026-12-21",
-    "to": "2026-12-27",
+    "from": "2026-12-23",
+    "to": "2026-12-29",
     "thread_count": 11
   }
 }

@@ -1,5 +1,5 @@
 {
-  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. The shared index outperformed Flink state in throughput and saved savepoint size, but raised questions about region file design and delta merges. The proposed change would move -NaN to the end, aligning with Spark and other engines, but raises concerns about compatibility with existing Parquet data and the need to clarify spec language to avoid contradictions. The discussion highlights the lack of a dedicated specification for table properties in Iceberg, which are currently referenced only in various parts of the spec and the runtime documentation.",
+  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. The discussion highlights repeated issues across Rust, Java, and PyIceberg implementations where Parquet files lack consistent field IDs, leading to multiple PRs. The shared index outperformed Flink state in throughput and saved savepoint size, but raised questions about region file design and delta merges. The proposed change would move -NaN to the end, aligning with Spark and other engines, but raises concerns about compatibility with existing Parquet data and the need to clarify spec language to avoid contradictions.",
   "highlights": [
     {
       "text": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the\u2026",
@@ -12,32 +12,32 @@
       ]
     },
     {
-      "text": "The discussion addresses a bug where copy\u2011on\u2011write scans ignore residuals, but the REST scan planning request lacks an option to signal this. A PR proposes addi\u2026",
+      "text": "The discussion highlights a mismatch between Java\u2019s signed\u2011long UUID comparison and Parquet\u2019s unsigned\u2011byte ordering, causing query and delete failures. The pro\u2026",
+      "sources": [
+        {
+          "id": "iceberg-ml-h98g6sxm6mj2vcqmj3rf6vxsrx01gnb8",
+          "title": "[DISCUSS] Sort order for uuid values in the spec",
+          "url": "https://lists.apache.org/thread/h98g6sxm6mj2vcqmj3rf6vxsrx01gnb8"
+        }
+      ]
+    },
+    {
+      "text": "The discussion highlights repeated issues across Rust, Java, and PyIceberg implementations where Parquet files lack consistent field IDs, leading to multiple PR\u2026",
+      "sources": [
+        {
+          "id": "iceberg-ml-145cggq76c0yf8n2o39yxdb92x3j7dm6",
+          "title": "[DISCUSS][Rust] Resolve field IDs once per data file",
+          "url": "https://lists.apache.org/thread/145cggq76c0yf8n2o39yxdb92x3j7dm6"
+        }
+      ]
+    },
+    {
+      "text": "Copy\u2011on\u2011write operations ignore residuals, but the REST scan\u2011planning request lacks a flag to indicate this, causing equality delete files to be dropped and pot\u2026",
       "sources": [
         {
           "id": "iceberg-ml-tv484t08819bd6crlovn2yg1swxoxs9z",
           "title": "[DISCUSS] REST scan planning can drop equality deletes needed by copy-on-write",
           "url": "https://lists.apache.org/thread/tv484t08819bd6crlovn2yg1swxoxs9z"
-        }
-      ]
-    },
-    {
-      "text": "A proposal to extend Iceberg V4 constraints with functional and order dependency types, allowing engines to trust user\u2011declared relationships to avoid shuffles.\u2026",
-      "sources": [
-        {
-          "id": "iceberg-ml-kk27zqmwkzgd914k2s3lxgos6v9pjffk",
-          "title": "[DISCUSS] New V4 Constraint Types: Functional & Order Dependency Constraints",
-          "url": "https://lists.apache.org/thread/kk27zqmwkzgd914k2s3lxgos6v9pjffk"
-        }
-      ]
-    },
-    {
-      "text": "Vote PASSED with 4 binding +1 votes and 7 non-binding +1",
-      "sources": [
-        {
-          "id": "iceberg-ml-m3jkcmxbdylgblh005sg1kc0y9l8w0qh",
-          "title": "`[VOTE] Table spec changes to forbid writing ORC files in V4`",
-          "url": "https://lists.apache.org/thread/m3jkcmxbdylgblh005sg1kc0y9l8w0qh"
         }
       ]
     }
@@ -47,12 +47,12 @@
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-29T14:19:23.143258+00:00",
-  "item_count": 11,
+  "generated_at": "2026-12-30T13:30:39.113661+00:00",
+  "item_count": 10,
   "period": "last_7_days",
   "coverage": {
     "from": "2026-12-23",
-    "to": "2026-12-29",
-    "thread_count": 11
+    "to": "2026-12-30",
+    "thread_count": 10
   }
 }

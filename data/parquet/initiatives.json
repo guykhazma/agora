@@ -1,6 +1,6 @@
 {
   "project_id": "parquet",
-  "generated_at": "2026-12-31T13:51:51.721136+00:00",
+  "generated_at": "2027-01-01T14:13:27.533159+00:00",
   "total": 89,
   "initiatives": [
     {
@@ -24,7 +24,7 @@
     {
       "id": "parquet-init-parquet-ml-bqn0f3w7v6vw0wkw7vp9zvss1bk8hco7",
       "title": "Release Apache Parquet 1.18.2 RC0",
-      "summary": "{\"title",
+      "summary": "",
       "status": "discussion",
       "key_points": [],
       "proposal_ids": [
@@ -147,8 +147,8 @@
     {
       "id": "parquet-init-parquet-repo-apache%2Fparquet-format-gh-i533",
       "title": "FSST/OnPair string encoding recommendations",
-      "summary": "Following last week's sync and the discussing in the comments of the PR, we took a step back and looked at the difference in complexity between having two separate types: one narrowly focused on refer",
-      "status": "released",
+      "summary": "",
+      "status": "discussion",
       "key_points": [],
       "proposal_ids": [
         "parquet-repo-apache%2Fparquet-format-gh-i640",
@@ -263,12 +263,12 @@
     {
       "id": "parquet-init-parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40",
       "title": "Parquet Page Boundary Rules",
-      "summary": "The initiative focuses on clarifying how rows and FINITE_VECTOR values interact with page boundaries in Parquet, proposing that a page only needs to start at a row boundary when the enclosing column chunk has an OffsetIndex and that FINITE_VECTOR values should not be split across pages. It also addresses remaining spec-level questions for ALP, such as hard\u2011coded vector sizes and unsigned math handling in Java. The discussion aims to streamline reading and improve consistency across implementations.",
+      "summary": "The initiative seeks to clarify how Parquet page boundaries interact with row and vector boundaries, proposing that a page only needs to start at a row boundary if an OffsetIndex is present. It also suggests that FINITE_VECTOR values should not be split across page boundaries to simplify reading, while addressing open spec questions for ALP such as hard\u2011coded vector size and unsigned math handling.",
       "status": "discussion",
       "key_points": [
-        "Row boundary requirement applies only when the enclosing column chunk has an OffsetIndex",
+        "Page start requirement depends on OffsetIndex presence",
         "FINITE_VECTOR values should not be split across page boundaries",
-        "Open spec questions include hard\u2011coded vector size and unsigned math handling in Java"
+        "ALP implementation concerns: hard\u2011coded vector size and unsigned math handling"
       ],
       "proposal_ids": [
         "parquet-ml-1yh8vqbyfo7wm20c622n308cxczo0q40",
@@ -287,7 +287,7 @@
     {
       "id": "parquet-init-parquet-ml-3h0ybjk5bg22msl1czvtjymmppllg59b",
       "title": "How should readers behave with unsupported format versions?",
-      "summary": "The initiative gathers discussions on clarifying ambiguous Parquet FILE logical type behavior, defining reader responses to unsupported format versions, and announcing the 2.14.0 release with new features such as chronological INT96 timestamps and adaptive lossless floating\u2011point. It also encourages blog posts to highlight these updates and new data types.",
+      "summary": "",
       "status": "discussion",
       "key_points": [],
       "proposal_ids": [
@@ -306,14 +306,10 @@
     },
     {
       "id": "parquet-init-parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
-      "title": "Row Group Page Size",
-      "summary": "The initiative seeks to modernize Parquet documentation by revising the outdated 512MB-1GB row group recommendation and eliminating the 8KB page size guideline. It proposes new trade\u2011off based guidance that balances pruning, parallelism, writer memory, footer size, and compression effectiveness.",
+      "title": "Update row group size recommendation",
+      "summary": "This initiative revises Parquet documentation recommendations for row group and page sizes, replacing outdated guidelines with trade\u2011off based guidance that considers pruning, parallelism, writer memory, and footer size. The goal is to provide more realistic, performance\u2011aware defaults for users.",
       "status": "discussion",
-      "key_points": [
-        "Replace 512MB\u20111GB row group recommendation with trade\u2011off based guidance",
-        "Remove 8KB page size recommendation due to poor compression",
-        "Provide new page size guidance based on compression and pruning"
-      ],
+      "key_points": [],
       "proposal_ids": [
         "parquet-ml-vmbhp03spx6q2jfxv8zcnn9ynf67wocy",
         "parquet-ml-4g8ng2mbrzj01g43dp8fcx7dz49rs529"

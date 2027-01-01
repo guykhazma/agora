@@ -1,5 +1,5 @@
 {
-  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. Key concerns include the difficulty of controlling column file size due to positional alignment constraints and the added shuffle and sort overhead during merge operations. The discussion highlights repeated issues across Rust, Java, and PyIceberg implementations where Parquet files lack consistent field IDs, leading to multiple PRs. The shared index outperformed Flink state in throughput and saved savepoint size, but raised questions about region file design and delta merges.",
+  "summary": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the introduction of a RepairTable action that validates and rewrites manifests. It also points out that Spark MERGE operations may incur extra shuffle and sort overhead due to required co-location and ordering of updates. The discussion highlights repeated issues across Rust, Java, and PyIceberg implementations where Parquet files lack consistent field IDs, leading to multiple PRs. Constraints are declared but not enforced, allowing engines to trust them via a RELY flag to skip shuffles and improve query performance.",
   "highlights": [
     {
       "text": "The notes recap recent Iceberg\u2011Spark integration work, highlighting new per\u2011column Parquet compression settings, schema\u2011change property synchronization, and the\u2026",
@@ -12,7 +12,7 @@
       ]
     },
     {
-      "text": "The discussion highlights challenges when column files become much larger than base data files, such as in feature engineering workloads. Key concerns include t\u2026",
+      "text": "The discussion highlights challenges when updating wide tables with large column files, noting that column file sizes can become 5\u201310\u00d7 larger than base files, l\u2026",
       "sources": [
         {
           "id": "iceberg-ml-13q6gv5gwmpbpkz8xqxp810nygtqx2y1",
@@ -22,22 +22,22 @@
       ]
     },
     {
-      "text": "The discussion centers on the lack of a defined ordering for UUID values in the Iceberg spec, causing mismatches between Java\u2019s signed-long comparison and Parqu\u2026",
+      "text": "The thread opens with a heartfelt New Year greeting from JB, thanking the community for their contributions over the past year. Members respond with warm wishes\u2026",
+      "sources": [
+        {
+          "id": "iceberg-ml-rd25t0yot1szp7ns5swzk19chjd04r8o",
+          "title": "Happy New Year 2027!",
+          "url": "https://lists.apache.org/thread/rd25t0yot1szp7ns5swzk19chjd04r8o"
+        }
+      ]
+    },
+    {
+      "text": "The thread discusses the lack of a defined ordering for UUID values in the Iceberg spec, which leads to inconsistencies between Java's signed comparison and Par\u2026",
       "sources": [
         {
           "id": "iceberg-ml-h98g6sxm6mj2vcqmj3rf6vxsrx01gnb8",
           "title": "[DISCUSS] Sort order for uuid values in the spec",
           "url": "https://lists.apache.org/thread/h98g6sxm6mj2vcqmj3rf6vxsrx01gnb8"
-        }
-      ]
-    },
-    {
-      "text": "The discussion highlights repeated issues across Rust, Java, and PyIceberg implementations where Parquet files lack consistent field IDs, leading to multiple PR\u2026",
-      "sources": [
-        {
-          "id": "iceberg-ml-145cggq76c0yf8n2o39yxdb92x3j7dm6",
-          "title": "[DISCUSS][Rust] Resolve field IDs once per data file",
-          "url": "https://lists.apache.org/thread/145cggq76c0yf8n2o39yxdb92x3j7dm6"
         }
       ]
     }
@@ -47,12 +47,12 @@
     "prompt_version": 2
   },
   "schema_version": 2,
-  "generated_at": "2026-12-31T13:49:30.737268+00:00",
-  "item_count": 8,
+  "generated_at": "2027-01-01T14:17:52.621678+00:00",
+  "item_count": 9,
   "period": "last_7_days",
   "coverage": {
     "from": "2026-12-28",
-    "to": "2026-12-31",
-    "thread_count": 8
+    "to": "2027-01-01",
+    "thread_count": 9
   }
 }
